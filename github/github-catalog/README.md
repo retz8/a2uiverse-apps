@@ -1,18 +1,20 @@
 # github-catalog
 
-An A2UI catalog for GitHub, built on [Primer](https://primer.style/), GitHub's real design system. It targets A2UI **v0.9.1** on top of [`@a2ui/react`](https://www.npmjs.com/package/@a2ui/react).
+An A2UI catalog for GitHub, built on [Primer](https://primer.style/), GitHub's real design system. It targets A2UI **v1.0** on top of [`@a2ui/react`](https://www.npmjs.com/package/@a2ui/react).
 
 It is a custom catalog, as Gmail's, Calendar's, CircleCI's and Linear's are; only the two mock stores theme the basic A2UI catalog. This one maps every component onto Primer.
 
 ## What's in it
 
-**146 components and 19 client-side functions.** The components cover text and labels, buttons and toolbars, form controls, lists and menus, containers, navigation, page layouts and overlays, each with its compound children (`ActionList.Item`, `PageHeader.Title`, …). The functions are local effects, validations, formatting and boolean logic that run without a round trip to the agent.
+**146 components and 19 client-side functions.** The components cover text and labels, buttons and toolbars, form controls, lists and menus, containers, navigation, page layouts and overlays, each with its compound children (`ActionListItem`, `PageHeaderTitle`, …). The functions are local effects, validations, formatting and boolean logic that run without a round trip to the agent.
 
-The full list is [`catalogs/v0.9.1/catalog.json`](catalogs/v0.9.1/catalog.json).
+A2UI v1.0 names components and properties as identifiers, so a Primer compound child loses its dot (`ActionList.Item` is `ActionListItem`) and a Primer `aria-*` prop is camelCase (`aria-label` is `ariaLabel`). The icon-only controls require `accessibility`, a property of their own, written under that bare key.
+
+The full list is [`catalogs/v1.0/catalog.json`](catalogs/v1.0/catalog.json).
 
 ## Two halves of one contract
 
-- **`catalogs/v0.9.1/catalog.json`**: the catalog document. It describes every component and function to the model. The agent reads it to build its prompt and to validate what it paints.
+- **`catalogs/v1.0/catalog.json`**: the catalog document. It describes every component and function to the model. The agent reads it to build its prompt and to validate what it paints.
 - **`src/`**: the React implementation. For each component, a zod schema and a Primer render, assembled into `CATALOG`.
 
 ## Using it
@@ -45,7 +47,7 @@ Two tests keep the halves in step: **parity** checks that every zod schema match
 ## Layout
 
 ```
-catalogs/v0.9.1/catalog.json   the catalog document
+catalogs/v1.0/catalog.json     the catalog document
 src/
   catalog.ts                   assembles CATALOG
   catalog.registry.ts          the list of components and functions the tests walk

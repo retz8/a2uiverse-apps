@@ -1,31 +1,31 @@
 # gmail-catalog
 
-An A2UI catalog for Gmail: Gmail's own components in **Material 3**'s design language, very similar to the product without imitating it. It targets A2UI **v0.9** on top of [`@a2ui/react`](https://www.npmjs.com/package/@a2ui/react).
+An A2UI catalog for Gmail: Gmail's own components in **Material 3**'s design language, very similar to the product without imitating it. It targets A2UI **v1.0** on top of [`@a2ui/react`](https://www.npmjs.com/package/@a2ui/react).
 
 ## What's in it
 
 **16 components** and the basic catalog's functions:
 
-| Component        | What it is                                                                                  |
-| ---------------- | ------------------------------------------------------------------------------------------- |
-| `Surface`        | a surface holding one child: a surface-container tier, a corner shape, padding, elevation   |
-| `Card`           | an elevated, filled or outlined card holding one child                                      |
-| `Stack`          | a column or a row: gap, alignment, wrapping, padding                                        |
-| `Divider`        | a hairline, full width or inset                                                             |
-| `Text`           | text in a Material 3 type role, with weight, colour role and a line clamp                   |
-| `Icon`           | a Material Symbols glyph from the catalog's set, outlined or filled                         |
-| `Button`         | a filled, tonal, outlined, text or elevated pill with an optional glyph                     |
-| `IconButton`     | a round glyph button; a toggle when `selected` is bound                                     |
-| `Chip`           | an assist, filter, input or suggestion chip                                                 |
-| `Tag`            | a label's name in a small tinted tag                                                        |
-| `Avatar`         | a person's initial in a filled circle                                                       |
-| `List`           | rows with optional dividers; `inline` rows run on one line in a wide list, as an inbox's do |
-| `ListItem`       | a row: leading, headline, supporting, meta and trailing slots; the whole row its action     |
-| `NavigationItem` | a navigation row: glyph, label, count, the active pill                                      |
-| `TextField`      | an outlined, filled or plain underlined field, two-way bound                                |
-| `Checkbox`       | a two-way checkbox with an optional label                                                   |
+| Component          | What it is                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| `SurfaceContainer` | a surface holding one child: a surface-container tier, a corner shape, padding, elevation   |
+| `Card`             | an elevated, filled or outlined card holding one child                                      |
+| `Stack`            | a column or a row: gap, alignment, wrapping, padding                                        |
+| `Divider`          | a hairline, full width or inset                                                             |
+| `Text`             | text in a Material 3 type role, with weight, colour role and a line clamp                   |
+| `Icon`             | a Material Symbols glyph from the catalog's set, outlined or filled                         |
+| `Button`           | a filled, tonal, outlined, text or elevated pill with an optional glyph                     |
+| `IconButton`       | a round glyph button; a toggle when `selected` is bound                                     |
+| `Chip`             | an assist, filter, input or suggestion chip                                                 |
+| `Tag`              | a label's name in a small tinted tag                                                        |
+| `Avatar`           | a person's initial in a filled circle                                                       |
+| `List`             | rows with optional dividers; `inline` rows run on one line in a wide list, as an inbox's do |
+| `ListItem`         | a row: leading, headline, supporting, meta and trailing slots; the whole row its action     |
+| `NavigationItem`   | a navigation row: glyph, label, count, the active pill                                      |
+| `TextField`        | an outlined, filled or plain underlined field, two-way bound                                |
+| `Checkbox`         | a two-way checkbox with an optional label                                                   |
 
-The full list, with every property, is [`catalogs/v0.9.1/catalog.json`](catalogs/v0.9.1/catalog.json).
+The full list, with every property, is [`catalogs/v1.0/catalog.json`](catalogs/v1.0/catalog.json).
 
 ## Using it
 
@@ -60,16 +60,16 @@ The tests keep the two faces in step (every zod schema against its `catalog.json
 
 ## Files
 
-| File                           | What it is                                                         |
-| ------------------------------ | ------------------------------------------------------------------ |
-| `catalogs/v0.9.1/catalog.json` | the catalog document the agent writes against                      |
-| `src/catalog.ts`               | assembles `CATALOG`                                                |
-| `src/components/<name>/`       | each component's zod schema and React view                         |
-| `src/provider.tsx`             | the Provider                                                       |
-| `src/tokens.css`               | the Material 3 tokens, generated                                   |
-| `src/styles.css`               | the components' sheet and the typeface                             |
-| `src/icons.generated.ts`       | the glyphs, generated                                              |
-| `scripts/`                     | the token and glyph generators, and the copy of the sheets to dist |
+| File                         | What it is                                                         |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `catalogs/v1.0/catalog.json` | the catalog document the agent writes against                      |
+| `src/catalog.ts`             | assembles `CATALOG`                                                |
+| `src/components/<name>/`     | each component's zod schema and React view                         |
+| `src/provider.tsx`           | the Provider                                                       |
+| `src/tokens.css`             | the Material 3 tokens, generated                                   |
+| `src/styles.css`             | the components' sheet and the typeface                             |
+| `src/icons.generated.ts`     | the glyphs, generated                                              |
+| `scripts/`                   | the token and glyph generators, and the copy of the sheets to dist |
 
 ## Connecting to A2UIVerse
 

@@ -43,14 +43,14 @@ The Provider's wrapper carries the catalog's class and the OS appearance, light 
 
 ## Files
 
-| File                           | What it is                                                              |
-| ------------------------------ | ----------------------------------------------------------------------- |
-| `catalogs/v0.9.1/catalog.json` | the schema the agent reads: each component's props, and the functions   |
-| `src/components/<name>/`       | each component's zod schema and render                                  |
-| `src/catalog.ts`               | the runtime catalog: the components and the basic functions             |
-| `src/provider.tsx`             | the wrapper, following the OS appearance, loading the stylesheet        |
-| `src/theme.css`                | the typeface, the tokens for light and dark, and every component's look |
-| `src/fonts/`                   | Inter's Latin variable font and its license                             |
+| File                         | What it is                                                              |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `catalogs/v1.0/catalog.json` | the schema the agent reads: each component's props, and the functions   |
+| `src/components/<name>/`     | each component's zod schema and render                                  |
+| `src/catalog.ts`             | the runtime catalog: the components and the basic functions             |
+| `src/provider.tsx`           | the wrapper, following the OS appearance, loading the stylesheet        |
+| `src/theme.css`              | the typeface, the tokens for light and dark, and every component's look |
+| `src/fonts/`                 | Inter's Latin variable font and its license                             |
 
 ## Build and test
 
