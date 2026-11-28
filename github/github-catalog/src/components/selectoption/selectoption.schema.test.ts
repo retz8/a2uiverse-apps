@@ -30,20 +30,20 @@ describe('SelectOptionApi.schema', () => {
   });
 
   it('accepts a data-binding for text (DynamicString)', () => {
-    expect(SelectOptionApi.schema.safeParse({text: {path: './label'}, value: 'bug'}).success).toBe(
-      true,
-    );
+    expect(
+      SelectOptionApi.schema.safeParse({text: {'@path': './label'}, value: 'bug'}).success,
+    ).toBe(true);
   });
 
   it('accepts a data-binding for value (DynamicString)', () => {
-    expect(SelectOptionApi.schema.safeParse({text: 'Bug', value: {path: './value'}}).success).toBe(
-      true,
-    );
+    expect(
+      SelectOptionApi.schema.safeParse({text: 'Bug', value: {'@path': './value'}}).success,
+    ).toBe(true);
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
     expect(
-      SelectOptionApi.schema.safeParse({text: 'Bug', value: 'bug', disabled: {path: '/locked'}})
+      SelectOptionApi.schema.safeParse({text: 'Bug', value: 'bug', disabled: {'@path': '/locked'}})
         .success,
     ).toBe(true);
   });

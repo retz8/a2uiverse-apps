@@ -13,7 +13,7 @@ describe('PageHeaderApi.schema', () => {
         as: 'header',
         role: 'banner',
         hasBorder: true,
-        'aria-label': 'Page header',
+        ariaLabel: 'Page header',
       }).success,
     ).toBe(true);
   });
@@ -37,6 +37,6 @@ describe('PageHeaderApi.schema', () => {
   });
 
   it('accepts a data-binding for aria-label (DynamicString)', () => {
-    expect(PageHeaderApi.schema.safeParse({'aria-label': {path: '/label'}}).success).toBe(true);
+    expect(PageHeaderApi.schema.safeParse({ariaLabel: {'@path': '/label'}}).success).toBe(true);
   });
 });

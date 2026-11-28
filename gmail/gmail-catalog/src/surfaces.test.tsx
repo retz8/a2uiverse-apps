@@ -5,8 +5,8 @@
 import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {render} from '@testing-library/react';
-import {A2uiSurface} from '@a2ui/react/v0_9';
-import {MessageProcessor, type A2uiMessage} from '@a2ui/web_core/v0_9';
+import {A2uiSurface} from '@a2ui/react';
+import {MessageProcessor, type AgentToRendererMessage} from '@a2ui/web_core/v1_0';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {CATALOG} from './catalog';
 import {Provider} from './provider';
@@ -45,14 +45,14 @@ const surfaces: [string, Message[]][] = [
  * is not one. An action's answer updates a surface the client already holds, so one is created for
  * it first.
  */
-function stamp(answer: Message[], surfaceId: string): A2uiMessage[] {
+function stamp(answer: Message[], surfaceId: string): AgentToRendererMessage[] {
   const messages = answer.filter(message => 'version' in message);
   const created = messages.some(message => 'createSurface' in message);
-  const opening = created ? [] : [{version: 'v0.9', createSurface: {catalogId: CATALOG.id}}];
+  const opening = created ? [] : [{version: '1.0', createSurface: {catalogId: CATALOG.id}}];
   return [...opening, ...messages].map(message => {
     const [key] = Object.keys(message).filter(k => k !== 'version');
     const body = (message as Record<string, object>)[key];
-    return {...message, [key]: {...body, surfaceId}} as unknown as A2uiMessage;
+    return {...message, [key]: {...body, surfaceId}} as unknown as AgentToRendererMessage;
   });
 }
 

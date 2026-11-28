@@ -6,7 +6,7 @@ test('a muted label over its value', () => {
   renderTree(
     [
       {id: 'root', component: 'Field', label: 'Branch', child: 'value'},
-      {id: 'value', component: 'Text', text: {path: '/branch'}},
+      {id: 'value', component: 'Text', text: {'@path': '/branch'}},
     ],
     {data: {branch: 'feature/checkout'}},
   );

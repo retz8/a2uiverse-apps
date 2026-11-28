@@ -1,6 +1,6 @@
 import type {ReactElement, ElementType, ReactNode} from 'react';
 import {ActionMenu as PrimerActionMenu} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {ActionMenuButtonApi} from './actionmenu-button.schema.js';
 
 /** Resolved accessibility: nested DynamicStrings are plain strings after the binder resolves them. */

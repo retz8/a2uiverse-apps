@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer NavList.Description, props-only. Supplementary text shown
@@ -13,7 +13,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * - `.strict()` forbids any prop outside this surface (`className`, `style` are dropped).
  */
 export const NavListDescriptionApi = {
-  name: 'NavList.Description',
+  name: 'NavListDescription',
   schema: z
     .object({
       text: CommonSchemas.DynamicString,

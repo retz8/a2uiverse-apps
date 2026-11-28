@@ -1,9 +1,9 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer `ActionBar.IconButton` (exported as `ActionBarIconButton`),
- * props-only (component name `ActionBar.IconButton`). An icon-only button inside an `ActionBar`
+ * props-only (component name `ActionBarIconButton`). An icon-only button inside an `ActionBar`
  * toolbar; it triggers an action when activated and carries a required label for assistive
  * technologies.
  *
@@ -24,7 +24,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * `.strict()` forbids any prop outside this surface.
  */
 export const ActionBarIconButtonApi = {
-  name: 'ActionBar.IconButton',
+  name: 'ActionBarIconButton',
   schema: z
     .object({
       icon: CommonSchemas.ComponentId,

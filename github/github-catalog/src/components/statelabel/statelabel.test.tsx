@@ -32,7 +32,7 @@ describe('StateLabelView', () => {
   });
 
   it('renders nothing when a live agent leaves status unresolved (non-string)', () => {
-    render(<StateLabelView text="Open" status={{path: 'status'} as never} />);
+    render(<StateLabelView text="Open" status={{'@path': 'status'} as never} />);
     expect(screen.queryByText('Open')).not.toBeInTheDocument();
   });
 

@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * A Material 3 text field: `outlined` or `filled` with a floating label, or `plain` — the label

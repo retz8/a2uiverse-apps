@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import {TreeViewItemApi} from './treeview-item.schema.js';
 
-const fnAction = {functionCall: {call: 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
+const fnAction = {functionCall: {'@call': 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
 const eventAction = {event: {name: 'select-item', context: {}}};
 
 describe('TreeViewItemApi.schema', () => {
@@ -13,7 +13,7 @@ describe('TreeViewItemApi.schema', () => {
     expect(
       TreeViewItemApi.schema.safeParse({
         children: ['label', 'subtree'],
-        expanded: {path: '/openState'},
+        expanded: {'@path': '/openState'},
         current: true,
         action: eventAction,
         secondaryActions: [
@@ -27,13 +27,13 @@ describe('TreeViewItemApi.schema', () => {
 
   it('accepts a data-bound expanded', () => {
     expect(
-      TreeViewItemApi.schema.safeParse({children: ['label'], expanded: {path: '/open'}}).success,
+      TreeViewItemApi.schema.safeParse({children: ['label'], expanded: {'@path': '/open'}}).success,
     ).toBe(true);
   });
 
   it('accepts a data-bound current', () => {
     expect(
-      TreeViewItemApi.schema.safeParse({children: ['label'], current: {path: '/sel'}}).success,
+      TreeViewItemApi.schema.safeParse({children: ['label'], current: {'@path': '/sel'}}).success,
     ).toBe(true);
   });
 

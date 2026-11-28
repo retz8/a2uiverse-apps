@@ -1,5 +1,5 @@
 import {Dialog as PrimerDialog} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {DialogTitleApi} from './dialog-title.schema.js';
 
 /** Resolved props: the DynamicString `text` is a plain string after the binder resolves it. */

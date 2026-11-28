@@ -9,7 +9,9 @@ describe('FormControlCaptionApi.schema', () => {
   });
 
   it('accepts a bound (path) text caption', () => {
-    expect(FormControlCaptionApi.schema.safeParse({text: {path: '/caption'}}).success).toBe(true);
+    expect(FormControlCaptionApi.schema.safeParse({text: {'@path': '/caption'}}).success).toBe(
+      true,
+    );
   });
 
   it('rejects a missing required text', () => {

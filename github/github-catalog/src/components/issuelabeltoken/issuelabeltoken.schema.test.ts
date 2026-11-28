@@ -7,7 +7,7 @@ describe('IssueLabelTokenApi.schema', () => {
   });
 
   it('accepts a path-bound text (DynamicString)', () => {
-    expect(IssueLabelTokenApi.schema.safeParse({text: {path: '/labelText'}}).success).toBe(true);
+    expect(IssueLabelTokenApi.schema.safeParse({text: {'@path': '/labelText'}}).success).toBe(true);
   });
 
   it('accepts the full prop surface', () => {
@@ -38,14 +38,14 @@ describe('IssueLabelTokenApi.schema', () => {
     expect(
       IssueLabelTokenApi.schema.safeParse({
         text: 't',
-        removeAction: {functionCall: {call: 'consoleLog', args: {message: 'hi'}}},
+        removeAction: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}}},
       }).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for fillColor (DynamicString)', () => {
     expect(
-      IssueLabelTokenApi.schema.safeParse({text: 't', fillColor: {path: '/color'}}).success,
+      IssueLabelTokenApi.schema.safeParse({text: 't', fillColor: {'@path': '/color'}}).success,
     ).toBe(true);
   });
 
@@ -69,7 +69,7 @@ describe('IssueLabelTokenApi.schema', () => {
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
     expect(
-      IssueLabelTokenApi.schema.safeParse({text: 't', disabled: {path: '/removed'}}).success,
+      IssueLabelTokenApi.schema.safeParse({text: 't', disabled: {'@path': '/removed'}}).success,
     ).toBe(true);
   });
 

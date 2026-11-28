@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer ActionList.Heading, props-only (component name
@@ -17,7 +17,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * `.strict()` forbids any prop outside this surface.
  */
 export const ActionListHeadingApi = {
-  name: 'ActionList.Heading',
+  name: 'ActionListHeading',
   schema: z
     .object({
       text: CommonSchemas.DynamicString,

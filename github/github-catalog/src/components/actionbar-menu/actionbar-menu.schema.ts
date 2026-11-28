@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * The shared fields of an `ActionBar.Menu` entry. `items` is an authoring-time DATA array
@@ -44,7 +44,7 @@ export const actionBarMenuItemSchema = z
 
 /**
  * Runtime (zod) representation of Primer `ActionBar.Menu` (exported as `ActionBarMenu`), props-only
- * (component name `ActionBar.Menu`). A toolbar button that opens a dropdown menu of actions; menu
+ * (component name `ActionBarMenu`). A toolbar button that opens a dropdown menu of actions; menu
  * entries may carry icons, trailing text, and nested submenus, and may be separated by dividers.
  *
  * - `icon` is the required `ComponentId` shown on the menu button (references an `Icon`).
@@ -62,7 +62,7 @@ export const actionBarMenuItemSchema = z
  * this surface.
  */
 export const ActionBarMenuApi = {
-  name: 'ActionBar.Menu',
+  name: 'ActionBarMenu',
   schema: z
     .object({
       icon: CommonSchemas.ComponentId,

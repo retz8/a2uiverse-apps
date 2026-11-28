@@ -4,15 +4,14 @@ import {UnderlineNavApi} from './underline-nav.schema.js';
 describe('UnderlineNavApi.schema', () => {
   it('accepts a minimal valid UnderlineNav (required children + aria-label)', () => {
     expect(
-      UnderlineNavApi.schema.safeParse({children: ['t0', 't1'], 'aria-label': 'Repository'})
-        .success,
+      UnderlineNavApi.schema.safeParse({children: ['t0', 't1'], ariaLabel: 'Repository'}).success,
     ).toBe(true);
   });
 
   it('accepts the full prop surface', () => {
     const result = UnderlineNavApi.schema.safeParse({
       children: ['t0'],
-      'aria-label': 'Repository',
+      ariaLabel: 'Repository',
       loadingCounters: true,
       variant: 'flush',
     });
@@ -20,7 +19,7 @@ describe('UnderlineNavApi.schema', () => {
   });
 
   it('requires children', () => {
-    expect(UnderlineNavApi.schema.safeParse({'aria-label': 'Repository'}).success).toBe(false);
+    expect(UnderlineNavApi.schema.safeParse({ariaLabel: 'Repository'}).success).toBe(false);
   });
 
   it('requires aria-label', () => {
@@ -31,7 +30,7 @@ describe('UnderlineNavApi.schema', () => {
     expect(
       UnderlineNavApi.schema.safeParse({
         children: ['t0'],
-        'aria-label': 'Repository',
+        ariaLabel: 'Repository',
         variant: 'compact',
       }).success,
     ).toBe(false);
@@ -39,14 +38,14 @@ describe('UnderlineNavApi.schema', () => {
 
   it('rejects unknown props (strict)', () => {
     expect(
-      UnderlineNavApi.schema.safeParse({children: ['t0'], 'aria-label': 'Repository', as: 'nav'})
+      UnderlineNavApi.schema.safeParse({children: ['t0'], ariaLabel: 'Repository', as: 'nav'})
         .success,
     ).toBe(false);
   });
 
   it('accepts a data-binding for aria-label (DynamicString)', () => {
     expect(
-      UnderlineNavApi.schema.safeParse({children: ['t0'], 'aria-label': {path: '/label'}}).success,
+      UnderlineNavApi.schema.safeParse({children: ['t0'], ariaLabel: {'@path': '/label'}}).success,
     ).toBe(true);
   });
 
@@ -54,8 +53,8 @@ describe('UnderlineNavApi.schema', () => {
     expect(
       UnderlineNavApi.schema.safeParse({
         children: ['t0'],
-        'aria-label': 'Repository',
-        loadingCounters: {path: '/loading'},
+        ariaLabel: 'Repository',
+        loadingCounters: {'@path': '/loading'},
       }).success,
     ).toBe(true);
   });
@@ -64,7 +63,7 @@ describe('UnderlineNavApi.schema', () => {
     expect(
       UnderlineNavApi.schema.safeParse({
         children: {componentId: 'tab', path: '/tabs'},
-        'aria-label': 'Repository',
+        ariaLabel: 'Repository',
       }).success,
     ).toBe(true);
   });

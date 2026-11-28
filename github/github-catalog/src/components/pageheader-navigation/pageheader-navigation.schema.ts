@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 import {responsive} from '../../shared/responsive.js';
 
 /**
@@ -8,13 +8,13 @@ import {responsive} from '../../shared/responsive.js';
  * outside this surface.
  */
 export const PageHeaderNavigationApi = {
-  name: 'PageHeader.Navigation',
+  name: 'PageHeaderNavigation',
   schema: z
     .object({
       children: CommonSchemas.ChildList.optional(),
       as: z.enum(['nav', 'div']).optional(),
-      'aria-label': CommonSchemas.DynamicString.optional(),
-      'aria-labelledby': CommonSchemas.DynamicString.optional(),
+      ariaLabel: CommonSchemas.DynamicString.optional(),
+      ariaLabelledBy: CommonSchemas.DynamicString.optional(),
       hidden: responsive(z.boolean()).optional(),
     })
     .strict(),

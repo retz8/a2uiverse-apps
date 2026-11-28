@@ -63,6 +63,8 @@ describe('RelativeTimeApi.schema', () => {
   }
 
   it('accepts a data-binding for datetime (DynamicString)', () => {
-    expect(RelativeTimeApi.schema.safeParse({datetime: {path: '/timestamp'}}).success).toBe(true);
+    expect(RelativeTimeApi.schema.safeParse({datetime: {'@path': '/timestamp'}}).success).toBe(
+      true,
+    );
   });
 });

@@ -1,5 +1,5 @@
 import {CheckboxGroup as PrimerCheckboxGroup} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {CheckboxGroupCaptionApi} from './checkboxgroup-caption.schema.js';
 
 /** Resolved props: the DynamicString `text` is a plain string after the binder resolves it. */

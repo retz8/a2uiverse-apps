@@ -51,7 +51,8 @@ describe('SplitPageLayoutSidebarApi.schema', () => {
 
   it('accepts a data-binding for currentWidth (DynamicNumber)', () => {
     expect(
-      SplitPageLayoutSidebarApi.schema.safeParse({currentWidth: {path: '/sidebarWidth'}}).success,
+      SplitPageLayoutSidebarApi.schema.safeParse({currentWidth: {'@path': '/sidebarWidth'}})
+        .success,
     ).toBe(true);
   });
 

@@ -1,5 +1,9 @@
 import {z} from 'zod';
-import {createFunctionImplementation, LengthImplementation} from '@a2ui/web_core/v0_9';
+import {
+  createFunctionImplementation,
+  LengthV1Point0Implementation,
+  type ValidationResult,
+} from '@a2ui/web_core/v1_0';
 
 /**
  * The basic catalog's `length` validator, adopted per task 7.9. Args authored here, `execute`
@@ -14,7 +18,7 @@ import {createFunctionImplementation, LengthImplementation} from '@a2ui/web_core
 export const length = createFunctionImplementation(
   {
     name: 'length',
-    returnType: 'boolean',
+    returnType: 'validationResult',
     schema: z.object({
       value: z.any().refine(v => v !== undefined, 'Required'),
       min: z.coerce.number().optional(),
@@ -22,5 +26,5 @@ export const length = createFunctionImplementation(
     }),
   },
   (args, context, abortSignal) =>
-    LengthImplementation.execute(args, context, abortSignal) as boolean,
+    LengthV1Point0Implementation.execute(args, context, abortSignal) as ValidationResult,
 );

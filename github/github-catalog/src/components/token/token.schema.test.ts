@@ -7,7 +7,7 @@ describe('TokenApi.schema', () => {
   });
 
   it('accepts a path-bound text (DynamicString)', () => {
-    expect(TokenApi.schema.safeParse({text: {path: '/tokenText'}}).success).toBe(true);
+    expect(TokenApi.schema.safeParse({text: {'@path': '/tokenText'}}).success).toBe(true);
   });
 
   it('accepts the full prop surface', () => {
@@ -35,7 +35,7 @@ describe('TokenApi.schema', () => {
     expect(
       TokenApi.schema.safeParse({
         text: 't',
-        removeAction: {functionCall: {call: 'consoleLog', args: {message: 'hi'}}},
+        removeAction: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}}},
       }).success,
     ).toBe(true);
   });
@@ -57,15 +57,17 @@ describe('TokenApi.schema', () => {
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
-    expect(TokenApi.schema.safeParse({text: 't', disabled: {path: '/removed'}}).success).toBe(true);
+    expect(TokenApi.schema.safeParse({text: 't', disabled: {'@path': '/removed'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts a data-binding for isSelected and hideRemoveButton (DynamicBoolean)', () => {
     expect(
       TokenApi.schema.safeParse({
         text: 't',
-        isSelected: {path: '/sel'},
-        hideRemoveButton: {path: '/hide'},
+        isSelected: {'@path': '/sel'},
+        hideRemoveButton: {'@path': '/hide'},
       }).success,
     ).toBe(true);
   });

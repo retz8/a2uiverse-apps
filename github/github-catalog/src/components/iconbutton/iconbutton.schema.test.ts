@@ -25,7 +25,7 @@ describe('IconButtonApi.schema', () => {
     expect(
       IconButtonApi.schema.safeParse({
         icon: 'glyph',
-        action: {functionCall: {call: 'consoleLog', args: {message: 'hi'}}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}}},
         accessibility,
       }).success,
     ).toBe(true);
@@ -94,7 +94,7 @@ describe('IconButtonApi.schema', () => {
         icon: 'glyph',
         action,
         accessibility,
-        disabled: {path: '/approved'},
+        disabled: {'@path': '/approved'},
       }).success,
     ).toBe(true);
   });
@@ -105,7 +105,7 @@ describe('IconButtonApi.schema', () => {
         icon: 'glyph',
         action,
         accessibility,
-        description: {path: '/tip'},
+        description: {'@path': '/tip'},
       }).success,
     ).toBe(true);
   });

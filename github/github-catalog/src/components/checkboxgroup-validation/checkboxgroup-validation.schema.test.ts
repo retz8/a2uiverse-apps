@@ -20,14 +20,15 @@ describe('CheckboxGroupValidationApi.schema', () => {
 
   it('accepts a bound (path) variant', () => {
     expect(
-      CheckboxGroupValidationApi.schema.safeParse({text: 'Message', variant: {path: '/status'}})
+      CheckboxGroupValidationApi.schema.safeParse({text: 'Message', variant: {'@path': '/status'}})
         .success,
     ).toBe(true);
   });
 
   it('accepts a bound (path) text', () => {
     expect(
-      CheckboxGroupValidationApi.schema.safeParse({text: {path: '/msg'}, variant: 'error'}).success,
+      CheckboxGroupValidationApi.schema.safeParse({text: {'@path': '/msg'}, variant: 'error'})
+        .success,
     ).toBe(true);
   });
 

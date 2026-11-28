@@ -1,16 +1,16 @@
 import type {ReactNode} from 'react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
-import {SurfaceApi, type SurfaceProps} from './surface.schema.js';
+import {createComponentImplementation} from '@a2ui/react';
+import {SurfaceContainerApi, type SurfaceContainerProps} from './surface-container.schema.js';
 
-type SurfaceViewProps = Omit<SurfaceProps, 'child'> & {children?: ReactNode};
+type SurfaceContainerViewProps = Omit<SurfaceContainerProps, 'child'> & {children?: ReactNode};
 
-export function SurfaceView({
+export function SurfaceContainerView({
   container = 'lowest',
   shape = 'large',
   padding = 'medium',
   elevation = 'level0',
   children,
-}: SurfaceViewProps) {
+}: SurfaceContainerViewProps) {
   return (
     <div
       className="gc-surface"
@@ -24,13 +24,16 @@ export function SurfaceView({
   );
 }
 
-export const Surface = createComponentImplementation(SurfaceApi, ({props, buildChild}) => (
-  <SurfaceView
-    container={props.container}
-    shape={props.shape}
-    padding={props.padding}
-    elevation={props.elevation}
-  >
-    {buildChild(props.child)}
-  </SurfaceView>
-));
+export const SurfaceContainer = createComponentImplementation(
+  SurfaceContainerApi,
+  ({props, buildChild}) => (
+    <SurfaceContainerView
+      container={props.container}
+      shape={props.shape}
+      padding={props.padding}
+      elevation={props.elevation}
+    >
+      {buildChild(props.child)}
+    </SurfaceContainerView>
+  ),
+);

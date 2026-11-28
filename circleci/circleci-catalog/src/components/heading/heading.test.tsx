@@ -15,7 +15,7 @@ test('each size is its own heading level', () => {
 });
 
 test('binds its text', () => {
-  renderTree([{id: 'root', component: 'Heading', text: {path: '/job/name'}}], {
+  renderTree([{id: 'root', component: 'Heading', text: {'@path': '/job/name'}}], {
     data: {job: {name: 'unit-tests'}},
   });
   expect(screen.getByRole('heading', {name: 'unit-tests'})).toBeInTheDocument();

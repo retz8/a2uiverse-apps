@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {FieldApi} from './field.schema.js';
 
 /** A small muted label over its value. */

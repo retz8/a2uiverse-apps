@@ -25,12 +25,12 @@ describe('ActionListLinkItemApi.schema', () => {
   });
 
   it('accepts a data-binding for href (DynamicString)', () => {
-    expect(ActionListLinkItemApi.schema.safeParse({href: {path: '/url'}}).success).toBe(true);
+    expect(ActionListLinkItemApi.schema.safeParse({href: {'@path': '/url'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for active (DynamicBoolean)', () => {
     expect(
-      ActionListLinkItemApi.schema.safeParse({href: 'https://x', active: {path: '/current'}})
+      ActionListLinkItemApi.schema.safeParse({href: 'https://x', active: {'@path': '/current'}})
         .success,
     ).toBe(true);
   });

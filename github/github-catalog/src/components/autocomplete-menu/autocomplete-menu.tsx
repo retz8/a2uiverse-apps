@@ -1,6 +1,6 @@
 import {type ComponentProps, type ElementType, type ReactNode, useEffect, useState} from 'react';
 import {Autocomplete as PrimerAutocomplete} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {AutocompleteMenuApi} from './autocomplete-menu.schema.js';
 import {iconComponent} from '../../shared/icon-component.js';
 

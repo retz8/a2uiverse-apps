@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer NavList.Group, props-only. A container that groups related
@@ -13,7 +13,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  *   HTML-`<li>` attribute spread are dropped).
  */
 export const NavListGroupApi = {
-  name: 'NavList.Group',
+  name: 'NavListGroup',
   schema: z
     .object({
       children: CommonSchemas.ChildList.optional(),

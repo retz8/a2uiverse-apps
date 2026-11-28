@@ -48,7 +48,7 @@ describe('ActionListTrailingActionApi.schema', () => {
       ActionListTrailingActionApi.schema.safeParse({
         icon: 'i',
         label: 'x',
-        action: {functionCall: {call: 'consoleLog', args: {message: 'hi'}}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}}},
       }).success,
     ).toBe(true);
   });
@@ -66,7 +66,7 @@ describe('ActionListTrailingActionApi.schema', () => {
       ActionListTrailingActionApi.schema.safeParse({
         icon: 'i',
         label: 'x',
-        loading: {path: '/busy'},
+        loading: {'@path': '/busy'},
       }).success,
     ).toBe(true);
   });

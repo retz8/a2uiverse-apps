@@ -16,7 +16,7 @@ describe('RadioGroupApi.schema', () => {
         action: {event: {name: 'select', context: {}}},
         disabled: true,
         required: true,
-        'aria-labelledby': 'external-label',
+        ariaLabelledBy: 'external-label',
       }).success,
     ).toBe(true);
   });
@@ -40,7 +40,7 @@ describe('RadioGroupApi.schema', () => {
       RadioGroupApi.schema.safeParse({
         children: ['option'],
         name: 'choices',
-        disabled: {path: '/locked'},
+        disabled: {'@path': '/locked'},
       }).success,
     ).toBe(true);
   });
@@ -50,7 +50,7 @@ describe('RadioGroupApi.schema', () => {
       RadioGroupApi.schema.safeParse({
         children: ['option'],
         name: 'choices',
-        action: {functionCall: {call: 'consoleLog', args: {message: 'x'}, returnType: 'void'}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'x'}, returnType: 'void'}},
       }).success,
     ).toBe(true);
   });

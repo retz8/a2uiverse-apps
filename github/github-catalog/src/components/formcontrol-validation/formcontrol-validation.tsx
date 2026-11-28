@@ -1,5 +1,5 @@
 import {FormControl as PrimerFormControl} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {FormControlValidationApi} from './formcontrol-validation.schema.js';
 
 /** Resolved props: the DynamicString `text` is a plain string, and the bindable `variant` union

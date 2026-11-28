@@ -49,7 +49,7 @@ describe('ActionBarIconButtonApi.schema', () => {
         icon: 'glyph',
         action,
         accessibility,
-        disabled: {path: '/saved'},
+        disabled: {'@path': '/saved'},
       }).success,
     ).toBe(true);
   });

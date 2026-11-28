@@ -6,7 +6,7 @@ test('each row of a template draws its own status, toned by its word', () => {
   renderTree(
     [
       {id: 'root', component: 'Stack', children: {componentId: 'badge', path: '/runs'}},
-      {id: 'badge', component: 'StatusBadge', status: {path: 'status'}},
+      {id: 'badge', component: 'StatusBadge', status: {'@path': 'status'}},
     ],
     {data: {runs: [{status: 'Failed'}, {status: 'Success'}, {status: 'Canceled'}]}},
   );

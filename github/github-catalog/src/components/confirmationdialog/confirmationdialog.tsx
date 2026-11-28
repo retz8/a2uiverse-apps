@@ -9,7 +9,7 @@ import {
 } from 'react';
 import {Button, IconButton} from '@primer/react';
 import {XIcon} from '@primer/octicons-react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {ConfirmationDialogApi} from './confirmationdialog.schema.js';
 import {renderChildList} from '../../shared/child-list.js';
 

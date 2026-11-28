@@ -1,6 +1,6 @@
 import type {ComponentType, ReactElement, ReactNode} from 'react';
 import {UnderlineNav as PrimerUnderlineNav} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {UnderlineNavItemApi} from './underline-nav-item.schema.js';
 
 type AriaCurrent = 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false';
@@ -12,7 +12,7 @@ type AriaCurrent = 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'fa
  */
 const Item = PrimerUnderlineNav.Item as unknown as ComponentType<{
   href?: string;
-  'aria-current'?: AriaCurrent;
+  ariaCurrent?: AriaCurrent;
   counter?: number | string;
   leadingVisual?: ReactElement;
   onSelect?: () => void;
@@ -65,7 +65,7 @@ export const UnderlineNavItemComponent = createComponentImplementation(
     <UnderlineNavItemView
       text={props.text}
       href={props.href}
-      ariaCurrent={props['aria-current']}
+      ariaCurrent={props.ariaCurrent}
       counter={props.counter}
       leadingVisual={props.leadingVisual ? buildChild(props.leadingVisual) : undefined}
       onSelect={props.action}

@@ -1,6 +1,6 @@
 import * as octicons from '@primer/octicons-react';
 import type {Icon as OcticonComponent} from '@primer/octicons-react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {IconApi, ICON_FILLS} from './icon.schema.js';
 
 /** The octicons namespace as a name-keyed lookup of icon components. */

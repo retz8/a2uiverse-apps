@@ -1,6 +1,6 @@
 import type {MouseEvent} from 'react';
 import {Pagination as PrimerPagination} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {PaginationApi} from './pagination.schema.js';
 
 /** Resolved accessibility: nested DynamicStrings are plain strings after the binder resolves them. */
@@ -53,9 +53,9 @@ export function PaginationView({
   );
 }
 
-/** True when the raw `currentPage` prop is a `{path}` data binding (controlled mode). */
+/** True when the raw `currentPage` prop is a `{'@path'}` data binding (controlled mode). */
 function isBinding(value: unknown): boolean {
-  return typeof value === 'object' && value !== null && 'path' in value;
+  return typeof value === 'object' && value !== null && '@path' in value;
 }
 
 /**
@@ -64,7 +64,7 @@ function isBinding(value: unknown): boolean {
  *   auto-generated two-way setter. The binder always materializes that setter for a `DynamicNumber`
  *   prop — for a literal value it exists but no-ops (see GenerateSetters in @a2ui/web_core
  *   generic-binder), so its mere presence can NOT distinguish the modes. Instead we read the raw
- *   `currentPage` from the component model: a `{path}` binding means controlled. Controlled →
+ *   `currentPage` from the component model: a `{'@path'}` binding means controlled. Controlled →
  *   `onPageChange` intercepts the click (preventDefault) and writes the new page on-surface;
  *   uncontrolled (literal `currentPage`) → no `onPageChange`, so the templated `href` navigates and
  *   pages stay real, shareable links.

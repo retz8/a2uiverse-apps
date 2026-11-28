@@ -1,6 +1,6 @@
 import type React from 'react';
 import {ToggleSwitch as PrimerToggleSwitch} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {ToggleSwitchApi} from './toggleswitch.schema.js';
 
 /** Resolved accessibility: the nested DynamicStrings are plain strings post-binder. */

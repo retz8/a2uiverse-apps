@@ -1,5 +1,9 @@
 import {z} from 'zod';
-import {createFunctionImplementation, NumericImplementation} from '@a2ui/web_core/v0_9';
+import {
+  createFunctionImplementation,
+  NumericV1Point0Implementation,
+  type ValidationResult,
+} from '@a2ui/web_core/v1_0';
 
 /**
  * The basic catalog's `numeric` range validator, adopted per task 7.9. Args authored here,
@@ -13,7 +17,7 @@ import {createFunctionImplementation, NumericImplementation} from '@a2ui/web_cor
 export const numeric = createFunctionImplementation(
   {
     name: 'numeric',
-    returnType: 'boolean',
+    returnType: 'validationResult',
     schema: z.object({
       value: z.coerce.number(),
       min: z.coerce.number().optional(),
@@ -21,5 +25,5 @@ export const numeric = createFunctionImplementation(
     }),
   },
   (args, context, abortSignal) =>
-    NumericImplementation.execute(args, context, abortSignal) as boolean,
+    NumericV1Point0Implementation.execute(args, context, abortSignal) as ValidationResult,
 );

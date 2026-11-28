@@ -39,13 +39,13 @@ describe('TruncateApi.schema', () => {
   });
 
   it('accepts a data-binding for text (DynamicString)', () => {
-    expect(TruncateApi.schema.safeParse({text: {path: '/full'}, title: 'main.ts'}).success).toBe(
+    expect(TruncateApi.schema.safeParse({text: {'@path': '/full'}, title: 'main.ts'}).success).toBe(
       true,
     );
   });
 
   it('accepts a data-binding for title (DynamicString)', () => {
-    expect(TruncateApi.schema.safeParse({text: 'main.ts', title: {path: '/full'}}).success).toBe(
+    expect(TruncateApi.schema.safeParse({text: 'main.ts', title: {'@path': '/full'}}).success).toBe(
       true,
     );
   });

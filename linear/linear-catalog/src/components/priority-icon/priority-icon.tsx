@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {BARS, levelOf, type PriorityLevel} from './level.js';
 import {PriorityIconApi} from './priority-icon.schema.js';
 

@@ -31,7 +31,7 @@ describe('RadioApi.schema', () => {
     expect(
       RadioApi.schema.safeParse({
         value: 'o',
-        action: {functionCall: {call: 'consoleLog', args: {message: 'hi'}}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}}},
       }).success,
     ).toBe(true);
   });
@@ -45,13 +45,15 @@ describe('RadioApi.schema', () => {
   });
 
   it('accepts a data-binding for checked (DynamicBoolean)', () => {
-    expect(RadioApi.schema.safeParse({value: 'o', checked: {path: '/selected'}}).success).toBe(
+    expect(RadioApi.schema.safeParse({value: 'o', checked: {'@path': '/selected'}}).success).toBe(
       true,
     );
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
-    expect(RadioApi.schema.safeParse({value: 'o', disabled: {path: '/locked'}}).success).toBe(true);
+    expect(RadioApi.schema.safeParse({value: 'o', disabled: {'@path': '/locked'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts accessibility label and description', () => {

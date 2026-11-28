@@ -49,7 +49,7 @@ describe('SplitPageLayoutPaneApi.schema', () => {
 
   it('accepts a data-binding for currentWidth (DynamicNumber)', () => {
     expect(
-      SplitPageLayoutPaneApi.schema.safeParse({currentWidth: {path: '/paneWidth'}}).success,
+      SplitPageLayoutPaneApi.schema.safeParse({currentWidth: {'@path': '/paneWidth'}}).success,
     ).toBe(true);
   });
 

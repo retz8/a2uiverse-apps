@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import type {IconName} from '../../icons.generated.js';
 import {Glyph} from '../../shared/glyph.js';
 import {ButtonApi} from './button.schema.js';

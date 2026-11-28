@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {IconApi, type IconName} from './icon.schema.js';
 
 /** A circle as a path, so every glyph is one `d`. */

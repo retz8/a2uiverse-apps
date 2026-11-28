@@ -1,6 +1,6 @@
 import {useContext, type ReactNode} from 'react';
 import {TreeView as PrimerTreeView} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {TreeViewTrailingVisualApi} from './treeview-trailingvisual.schema.js';
 import {SlotDrawnContext} from '../../shared/slot-drawn.js';
 

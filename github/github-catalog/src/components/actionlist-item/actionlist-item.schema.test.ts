@@ -34,21 +34,25 @@ describe('ActionListItemApi.schema', () => {
   it('accepts a functionCall action', () => {
     expect(
       ActionListItemApi.schema.safeParse({
-        action: {functionCall: {call: 'consoleLog', args: {message: 'hi'}}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}}},
       }).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for selected (DynamicBoolean)', () => {
-    expect(ActionListItemApi.schema.safeParse({selected: {path: '/assigned'}}).success).toBe(true);
+    expect(ActionListItemApi.schema.safeParse({selected: {'@path': '/assigned'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
-    expect(ActionListItemApi.schema.safeParse({disabled: {path: '/removed'}}).success).toBe(true);
+    expect(ActionListItemApi.schema.safeParse({disabled: {'@path': '/removed'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts a data-binding for inactiveText (DynamicString)', () => {
-    expect(ActionListItemApi.schema.safeParse({inactiveText: {path: '/reason'}}).success).toBe(
+    expect(ActionListItemApi.schema.safeParse({inactiveText: {'@path': '/reason'}}).success).toBe(
       true,
     );
   });

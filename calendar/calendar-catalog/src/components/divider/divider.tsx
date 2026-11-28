@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {DividerApi} from './divider.schema.js';
 
 export function DividerView({inset = 'none'}: {inset?: 'none' | 'start' | 'middle'}) {

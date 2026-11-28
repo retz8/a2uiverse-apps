@@ -11,8 +11,8 @@ describe('PageHeaderNavigationApi.schema', () => {
       PageHeaderNavigationApi.schema.safeParse({
         children: ['a'],
         as: 'nav',
-        'aria-label': 'Tabs',
-        'aria-labelledby': 'nav-title',
+        ariaLabel: 'Tabs',
+        ariaLabelledBy: 'nav-title',
         hidden: false,
       }).success,
     ).toBe(true);
@@ -34,7 +34,7 @@ describe('PageHeaderNavigationApi.schema', () => {
   });
 
   it('accepts a data-binding for aria-label (DynamicString)', () => {
-    expect(PageHeaderNavigationApi.schema.safeParse({'aria-label': {path: '/label'}}).success).toBe(
+    expect(PageHeaderNavigationApi.schema.safeParse({ariaLabel: {'@path': '/label'}}).success).toBe(
       true,
     );
   });

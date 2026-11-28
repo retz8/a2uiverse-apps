@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /** A view's surface: a bordered, rounded panel one step above the page, holding one child. */
 export const PanelApi = {

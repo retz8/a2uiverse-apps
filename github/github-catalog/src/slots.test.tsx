@@ -6,8 +6,8 @@
  */
 import {cleanup, fireEvent, render, screen, within} from '@testing-library/react';
 import {ActionBar as PrimerActionBar} from '@primer/react';
-import {A2uiSurface} from '@a2ui/react/v0_9';
-import {MessageProcessor, type A2uiMessage} from '@a2ui/web_core/v0_9';
+import {A2uiSurface} from '@a2ui/react';
+import {MessageProcessor, type AgentToRendererMessage} from '@a2ui/web_core/v1_0';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {CATALOG} from './catalog';
 import {Provider} from './provider';
@@ -18,10 +18,10 @@ type Component = Record<string, unknown>;
 function paint(components: Component[], data: Record<string, unknown> = {}) {
   const processor = new MessageProcessor([CATALOG], async () => {});
   processor.processMessages([
-    {version: 'v0.9', createSurface: {surfaceId: 's', catalogId: CATALOG.id}},
-    {version: 'v0.9', updateDataModel: {surfaceId: 's', path: '/', value: data}},
-    {version: 'v0.9', updateComponents: {surfaceId: 's', components}},
-  ] as unknown as A2uiMessage[]);
+    {version: '1.0', createSurface: {surfaceId: 's', catalogId: CATALOG.id}},
+    {version: '1.0', updateDataModel: {surfaceId: 's', path: '/', value: data}},
+    {version: '1.0', updateComponents: {surfaceId: 's', components}},
+  ] as unknown as AgentToRendererMessage[]);
   return render(
     <Provider>
       <A2uiSurface surface={processor.model.getSurface('s')!} />
@@ -43,12 +43,12 @@ function expectEveryChildBuilt(container: HTMLElement) {
   expect(container.textContent).not.toMatch(/Unresolved|Unknown component|\[Loading/);
 }
 
-describe('ActionList.Item', () => {
+describe('ActionListItem', () => {
   const item = (id: string, label: string) => [
-    {id, component: 'ActionList.Item', children: [`${id}-lv`, `${id}-label`]},
-    {id: `${id}-lv`, component: 'ActionList.LeadingVisual', children: [`${id}-icon`]},
-    {id: `${id}-icon`, component: 'Icon', name: 'repo'},
-    {id: `${id}-label`, component: 'Text', text: label},
+    {id, component: 'ActionListItem', children: [`${id}_lv`, `${id}_label`]},
+    {id: `${id}_lv`, component: 'ActionListLeadingVisual', children: [`${id}_icon`]},
+    {id: `${id}_icon`, component: 'Icon', name: 'repo'},
+    {id: `${id}_label`, component: 'Text', text: label},
   ];
 
   it('puts its leading visual in its slot, beside the label rather than inside it', () => {
@@ -84,7 +84,7 @@ describe('FormControl', () => {
         {id: 'root', component: 'FormControl', children: ['label', 'caption', 'input']},
         {id: 'label', component: 'FormControlLabel', text: 'Comment'},
         {id: 'caption', component: 'FormControlCaption', text: 'Markdown is supported.'},
-        {id: 'input', component: 'TextInput', value: {path: '/comment'}},
+        {id: 'input', component: 'TextInput', value: {'@path': '/comment'}},
       ],
       {comment: ''},
     );
@@ -96,15 +96,15 @@ describe('FormControl', () => {
   });
 });
 
-describe('NavList.Item', () => {
+describe('NavListItem', () => {
   it('nests its sub-navigation, each sub-item built', () => {
     const {container} = paint([
       {id: 'root', component: 'NavList', children: ['item']},
-      {id: 'item', component: 'NavList.Item', children: ['item-label', 'sub']},
-      {id: 'item-label', component: 'Text', text: 'Settings'},
-      {id: 'sub', component: 'NavList.SubNav', children: ['sub-item']},
-      {id: 'sub-item', component: 'NavList.Item', href: '#profile', children: ['sub-label']},
-      {id: 'sub-label', component: 'Text', text: 'Profile'},
+      {id: 'item', component: 'NavListItem', children: ['item_label', 'sub']},
+      {id: 'item_label', component: 'Text', text: 'Settings'},
+      {id: 'sub', component: 'NavListSubNav', children: ['sub_item']},
+      {id: 'sub_item', component: 'NavListItem', href: '#profile', children: ['sub_label']},
+      {id: 'sub_label', component: 'Text', text: 'Profile'},
     ]);
     // The item opens and closes its sub-navigation, which lists the sub-item under it.
     expect(screen.getByText('Settings').closest('[aria-expanded]')).not.toBeNull();
@@ -118,10 +118,10 @@ describe('TreeViewItem', () => {
   it('shows its leading visual with the icon built inside', () => {
     const {container} = paint([
       {id: 'root', component: 'TreeView', children: ['dir'], accessibility: {label: 'Files'}},
-      {id: 'dir', component: 'TreeViewItem', children: ['dir-lv', 'dir-label']},
-      {id: 'dir-lv', component: 'TreeViewLeadingVisual', child: 'dir-icon', label: 'Folder'},
-      {id: 'dir-icon', component: 'Icon', name: 'repo'},
-      {id: 'dir-label', component: 'Text', text: 'src'},
+      {id: 'dir', component: 'TreeViewItem', children: ['dir_lv', 'dir_label']},
+      {id: 'dir_lv', component: 'TreeViewLeadingVisual', child: 'dir_icon', label: 'Folder'},
+      {id: 'dir_icon', component: 'Icon', name: 'repo'},
+      {id: 'dir_label', component: 'Text', text: 'src'},
     ]);
     const icon = screen.getByRole('treeitem').querySelector('svg');
     expect(icon).not.toBeNull();
@@ -144,11 +144,11 @@ describe('SelectPanel', () => {
           title: 'Labels',
           children: ['bug', 'docs'],
         },
-        {id: 'anchor', component: 'Button', child: 'anchor-text', action: {event: {name: 'pick'}}},
-        {id: 'anchor-text', component: 'Text', text: 'Pick labels'},
-        {id: 'bug', component: 'SelectPanel.Item', text: 'bug', leadingVisual: 'bug-icon'},
-        {id: 'bug-icon', component: 'Icon', name: 'bug'},
-        {id: 'docs', component: 'SelectPanel.Item', text: 'documentation'},
+        {id: 'anchor', component: 'Button', child: 'anchor_text', action: {event: {name: 'pick'}}},
+        {id: 'anchor_text', component: 'Text', text: 'Pick labels'},
+        {id: 'bug', component: 'SelectPanelItem', text: 'bug', leadingVisual: 'bug_icon'},
+        {id: 'bug_icon', component: 'Icon', name: 'bug'},
+        {id: 'docs', component: 'SelectPanelItem', text: 'documentation'},
       ],
       {},
     );
@@ -169,16 +169,16 @@ describe('SelectPanel', () => {
           title: 'Labels',
           children: {componentId: 'row', path: '/labels'},
         },
-        {id: 'anchor', component: 'Button', child: 'anchor-text', action: {event: {name: 'pick'}}},
-        {id: 'anchor-text', component: 'Text', text: 'Pick labels'},
+        {id: 'anchor', component: 'Button', child: 'anchor_text', action: {event: {name: 'pick'}}},
+        {id: 'anchor_text', component: 'Text', text: 'Pick labels'},
         {
           id: 'row',
-          component: 'SelectPanel.Item',
-          text: {path: 'name'},
-          selected: {path: 'picked'},
-          leadingVisual: 'row-icon',
+          component: 'SelectPanelItem',
+          text: {'@path': 'name'},
+          selected: {'@path': 'picked'},
+          leadingVisual: 'row_icon',
         },
-        {id: 'row-icon', component: 'Icon', name: 'tag'},
+        {id: 'row_icon', component: 'Icon', name: 'tag'},
       ],
       {
         labels: [
@@ -201,12 +201,12 @@ describe('ActionMenu', () => {
   it('takes its button as the anchor that opens it', () => {
     const {container} = paint([
       {id: 'root', component: 'ActionMenu', children: ['button', 'overlay']},
-      {id: 'button', component: 'ActionMenu.Button', child: 'button-text'},
-      {id: 'button-text', component: 'Text', text: 'Options'},
-      {id: 'overlay', component: 'ActionMenu.Overlay', children: ['list']},
+      {id: 'button', component: 'ActionMenuButton', child: 'button_text'},
+      {id: 'button_text', component: 'Text', text: 'Options'},
+      {id: 'overlay', component: 'ActionMenuOverlay', children: ['list']},
       {id: 'list', component: 'ActionList', children: ['copy']},
-      {id: 'copy', component: 'ActionList.Item', children: ['copy-label']},
-      {id: 'copy-label', component: 'Text', text: 'Copy link'},
+      {id: 'copy', component: 'ActionListItem', children: ['copy_label']},
+      {id: 'copy_label', component: 'Text', text: 'Copy link'},
     ]);
     // Primer wires the anchor on the element around the button.
     const anchor = screen.getByRole('button', {name: 'Options'}).closest('[aria-haspopup="true"]');
@@ -217,22 +217,22 @@ describe('ActionMenu', () => {
   });
 });
 
-describe('ActionBar.Menu', () => {
+describe('ActionBarMenu', () => {
   it('shows a trailing visual that names an icon as the icon, and one that is text as text', () => {
     const {container} = paint([
       {id: 'root', component: 'ActionBar', children: ['menu'], accessibility: {label: 'Tools'}},
       {
         id: 'menu',
-        component: 'ActionBar.Menu',
-        icon: 'menu-icon',
+        component: 'ActionBarMenu',
+        icon: 'menu_icon',
         accessibility: {label: 'More'},
         items: [
-          {label: 'Pin', trailingVisual: 'pin-icon'},
+          {label: 'Pin', trailingVisual: 'pin_icon'},
           {label: 'Copy', trailingVisual: '⌘C'},
         ],
       },
-      {id: 'menu-icon', component: 'Icon', name: 'kebab-horizontal'},
-      {id: 'pin-icon', component: 'Icon', name: 'pin'},
+      {id: 'menu_icon', component: 'Icon', name: 'kebab-horizontal'},
+      {id: 'pin_icon', component: 'Icon', name: 'pin'},
     ]);
     fireEvent.click(screen.getByRole('button', {name: 'More'}));
     const menu = screen.getByRole('menu');
@@ -248,13 +248,13 @@ describe('ActionBar.Menu', () => {
       {id: 'root', component: 'ActionBar', children: ['menu'], accessibility: {label: 'Tools'}},
       {
         id: 'menu',
-        component: 'ActionBar.Menu',
-        icon: 'menu-icon',
+        component: 'ActionBarMenu',
+        icon: 'menu_icon',
         accessibility: {label: 'More'},
-        items: [{label: 'Move', items: [{label: 'Archive', leadingVisual: 'archive-icon'}]}],
+        items: [{label: 'Move', items: [{label: 'Archive', leadingVisual: 'archive_icon'}]}],
       },
-      {id: 'menu-icon', component: 'Icon', name: 'kebab-horizontal'},
-      {id: 'archive-icon', component: 'Icon', name: 'archive'},
+      {id: 'menu_icon', component: 'Icon', name: 'kebab-horizontal'},
+      {id: 'archive_icon', component: 'Icon', name: 'archive'},
     ]);
     fireEvent.click(screen.getByRole('button', {name: 'More'}));
     fireEvent.click(within(screen.getByRole('menu')).getByText('Move'));
@@ -268,12 +268,12 @@ describe('ActionBar.Menu', () => {
       {id: 'root', component: 'ActionBar', children: ['menu'], accessibility: {label: 'Tools'}},
       {
         id: 'menu',
-        component: 'ActionBar.Menu',
-        icon: 'menu-icon',
+        component: 'ActionBarMenu',
+        icon: 'menu_icon',
         accessibility: {label: 'More'},
         items: [{label: 'Copy', trailingVisual: '⌘C'}],
       },
-      {id: 'menu-icon', component: 'Icon', name: 'kebab-horizontal'},
+      {id: 'menu_icon', component: 'Icon', name: 'kebab-horizontal'},
     ]);
     fireEvent.click(screen.getByRole('button', {name: 'More'}));
     const copy = within(screen.getByRole('menu')).getByText('Copy').closest('li')!;
@@ -290,13 +290,13 @@ describe('ActionBar.Menu', () => {
       {id: 'root', component: 'ActionBar', children: ['menu'], accessibility: {label: 'Tools'}},
       {
         id: 'menu',
-        component: 'ActionBar.Menu',
-        icon: 'menu-icon',
+        component: 'ActionBarMenu',
+        icon: 'menu_icon',
         accessibility: {label: 'More'},
         overflowIcon: 'none',
         items: [{label: 'Copy'}],
       },
-      {id: 'menu-icon', component: 'Icon', name: 'kebab-horizontal'},
+      {id: 'menu_icon', component: 'Icon', name: 'kebab-horizontal'},
     ]);
     expect(menu).toHaveBeenCalled();
     expect(menu.mock.lastCall?.[0]).toMatchObject({overflowIcon: 'none'});

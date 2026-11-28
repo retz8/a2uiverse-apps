@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 import {responsive} from '../../shared/responsive.js';
 import {regionPaddingEnum} from '../../shared/page-layout-region.js';
 
@@ -22,7 +22,7 @@ import {regionPaddingEnum} from '../../shared/page-layout-region.js';
  * `.strict()` forbids any prop outside this surface.
  */
 export const SplitPageLayoutContentApi = {
-  name: 'SplitPageLayout.Content',
+  name: 'SplitPageLayoutContent',
   schema: z
     .object({
       children: CommonSchemas.ChildList.optional(),

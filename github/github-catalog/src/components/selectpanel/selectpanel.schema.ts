@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer `SelectPanel`, props-only. A dialog that lets a user find
@@ -25,7 +25,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * - the remaining props are panel chrome / list configuration lifted from Primer verbatim.
  *
  * Dropped/deferred (no A2UI representation), per the decision doc: `selected`/`onSelectedChange`
- * (represented by the per-item `SelectPanel.Item.selected` bindings), `onFilterChange` (represented
+ * (represented by the per-item `SelectPanelItem.selected` bindings), `onFilterChange` (represented
  * by the two-way `filterValue` write-back), `placeholder` (superseded by the synthetic `anchor`),
  * `renderAnchor`/`anchorRef`/`anchorId` (function/ref/id anchor wiring), `footer` (deprecated),
  * `initialLoadingType`/`loadingType` (loader-style knobs), `message.icon`/`message.action` and

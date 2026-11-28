@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import {Autocomplete as PrimerAutocomplete} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {AutocompleteOverlayApi} from './autocomplete-overlay.schema.js';
 import {renderChildList} from '../../shared/child-list.js';
 

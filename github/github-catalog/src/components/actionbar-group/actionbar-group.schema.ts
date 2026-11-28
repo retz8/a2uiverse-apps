@@ -1,9 +1,9 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer `ActionBar.Group` (exported as `ActionBarGroup`),
- * props-only (component name `ActionBar.Group`). A presentational grouping container that keeps
+ * props-only (component name `ActionBarGroup`). A presentational grouping container that keeps
  * related toolbar buttons together and collapses them into the overflow menu as a unit.
  *
  * - `children` is the synthetic content channel, typed `CommonSchemas.ChildList` (a static array
@@ -14,7 +14,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * forbids any prop outside this surface.
  */
 export const ActionBarGroupApi = {
-  name: 'ActionBar.Group',
+  name: 'ActionBarGroup',
   schema: z
     .object({
       children: CommonSchemas.ChildList.optional(),

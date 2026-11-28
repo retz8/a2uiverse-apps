@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {TextApi, type TextProps} from './text.schema.js';
 
 type TextViewProps = Omit<TextProps, 'text'> & {text: string};

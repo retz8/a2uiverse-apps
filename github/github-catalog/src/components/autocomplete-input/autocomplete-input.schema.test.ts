@@ -52,16 +52,18 @@ describe('AutocompleteInputApi.schema', () => {
   });
 
   it('accepts a data-binding for value (DynamicString)', () => {
-    expect(AutocompleteInputApi.schema.safeParse({value: {path: '/query'}}).success).toBe(true);
+    expect(AutocompleteInputApi.schema.safeParse({value: {'@path': '/query'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
-    expect(AutocompleteInputApi.schema.safeParse({disabled: {path: '/locked'}}).success).toBe(true);
+    expect(AutocompleteInputApi.schema.safeParse({disabled: {'@path': '/locked'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts a data-binding for validationStatus (the enum|DataBinding union)', () => {
     expect(
-      AutocompleteInputApi.schema.safeParse({validationStatus: {path: '/validation'}}).success,
+      AutocompleteInputApi.schema.safeParse({validationStatus: {'@path': '/validation'}}).success,
     ).toBe(true);
   });
 });

@@ -1,5 +1,9 @@
 import {z} from 'zod';
-import {createFunctionImplementation, RegexImplementation} from '@a2ui/web_core/v0_9';
+import {
+  createFunctionImplementation,
+  RegexV1Point0Implementation,
+  type ValidationResult,
+} from '@a2ui/web_core/v1_0';
 import {CoercedRequiredString} from '../shared/coerced-args.js';
 
 /**
@@ -10,9 +14,9 @@ import {CoercedRequiredString} from '../shared/coerced-args.js';
 export const regex = createFunctionImplementation(
   {
     name: 'regex',
-    returnType: 'boolean',
+    returnType: 'validationResult',
     schema: z.object({value: CoercedRequiredString, pattern: CoercedRequiredString}),
   },
   (args, context, abortSignal) =>
-    RegexImplementation.execute(args, context, abortSignal) as boolean,
+    RegexV1Point0Implementation.execute(args, context, abortSignal) as ValidationResult,
 );

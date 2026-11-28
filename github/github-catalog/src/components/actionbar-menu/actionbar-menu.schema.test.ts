@@ -2,7 +2,7 @@ import {describe, it, expect} from 'vitest';
 import {ActionBarMenuApi} from './actionbar-menu.schema.js';
 
 const accessibility = {label: 'Actions'};
-const action = {functionCall: {call: 'consoleLog', args: {message: 'x'}, returnType: 'void'}};
+const action = {functionCall: {'@call': 'consoleLog', args: {message: 'x'}, returnType: 'void'}};
 
 describe('ActionBarMenuApi.schema', () => {
   it('accepts a minimal valid ActionBar.Menu (icon + accessibility + items)', () => {

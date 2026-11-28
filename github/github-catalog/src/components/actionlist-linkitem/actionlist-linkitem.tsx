@@ -1,6 +1,6 @@
 import type {ComponentType, ReactNode} from 'react';
 import {ActionList as PrimerActionList} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {ActionListLinkItemApi} from './actionlist-linkitem.schema.js';
 import {renderSlottedChildList, type SlotMap} from '../../shared/slotted-child-list.js';
 
@@ -11,14 +11,14 @@ import {renderSlottedChildList, type SlotMap} from '../../shared/slotted-child-l
  * through to the item's main content.
  */
 const LINK_ITEM_SLOTS: SlotMap = {
-  'ActionList.LeadingVisual': {mode: 'bridge', slot: PrimerActionList.LeadingVisual},
-  'ActionList.TrailingVisual': {mode: 'bridge', slot: PrimerActionList.TrailingVisual},
-  'ActionList.Description': {
+  ActionListLeadingVisual: {mode: 'bridge', slot: PrimerActionList.LeadingVisual},
+  ActionListTrailingVisual: {mode: 'bridge', slot: PrimerActionList.TrailingVisual},
+  ActionListDescription: {
     mode: 'bridge',
     slot: PrimerActionList.Description,
     forward: ['variant'],
   },
-  'ActionList.TrailingAction': {
+  ActionListTrailingAction: {
     mode: 'bridge',
     slot: PrimerActionList.TrailingAction,
     forward: ['loading'],

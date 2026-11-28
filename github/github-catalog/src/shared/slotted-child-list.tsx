@@ -1,5 +1,5 @@
 import {Fragment, type ComponentType, type ReactNode} from 'react';
-import type {ComponentContext} from '@a2ui/web_core/v0_9';
+import type {ComponentContext} from '@a2ui/web_core/v1_0';
 import {childComponentId} from './child-list.js';
 import {SlotDrawnContext} from './slot-drawn.js';
 
@@ -42,7 +42,7 @@ export type SlotSpec =
       forward?: readonly string[];
     };
 
-/** Maps an A2UI component type name (e.g. `'NavList.LeadingVisual'`) to how it slots into its parent. */
+/** Maps an A2UI component type name (e.g. `'NavListLeadingVisual'`) to how it slots into its parent. */
 export type SlotMap = Record<string, SlotSpec>;
 
 /**

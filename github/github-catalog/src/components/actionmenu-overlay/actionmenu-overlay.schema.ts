@@ -1,8 +1,8 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
- * Runtime (zod) representation of Primer `ActionMenu.Overlay` (component name `ActionMenu.Overlay`),
+ * Runtime (zod) representation of Primer `ActionMenu.Overlay` (component name `ActionMenuOverlay`),
  * props-only. The floating surface holding the menu's options, positioned relative to the trigger.
  * Part of the `ActionMenu` compound family (6.39); see `_dev/docs/new-components/actionmenu-overlay.md`.
  *
@@ -22,7 +22,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * bag — the `AnchoredOverlay` precedent; the discrete sizing it reaches is carried directly).
  */
 export const ActionMenuOverlayApi = {
-  name: 'ActionMenu.Overlay',
+  name: 'ActionMenuOverlay',
   schema: z
     .object({
       children: CommonSchemas.ChildList,

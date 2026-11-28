@@ -40,11 +40,13 @@ describe('LinkApi.schema', () => {
 
   it('accepts a data-binding for text (DynamicString)', () => {
     expect(
-      LinkApi.schema.safeParse({text: {path: '/linkText'}, href: 'https://github.com'}).success,
+      LinkApi.schema.safeParse({text: {'@path': '/linkText'}, href: 'https://github.com'}).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for href (DynamicString)', () => {
-    expect(LinkApi.schema.safeParse({text: 'View', href: {path: '/linkUrl'}}).success).toBe(true);
+    expect(LinkApi.schema.safeParse({text: 'View', href: {'@path': '/linkUrl'}}).success).toBe(
+      true,
+    );
   });
 });

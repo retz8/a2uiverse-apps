@@ -1,7 +1,7 @@
 import {type ComponentProps, type ElementType, type ReactNode} from 'react';
 import {ActionBar as PrimerActionBar} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
-import type {ComponentContext} from '@a2ui/web_core/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
+import type {ComponentContext} from '@a2ui/web_core/v1_0';
 import {ActionBarMenuApi} from './actionbar-menu.schema.js';
 import {iconComponent} from '../../shared/icon-component.js';
 import {IconView} from '../icon/icon.js';

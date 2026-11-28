@@ -9,7 +9,7 @@ import {z} from 'zod';
  * schema is an empty object. `.strict()` forbids any prop (there are none to carry).
  */
 export const ActionListDividerApi = {
-  name: 'ActionList.Divider',
+  name: 'ActionListDivider',
   schema: z.object({}).strict(),
 } as const;
 

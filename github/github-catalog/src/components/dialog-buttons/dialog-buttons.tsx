@@ -1,6 +1,6 @@
 import {Dialog as PrimerDialog} from '@primer/react';
 import type {DialogProps as PrimerDialogProps} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {DialogButtonsApi} from './dialog-buttons.schema.js';
 
 type PrimerFooterButtons = NonNullable<PrimerDialogProps['footerButtons']>;

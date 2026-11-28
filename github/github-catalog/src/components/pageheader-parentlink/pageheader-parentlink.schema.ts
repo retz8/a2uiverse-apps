@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 import {responsive} from '../../shared/responsive.js';
 
 /**
@@ -8,12 +8,12 @@ import {responsive} from '../../shared/responsive.js';
  * outside this surface.
  */
 export const PageHeaderParentLinkApi = {
-  name: 'PageHeader.ParentLink',
+  name: 'PageHeaderParentLink',
   schema: z
     .object({
       text: CommonSchemas.DynamicString,
       href: CommonSchemas.DynamicString,
-      'aria-label': CommonSchemas.DynamicString.optional(),
+      ariaLabel: CommonSchemas.DynamicString.optional(),
       hidden: responsive(z.boolean()).optional(),
     })
     .strict(),

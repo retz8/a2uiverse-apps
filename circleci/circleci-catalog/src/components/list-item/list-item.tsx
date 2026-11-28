@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {ListItemApi} from './list-item.schema.js';
 
 /** A row; with an action, the whole row is one button that washes on hover. */

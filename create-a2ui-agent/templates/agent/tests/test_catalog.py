@@ -10,7 +10,7 @@ _ctx = catalog_context(CONFIG)
 def test_catalog_path_points_at_sibling_package():
     path = _ctx.catalog_json_path()
     assert path.is_file()
-    assert path.parts[-4:] == ("__PACKAGE_NAME__", "catalogs", "v0.9.1", "catalog.json")
+    assert path.parts[-4:] == ("__PACKAGE_NAME__", "catalogs", "v1.0", "catalog.json")
 
 
 def test_catalog_id_is_the_hosted_catalog_url():

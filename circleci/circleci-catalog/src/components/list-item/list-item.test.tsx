@@ -1,6 +1,6 @@
 import {fireEvent, screen} from '@testing-library/react';
 import {expect, test} from 'vitest';
-import type {A2uiClientAction} from '@a2ui/web_core/v0_9';
+import type {ActionPayload} from '@a2ui/web_core/v1_0';
 import {renderTree} from '../../testing/render';
 
 test('without an action, a row only shows', () => {
@@ -13,7 +13,7 @@ test('without an action, a row only shows', () => {
 });
 
 test('with an action, the whole row is one button carrying its own target', () => {
-  const actions: A2uiClientAction[] = [];
+  const actions: ActionPayload[] = [];
   renderTree(
     [
       {id: 'root', component: 'List', children: {componentId: 'row', path: '/jobs'}},
@@ -21,9 +21,9 @@ test('with an action, the whole row is one button carrying its own target', () =
         id: 'row',
         component: 'ListItem',
         child: 'name',
-        action: {event: {name: 'open-job', context: {jobId: {path: 'id'}}}},
+        action: {event: {name: 'open-job', context: {jobId: {'@path': 'id'}}}},
       },
-      {id: 'name', component: 'Text', text: {path: 'name'}},
+      {id: 'name', component: 'Text', text: {'@path': 'name'}},
     ],
     {
       data: {

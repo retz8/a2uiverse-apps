@@ -44,7 +44,7 @@ describe('StateLabelApi.schema', () => {
 
   it('accepts a data-binding for text (DynamicString)', () => {
     expect(
-      StateLabelApi.schema.safeParse({text: {path: '/state'}, status: 'pullMerged'}).success,
+      StateLabelApi.schema.safeParse({text: {'@path': '/state'}, status: 'pullMerged'}).success,
     ).toBe(true);
   });
 });

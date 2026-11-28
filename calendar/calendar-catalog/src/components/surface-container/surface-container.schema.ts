@@ -1,12 +1,12 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * A Material 3 surface holding one child: a surface-container tier, a corner shape, padding and
  * an elevation. The tiers step from `lowest`, the brightest in light mode, to `highest`.
  */
-export const SurfaceApi = {
-  name: 'Surface',
+export const SurfaceContainerApi = {
+  name: 'SurfaceContainer',
   schema: z
     .object({
       child: CommonSchemas.ComponentId,
@@ -18,4 +18,4 @@ export const SurfaceApi = {
     .strict(),
 } as const;
 
-export type SurfaceProps = z.infer<typeof SurfaceApi.schema>;
+export type SurfaceContainerProps = z.infer<typeof SurfaceContainerApi.schema>;

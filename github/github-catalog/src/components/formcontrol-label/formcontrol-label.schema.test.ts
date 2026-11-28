@@ -7,7 +7,9 @@ describe('FormControlLabelApi.schema', () => {
   });
 
   it('accepts a bound (path) text label', () => {
-    expect(FormControlLabelApi.schema.safeParse({text: {path: '/labelText'}}).success).toBe(true);
+    expect(FormControlLabelApi.schema.safeParse({text: {'@path': '/labelText'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts the full surface', () => {

@@ -1,6 +1,6 @@
 import type {ChangeEvent, HTMLProps, ReactElement, ReactNode} from 'react';
 import {TextInput as PrimerTextInput} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {TextInputApi} from './textinput.schema.js';
 import {useFormControlInputProps} from '../../shared/form-control-forwarding.js';
 

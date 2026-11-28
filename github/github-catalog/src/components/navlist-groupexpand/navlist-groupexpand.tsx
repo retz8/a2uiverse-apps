@@ -2,7 +2,7 @@ import type {ComponentProps, ElementType} from 'react';
 import * as octicons from '@primer/octicons-react';
 import type {Icon as OcticonComponent} from '@primer/octicons-react';
 import {NavList as PrimerNavList} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {NavListGroupExpandApi} from './navlist-groupexpand.schema.js';
 import {nameToExport} from '../icon/icon.js';
 

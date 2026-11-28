@@ -7,7 +7,7 @@ describe('RadioGroupCaptionApi.schema', () => {
   });
 
   it('accepts a bound (path) text caption', () => {
-    expect(RadioGroupCaptionApi.schema.safeParse({text: {path: '/caption'}}).success).toBe(true);
+    expect(RadioGroupCaptionApi.schema.safeParse({text: {'@path': '/caption'}}).success).toBe(true);
   });
 
   it('rejects a missing required text', () => {

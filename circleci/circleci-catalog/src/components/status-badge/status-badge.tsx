@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {StatusBadgeApi} from './status-badge.schema.js';
 import {StatusGlyph, toneOf} from '../../shared/status.js';
 

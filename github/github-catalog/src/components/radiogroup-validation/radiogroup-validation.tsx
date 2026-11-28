@@ -1,5 +1,5 @@
 import {RadioGroup as PrimerRadioGroup} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {RadioGroupValidationApi} from './radiogroup-validation.schema.js';
 
 /** Resolved props: the DynamicString `text` is a plain string, and the bindable `variant` union

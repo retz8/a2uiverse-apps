@@ -45,9 +45,9 @@ describe('PageLayoutPaneApi.schema', () => {
   });
 
   it('accepts a data-binding for currentWidth (DynamicNumber)', () => {
-    expect(PageLayoutPaneApi.schema.safeParse({currentWidth: {path: '/paneWidth'}}).success).toBe(
-      true,
-    );
+    expect(
+      PageLayoutPaneApi.schema.safeParse({currentWidth: {'@path': '/paneWidth'}}).success,
+    ).toBe(true);
   });
 
   it('rejects unknown props (strict)', () => {

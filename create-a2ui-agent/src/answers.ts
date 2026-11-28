@@ -112,7 +112,7 @@ export function catalogIdUrl(repoUrl: string, repoDirectory: string): string {
     .split(/[\\/]+/)
     .filter(Boolean)
     .join('/');
-  return `${normalizeRepoUrl(repoUrl)}/blob/main/${directory}/catalogs/v0.9.1/catalog.json`;
+  return `${normalizeRepoUrl(repoUrl)}/blob/main/${directory}/catalogs/v1.0/catalog.json`;
 }
 
 export function defaultDescription(displayName: string): string {

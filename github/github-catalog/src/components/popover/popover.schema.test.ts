@@ -20,7 +20,7 @@ describe('PopoverApi.schema', () => {
 
   it('accepts a bound open path (two-way controlled visibility)', () => {
     expect(
-      PopoverApi.schema.safeParse({children: ['popover-content'], open: {path: '/popoverOpen'}})
+      PopoverApi.schema.safeParse({children: ['popover-content'], open: {'@path': '/popoverOpen'}})
         .success,
     ).toBe(true);
   });

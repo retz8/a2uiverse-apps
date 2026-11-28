@@ -1,5 +1,5 @@
 import {PageHeader as PrimerPageHeader} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {PageHeaderTitleApi} from './pageheader-title.schema.js';
 
 /** A resolved `hidden`: either a scalar boolean or Primer's `{narrow, regular, wide}` map. */

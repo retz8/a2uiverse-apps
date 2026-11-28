@@ -4,22 +4,22 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {resolve, dirname} from 'node:path';
 import {z} from 'zod';
-import {BASIC_FUNCTION_APIS} from '@a2ui/web_core/v0_9';
+import {BASIC_FUNCTION_APIS} from '@a2ui/web_core/catalogs/basic/v1';
 import {BASIC_FUNCTION_NAMES, COMPONENTS, FUNCTIONS} from './catalog.registry.js';
 
 type JsonProp = {const?: string; enum?: string[]};
 type JsonComponent = {properties: Record<string, JsonProp>; required: string[]};
 type JsonFunction = {
+  returnType?: string;
   properties: {
-    call: {const?: string};
+    '@call': {const?: string};
     args: {properties: Record<string, unknown>; required?: string[]};
-    returnType: {const?: string};
   };
 };
 
 const catalog = JSON.parse(
   readFileSync(
-    resolve(dirname(fileURLToPath(import.meta.url)), '../catalogs/v0.9.1/catalog.json'),
+    resolve(dirname(fileURLToPath(import.meta.url)), '../catalogs/v1.0/catalog.json'),
     'utf8',
   ),
 ) as {
@@ -138,11 +138,11 @@ describe.each(Object.entries(FUNCTIONS))('function %s: zod ↔ catalog.json pari
   });
 
   it('call discriminator const equals the function key', () => {
-    expect(jsonFn.properties.call?.const).toBe(name);
+    expect(jsonFn.properties['@call']?.const).toBe(name);
   });
 
-  it('returnType const matches the zod returnType', () => {
-    expect(jsonFn.properties.returnType?.const).toBe(fn.returnType);
+  it('returnType matches the zod returnType', () => {
+    expect(jsonFn.returnType).toBe(fn.returnType);
   });
 });
 
@@ -183,7 +183,7 @@ describe('adopted basic-catalog functions track @a2ui/web_core', () => {
     // adopted set is compared against the published basic catalog.json, not the upstream module.
     // A failure here means upstream changed its declared set — adopt the addition or record why not.
     const basicCatalogPath = resolve(
-      dirname(createRequire(import.meta.url).resolve('@a2ui/web_core/v0_9')),
+      dirname(createRequire(import.meta.url).resolve('@a2ui/web_core/v1_0')),
       'schemas/catalogs/basic/catalog.json',
     );
     const declared = JSON.parse(readFileSync(basicCatalogPath, 'utf8')) as {

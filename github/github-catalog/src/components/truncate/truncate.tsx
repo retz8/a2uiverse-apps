@@ -1,6 +1,6 @@
 import type {ComponentType, ReactNode} from 'react';
 import {Truncate as PrimerTruncate} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {TruncateApi, type TruncateProps} from './truncate.schema.js';
 
 /**

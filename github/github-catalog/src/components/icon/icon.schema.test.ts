@@ -38,7 +38,7 @@ describe('IconApi.schema', () => {
 
   it('accepts a data-binding for the accessibility label (DynamicString)', () => {
     expect(
-      IconApi.schema.safeParse({name: 'alert', accessibility: {label: {path: '/iconLabel'}}})
+      IconApi.schema.safeParse({name: 'alert', accessibility: {label: {'@path': '/iconLabel'}}})
         .success,
     ).toBe(true);
   });

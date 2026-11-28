@@ -9,7 +9,7 @@ describe('DialogSubtitleApi.schema', () => {
   });
 
   it('accepts a bound (path) text subtitle', () => {
-    expect(DialogSubtitleApi.schema.safeParse({text: {path: '/dialog/subtitle'}}).success).toBe(
+    expect(DialogSubtitleApi.schema.safeParse({text: {'@path': '/dialog/subtitle'}}).success).toBe(
       true,
     );
   });

@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {StatusIconApi} from './status-icon.schema.js';
 import {FILL, toneOf, type StatusTone} from './tone.js';
 

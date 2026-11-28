@@ -36,13 +36,13 @@ describe('PaginationApi.schema', () => {
 
   it('accepts a data-binding for pageCount (DynamicNumber)', () => {
     expect(
-      PaginationApi.schema.safeParse({pageCount: {path: '/total'}, currentPage: 3}).success,
+      PaginationApi.schema.safeParse({pageCount: {'@path': '/total'}, currentPage: 3}).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for currentPage (DynamicNumber)', () => {
     expect(
-      PaginationApi.schema.safeParse({pageCount: 5, currentPage: {path: '/page'}}).success,
+      PaginationApi.schema.safeParse({pageCount: 5, currentPage: {'@path': '/page'}}).success,
     ).toBe(true);
   });
 });

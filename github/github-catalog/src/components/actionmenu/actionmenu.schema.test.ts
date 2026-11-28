@@ -14,7 +14,7 @@ describe('ActionMenuApi.schema', () => {
 
   it('accepts a bound open path (two-way controlled visibility)', () => {
     expect(
-      ActionMenuApi.schema.safeParse({children: ['trigger', 'overlay'], open: {path: '/open'}})
+      ActionMenuApi.schema.safeParse({children: ['trigger', 'overlay'], open: {'@path': '/open'}})
         .success,
     ).toBe(true);
   });

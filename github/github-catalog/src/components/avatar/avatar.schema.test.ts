@@ -23,11 +23,11 @@ describe('AvatarApi.schema', () => {
   });
 
   it('accepts a data-binding for src (DynamicString)', () => {
-    expect(AvatarApi.schema.safeParse({src: {path: '/avatarUrl'}}).success).toBe(true);
+    expect(AvatarApi.schema.safeParse({src: {'@path': '/avatarUrl'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for alt (DynamicString)', () => {
-    expect(AvatarApi.schema.safeParse({src, alt: {path: '/altText'}}).success).toBe(true);
+    expect(AvatarApi.schema.safeParse({src, alt: {'@path': '/altText'}}).success).toBe(true);
   });
 
   it('rejects a non-numeric size', () => {

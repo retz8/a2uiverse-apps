@@ -40,7 +40,7 @@ describe('ToggleSwitchApi.schema', () => {
       ToggleSwitchApi.schema.safeParse({
         checked: false,
         accessibility,
-        action: {functionCall: {call: 'consoleLog', args: {message: 'hi'}}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}}},
       }).success,
     ).toBe(true);
   });
@@ -77,7 +77,7 @@ describe('ToggleSwitchApi.schema', () => {
 
   it('accepts a data-binding for checked (DynamicBoolean)', () => {
     expect(
-      ToggleSwitchApi.schema.safeParse({checked: {path: '/setting'}, accessibility}).success,
+      ToggleSwitchApi.schema.safeParse({checked: {'@path': '/setting'}, accessibility}).success,
     ).toBe(true);
   });
 
@@ -86,7 +86,7 @@ describe('ToggleSwitchApi.schema', () => {
       ToggleSwitchApi.schema.safeParse({
         checked: false,
         accessibility,
-        disabled: {path: '/locked'},
+        disabled: {'@path': '/locked'},
       }).success,
     ).toBe(true);
   });
@@ -96,7 +96,7 @@ describe('ToggleSwitchApi.schema', () => {
       ToggleSwitchApi.schema.safeParse({
         checked: false,
         accessibility,
-        loading: {path: '/saving'},
+        loading: {'@path': '/saving'},
       }).success,
     ).toBe(true);
   });

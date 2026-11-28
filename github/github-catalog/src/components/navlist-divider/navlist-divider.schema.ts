@@ -9,7 +9,7 @@ import {z} from 'zod';
  * forbids any prop.
  */
 export const NavListDividerApi = {
-  name: 'NavList.Divider',
+  name: 'NavListDivider',
   schema: z.object({}).strict(),
 } as const;
 

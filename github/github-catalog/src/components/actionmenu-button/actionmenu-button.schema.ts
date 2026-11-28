@@ -1,8 +1,8 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
- * Runtime (zod) representation of Primer `ActionMenu.Button` (component name `ActionMenu.Button`),
+ * Runtime (zod) representation of Primer `ActionMenu.Button` (component name `ActionMenuButton`),
  * props-only. The button that opens the menu — a faithful twin of the `Button` leaf surface with
  * the interaction slot removed. Part of the `ActionMenu` compound family (6.39); see
  * `_dev/docs/new-components/actionmenu-button.md`.
@@ -17,7 +17,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * of the non-`aria-*` `ButtonHTMLAttributes` spread.
  */
 export const ActionMenuButtonApi = {
-  name: 'ActionMenu.Button',
+  name: 'ActionMenuButton',
   schema: z
     .object({
       child: CommonSchemas.ComponentId.optional(),

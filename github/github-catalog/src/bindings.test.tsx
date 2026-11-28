@@ -4,8 +4,8 @@
  * written as a binding, it receives the bound value, and a write goes back to the bound path.
  */
 import {cleanup, fireEvent, render, screen} from '@testing-library/react';
-import {A2uiSurface} from '@a2ui/react/v0_9';
-import {MessageProcessor, type A2uiMessage} from '@a2ui/web_core/v0_9';
+import {A2uiSurface} from '@a2ui/react';
+import {MessageProcessor, type AgentToRendererMessage} from '@a2ui/web_core/v1_0';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {CATALOG} from './catalog';
 import {Provider} from './provider';
@@ -16,10 +16,10 @@ type Component = Record<string, unknown>;
 function paint(components: Component[], data: Record<string, unknown> = {}) {
   const processor = new MessageProcessor([CATALOG], async () => {});
   processor.processMessages([
-    {version: 'v0.9', createSurface: {surfaceId: 's', catalogId: CATALOG.id}},
-    {version: 'v0.9', updateDataModel: {surfaceId: 's', path: '/', value: data}},
-    {version: 'v0.9', updateComponents: {surfaceId: 's', components}},
-  ] as unknown as A2uiMessage[]);
+    {version: '1.0', createSurface: {surfaceId: 's', catalogId: CATALOG.id}},
+    {version: '1.0', updateDataModel: {surfaceId: 's', path: '/', value: data}},
+    {version: '1.0', updateComponents: {surfaceId: 's', components}},
+  ] as unknown as AgentToRendererMessage[]);
   const surface = processor.model.getSurface('s')!;
   return {
     ...render(
@@ -54,7 +54,7 @@ const validations: [string, (variant: unknown) => Component[]][] = [
     variant => [
       {id: 'root', component: 'FormControl', children: ['label', 'input', 'validation']},
       {id: 'label', component: 'FormControlLabel', text: 'Name'},
-      {id: 'input', component: 'TextInput', value: {path: '/name'}},
+      {id: 'input', component: 'TextInput', value: {'@path': '/name'}},
       {id: 'validation', component: 'FormControlValidation', text: 'Checked', variant},
     ],
   ],
@@ -90,19 +90,19 @@ describe.each(validations)('%s.variant', (_name, tree) => {
   });
 
   it('takes a variant bound to the data model', () => {
-    paint(tree({path: '/status'}), {status: 'error'});
+    paint(tree({'@path': '/status'}), {status: 'error'});
     expect(statusOf('Checked')).toBe('error');
   });
 });
 
-describe('Autocomplete.Menu.selectedItemIds', () => {
+describe('AutocompleteMenu.selectedItemIds', () => {
   const tree = (selectedItemIds: unknown): Component[] => [
     {id: 'root', component: 'Autocomplete', children: ['input', 'overlay']},
-    {id: 'input', component: 'Autocomplete.Input', accessibility: {label: 'Labels'}},
-    {id: 'overlay', component: 'Autocomplete.Overlay', children: ['menu']},
+    {id: 'input', component: 'AutocompleteInput', accessibility: {label: 'Labels'}},
+    {id: 'overlay', component: 'AutocompleteOverlay', children: ['menu']},
     {
       id: 'menu',
-      component: 'Autocomplete.Menu',
+      component: 'AutocompleteMenu',
       selectionVariant: 'multiple',
       selectedItemIds,
       items: [
@@ -128,7 +128,7 @@ describe('Autocomplete.Menu.selectedItemIds', () => {
   });
 
   it('takes a selection bound to the data model and writes a pick back to it', () => {
-    const {dataModel} = paint(tree({path: '/picked'}), {picked: ['bug']});
+    const {dataModel} = paint(tree({'@path': '/picked'}), {picked: ['bug']});
     expect(selection()).toEqual([true, false]);
     fireEvent.click(screen.getByText('documentation'));
     expect(dataModel.get('/picked')).toEqual(['bug', 'docs']);

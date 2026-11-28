@@ -1,5 +1,9 @@
 import {z} from 'zod';
-import {createFunctionImplementation, RequiredImplementation} from '@a2ui/web_core/v0_9';
+import {
+  createFunctionImplementation,
+  RequiredV1Point0Implementation,
+  type ValidationResult,
+} from '@a2ui/web_core/v1_0';
 
 /**
  * The basic catalog's `required` validator, adopted per task 7.9. The args schema is authored
@@ -13,9 +17,9 @@ import {createFunctionImplementation, RequiredImplementation} from '@a2ui/web_co
 export const required = createFunctionImplementation(
   {
     name: 'required',
-    returnType: 'boolean',
+    returnType: 'validationResult',
     schema: z.object({value: z.any().refine(v => v !== undefined, 'Required')}),
   },
   (args, context, abortSignal) =>
-    RequiredImplementation.execute(args, context, abortSignal) as boolean,
+    RequiredV1Point0Implementation.execute(args, context, abortSignal) as ValidationResult,
 );

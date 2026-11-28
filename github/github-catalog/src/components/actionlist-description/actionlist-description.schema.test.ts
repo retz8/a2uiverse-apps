@@ -23,7 +23,9 @@ describe('ActionListDescriptionApi.schema', () => {
   });
 
   it('accepts a data-binding for text (DynamicString)', () => {
-    expect(ActionListDescriptionApi.schema.safeParse({text: {path: '/desc'}}).success).toBe(true);
+    expect(ActionListDescriptionApi.schema.safeParse({text: {'@path': '/desc'}}).success).toBe(
+      true,
+    );
   });
 
   it('rejects unknown props (strict)', () => {

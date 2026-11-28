@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import {SelectPanelItemApi} from './selectpanel-item.schema.js';
 
-const fnAction = {functionCall: {call: 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
+const fnAction = {functionCall: {'@call': 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
 const eventAction = {event: {name: 'label-select', context: {}}};
 
 describe('SelectPanelItemApi.schema', () => {
@@ -18,7 +18,7 @@ describe('SelectPanelItemApi.schema', () => {
         leadingVisual: 'bug-icon',
         trailingVisual: 'bug-count',
         variant: 'danger',
-        selected: {path: '/sel/bug'},
+        selected: {'@path': '/sel/bug'},
         disabled: false,
         action: eventAction,
       }).success,
@@ -27,7 +27,7 @@ describe('SelectPanelItemApi.schema', () => {
 
   it('accepts a bound selected path (two-way selection)', () => {
     expect(
-      SelectPanelItemApi.schema.safeParse({text: 'bug', selected: {path: '/sel/bug'}}).success,
+      SelectPanelItemApi.schema.safeParse({text: 'bug', selected: {'@path': '/sel/bug'}}).success,
     ).toBe(true);
   });
 

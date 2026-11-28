@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * The shape of one `Autocomplete.Menu` suggestion. `items` is an authoring-time DATA array
@@ -50,7 +50,7 @@ export const autocompleteMenuItemSchema = z.object(menuItemShape).strict();
  * `.strict()` forbids any prop outside this surface.
  */
 export const AutocompleteMenuApi = {
-  name: 'Autocomplete.Menu',
+  name: 'AutocompleteMenu',
   schema: z
     .object({
       items: z.array(autocompleteMenuItemSchema),
