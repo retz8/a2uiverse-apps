@@ -1,14 +1,14 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "createSurface": {
       "surfaceId": "thread-19829cbece7facf1",
-      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v0.9.1/catalog.json",
+      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v1.0/catalog.json",
       "sendDataModel": true
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "thread-19829cbece7facf1",
       "value": {
@@ -18,7 +18,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "thread-19829cbece7facf1",
       "value": {
@@ -33,7 +33,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "thread-19829cbece7facf1",
       "value": {
@@ -49,7 +49,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "thread-19829cbece7facf1",
       "value": {
@@ -69,7 +69,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "thread-19829cbece7facf1",
       "value": {
@@ -90,7 +90,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "thread-19829cbece7facf1",
       "path": "/",
@@ -115,12 +115,12 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
           "id": "root",
-          "component": "Surface",
+          "component": "SurfaceContainer",
           "child": "body",
           "container": "low",
           "shape": "large",
@@ -147,7 +147,7 @@
         },
         {
           "id": "sheet",
-          "component": "Surface",
+          "component": "SurfaceContainer",
           "child": "thread",
           "container": "lowest",
           "shape": "large",
@@ -157,7 +157,7 @@
           "id": "subject",
           "component": "Text",
           "text": {
-            "path": "/subject"
+            "@path": "/subject"
           },
           "variant": "titleLarge"
         },
@@ -165,7 +165,7 @@
           "id": "count",
           "component": "Text",
           "text": {
-            "path": "/count"
+            "@path": "/count"
           },
           "variant": "bodySmall",
           "color": "onSurfaceVariant"
@@ -191,43 +191,43 @@
         {
           "id": "message",
           "component": "ListItem",
-          "headline": "message-sender",
-          "meta": "message-when",
-          "supporting": "message-body",
+          "headline": "message_sender",
+          "meta": "message_when",
+          "supporting": "message_body",
           "leading": [
-            "message-avatar"
+            "message_avatar"
           ]
         },
         {
-          "id": "message-avatar",
+          "id": "message_avatar",
           "component": "Avatar",
           "name": {
-            "path": "sender"
+            "@path": "sender"
           }
         },
         {
-          "id": "message-sender",
+          "id": "message_sender",
           "component": "Text",
           "text": {
-            "path": "sender"
+            "@path": "sender"
           },
           "variant": "titleSmall",
           "weight": "bold"
         },
         {
-          "id": "message-when",
+          "id": "message_when",
           "component": "Text",
           "text": {
-            "path": "when"
+            "@path": "when"
           },
           "variant": "bodySmall",
           "color": "onSurfaceVariant"
         },
         {
-          "id": "message-body",
+          "id": "message_body",
           "component": "Text",
           "text": {
-            "path": "body"
+            "@path": "body"
           }
         }
       ]

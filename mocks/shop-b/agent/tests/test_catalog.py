@@ -10,12 +10,12 @@ _ctx = catalog_context(CONFIG)
 def test_catalog_path_points_at_sibling_package():
     path = _ctx.catalog_json_path()
     assert path.is_file()
-    assert path.parts[-4:] == ("shop-b-catalog", "catalogs", "v0.9.1", "catalog.json")
+    assert path.parts[-4:] == ("shop-b-catalog", "catalogs", "v1.0", "catalog.json")
 
 
 def test_catalog_id_is_the_hosted_catalog_url():
     cid = _ctx.get_catalog().catalog_id
-    assert cid == "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v0.9.1/catalog.json"
+    assert cid == "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v1.0/catalog.json"
     assert _ctx.supported_catalog_ids() == [cid]
 
 

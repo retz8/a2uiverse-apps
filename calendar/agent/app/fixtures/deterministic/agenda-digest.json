@@ -1,14 +1,14 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "createSurface": {
       "surfaceId": "needs-attention",
-      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json",
+      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json",
       "sendDataModel": true
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "needs-attention",
       "value": {
@@ -25,7 +25,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "needs-attention",
       "value": {
@@ -43,7 +43,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "needs-attention",
       "value": {
@@ -60,7 +60,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "needs-attention",
       "value": {
@@ -78,7 +78,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "needs-attention",
       "path": "/",
@@ -107,12 +107,12 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
           "id": "root",
-          "component": "Surface",
+          "component": "SurfaceContainer",
           "child": "body",
           "container": "low",
           "shape": "large",
@@ -143,7 +143,7 @@
         },
         {
           "id": "sheet",
-          "component": "Surface",
+          "component": "SurfaceContainer",
           "child": "sections",
           "container": "lowest",
           "shape": "large",
@@ -153,93 +153,93 @@
           "id": "sections",
           "component": "Stack",
           "children": [
-            "waiting-label",
-            "waiting-list",
+            "waiting_label",
+            "waiting_list",
             "divider",
-            "clash-label",
-            "clash-list"
+            "clash_label",
+            "clash_list"
           ],
           "gap": "none"
         },
         {
-          "id": "waiting-label",
+          "id": "waiting_label",
           "component": "Stack",
           "children": [
-            "waiting-title"
+            "waiting_title"
           ],
           "padding": "sm"
         },
         {
-          "id": "waiting-title",
+          "id": "waiting_title",
           "component": "Text",
           "text": "Unanswered invitations",
           "variant": "titleSmall",
           "color": "primary"
         },
         {
-          "id": "waiting-list",
+          "id": "waiting_list",
           "component": "List",
           "children": {
             "path": "/waiting",
-            "componentId": "waiting-row"
+            "componentId": "waiting_row"
           },
           "layout": "inline"
         },
         {
-          "id": "waiting-row",
+          "id": "waiting_row",
           "component": "ListItem",
-          "headline": "waiting-when",
-          "supporting": "waiting-body",
+          "headline": "waiting_when",
+          "supporting": "waiting_body",
           "leading": [
-            "waiting-swatch"
+            "waiting_swatch"
           ],
           "action": {
             "event": {
               "name": "open-event",
               "context": {
                 "eventId": {
-                  "path": "id"
+                  "@path": "id"
                 }
               }
             }
           }
         },
         {
-          "id": "waiting-swatch",
+          "id": "waiting_swatch",
           "component": "ColorSwatch",
           "color": "peacock",
           "shape": "dot"
         },
         {
-          "id": "waiting-when",
+          "id": "waiting_when",
           "component": "Text",
           "text": {
-            "path": "when"
+            "@path": "when"
           },
           "variant": "labelLarge"
         },
         {
-          "id": "waiting-body",
+          "id": "waiting_body",
           "component": "Stack",
           "children": [
-            "waiting-summary",
-            "waiting-note"
+            "waiting_summary",
+            "waiting_note"
           ],
           "gap": "none"
         },
         {
-          "id": "waiting-summary",
+          "id": "waiting_summary",
           "component": "Text",
           "text": {
-            "path": "summary"
+            "@path": "summary"
           },
           "maxLines": 1
         },
         {
-          "id": "waiting-note",
+          "id": "waiting_note",
           "component": "Text",
           "text": {
-            "path": "note"
+            "@path": "note"
           },
           "variant": "bodySmall",
           "color": "onSurfaceVariant",
@@ -250,84 +250,84 @@
           "component": "Divider"
         },
         {
-          "id": "clash-label",
+          "id": "clash_label",
           "component": "Stack",
           "children": [
-            "clash-title"
+            "clash_title"
           ],
           "padding": "sm"
         },
         {
-          "id": "clash-title",
+          "id": "clash_title",
           "component": "Text",
           "text": "Double-booked today",
           "variant": "titleSmall",
           "color": "primary"
         },
         {
-          "id": "clash-list",
+          "id": "clash_list",
           "component": "List",
           "children": {
             "path": "/clashes",
-            "componentId": "clash-row"
+            "componentId": "clash_row"
           },
           "layout": "inline"
         },
         {
-          "id": "clash-row",
+          "id": "clash_row",
           "component": "ListItem",
-          "headline": "clash-when",
-          "supporting": "clash-body",
+          "headline": "clash_when",
+          "supporting": "clash_body",
           "leading": [
-            "clash-swatch"
+            "clash_swatch"
           ],
           "action": {
             "event": {
               "name": "open-event",
               "context": {
                 "eventId": {
-                  "path": "id"
+                  "@path": "id"
                 }
               }
             }
           }
         },
         {
-          "id": "clash-swatch",
+          "id": "clash_swatch",
           "component": "ColorSwatch",
           "color": "peacock",
           "shape": "dot"
         },
         {
-          "id": "clash-when",
+          "id": "clash_when",
           "component": "Text",
           "text": {
-            "path": "when"
+            "@path": "when"
           },
           "variant": "labelLarge"
         },
         {
-          "id": "clash-body",
+          "id": "clash_body",
           "component": "Stack",
           "children": [
-            "clash-summary",
-            "clash-note"
+            "clash_summary",
+            "clash_note"
           ],
           "gap": "none"
         },
         {
-          "id": "clash-summary",
+          "id": "clash_summary",
           "component": "Text",
           "text": {
-            "path": "summary"
+            "@path": "summary"
           },
           "maxLines": 1
         },
         {
-          "id": "clash-note",
+          "id": "clash_note",
           "component": "Text",
           "text": {
-            "path": "note"
+            "@path": "note"
           },
           "variant": "bodySmall",
           "color": "onSurfaceVariant",

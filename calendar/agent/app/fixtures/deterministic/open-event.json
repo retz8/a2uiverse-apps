@@ -1,33 +1,33 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "createSurface": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
-      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json",
+      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json",
       "sendDataModel": true
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
       "value": {
-        "summary": "Design review \u2014 agenda surface"
+        "summary": "Design review — agenda surface"
       }
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
       "value": {
-        "when": "Today, 11:00 \u2013 12:00 UTC",
+        "when": "Today, 11:00 – 12:00 UTC",
         "where": "Room 4B"
       }
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
       "value": {
@@ -37,7 +37,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
       "value": {
@@ -46,7 +46,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
       "value": {
@@ -65,7 +65,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
       "value": {
@@ -87,7 +87,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
       "value": {
@@ -112,13 +112,13 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
       "path": "/",
       "value": {
-        "summary": "Design review \u2014 agenda surface",
-        "when": "Today, 11:00 \u2013 12:00 UTC",
+        "summary": "Design review — agenda surface",
+        "when": "Today, 11:00 – 12:00 UTC",
         "where": "Room 4B",
         "note_intro": "Walk through the three fragment layouts.",
         "note_bring": "Bring the density comparison and the token divergence notes.",
@@ -145,44 +145,44 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
           "id": "body",
           "component": "Stack",
           "children": [
-            "title-row",
+            "title_row",
             "details"
           ],
           "gap": "sm"
         },
         {
           "id": "root",
-          "component": "Surface",
+          "component": "SurfaceContainer",
           "child": "body",
           "container": "high",
           "shape": "extraLarge",
           "padding": "medium"
         },
         {
-          "id": "title-row",
+          "id": "title_row",
           "component": "Stack",
           "children": [
-            "title-swatch",
-            "title-block"
+            "title_swatch",
+            "title_block"
           ],
           "direction": "horizontal",
           "gap": "lg",
           "align": "start"
         },
         {
-          "id": "title-swatch",
+          "id": "title_swatch",
           "component": "ColorSwatch",
           "color": "peacock"
         },
         {
-          "id": "title-block",
+          "id": "title_block",
           "component": "Stack",
           "children": [
             "summary",
@@ -194,7 +194,7 @@
           "id": "summary",
           "component": "Text",
           "text": {
-            "path": "/summary"
+            "@path": "/summary"
           },
           "variant": "titleLarge"
         },
@@ -202,7 +202,7 @@
           "id": "when",
           "component": "Text",
           "text": {
-            "path": "/when"
+            "@path": "/when"
           },
           "color": "onSurfaceVariant"
         },
@@ -210,21 +210,21 @@
           "id": "details",
           "component": "List",
           "children": [
-            "where-row",
-            "notes-row",
-            "guests-row"
+            "where_row",
+            "notes_row",
+            "guests_row"
           ]
         },
         {
-          "id": "where-row",
+          "id": "where_row",
           "component": "ListItem",
           "headline": "where",
           "leading": [
-            "where-icon"
+            "where_icon"
           ]
         },
         {
-          "id": "where-icon",
+          "id": "where_icon",
           "component": "Icon",
           "name": "location_on"
         },
@@ -232,74 +232,74 @@
           "id": "where",
           "component": "Text",
           "text": {
-            "path": "/where"
+            "@path": "/where"
           }
         },
         {
-          "id": "notes-row",
+          "id": "notes_row",
           "component": "ListItem",
-          "headline": "note-intro",
-          "supporting": "note-more",
+          "headline": "note_intro",
+          "supporting": "note_more",
           "leading": [
-            "notes-icon"
+            "notes_icon"
           ]
         },
         {
-          "id": "notes-icon",
+          "id": "notes_icon",
           "component": "Icon",
           "name": "notes"
         },
         {
-          "id": "note-intro",
+          "id": "note_intro",
           "component": "Text",
           "text": {
-            "path": "/note_intro"
+            "@path": "/note_intro"
           }
         },
         {
-          "id": "note-more",
+          "id": "note_more",
           "component": "Stack",
           "children": [
-            "note-bring",
-            "note-close"
+            "note_bring",
+            "note_close"
           ],
           "gap": "xs"
         },
         {
-          "id": "note-bring",
+          "id": "note_bring",
           "component": "Text",
           "text": {
-            "path": "/note_bring"
+            "@path": "/note_bring"
           }
         },
         {
-          "id": "note-close",
+          "id": "note_close",
           "component": "Text",
           "text": {
-            "path": "/note_close"
+            "@path": "/note_close"
           }
         },
         {
-          "id": "guests-row",
+          "id": "guests_row",
           "component": "ListItem",
-          "headline": "guests-label",
-          "supporting": "guest-list",
+          "headline": "guests_label",
+          "supporting": "guest_list",
           "leading": [
-            "guests-icon"
+            "guests_icon"
           ]
         },
         {
-          "id": "guests-icon",
+          "id": "guests_icon",
           "component": "Icon",
           "name": "group"
         },
         {
-          "id": "guests-label",
+          "id": "guests_label",
           "component": "Text",
           "text": "Guests"
         },
         {
-          "id": "guest-list",
+          "id": "guest_list",
           "component": "Stack",
           "children": {
             "path": "/guests",
@@ -311,44 +311,44 @@
           "id": "guest",
           "component": "Stack",
           "children": [
-            "guest-avatar",
-            "guest-text"
+            "guest_avatar",
+            "guest_text"
           ],
           "direction": "horizontal",
           "gap": "md"
         },
         {
-          "id": "guest-avatar",
+          "id": "guest_avatar",
           "component": "Avatar",
           "name": {
-            "path": "name"
+            "@path": "name"
           },
           "status": {
-            "path": "status"
+            "@path": "status"
           },
           "size": "medium"
         },
         {
-          "id": "guest-text",
+          "id": "guest_text",
           "component": "Stack",
           "children": [
-            "guest-name",
-            "guest-status"
+            "guest_name",
+            "guest_status"
           ],
           "gap": "none"
         },
         {
-          "id": "guest-name",
+          "id": "guest_name",
           "component": "Text",
           "text": {
-            "path": "name"
+            "@path": "name"
           }
         },
         {
-          "id": "guest-status",
+          "id": "guest_status",
           "component": "Text",
           "text": {
-            "path": "status"
+            "@path": "status"
           },
           "variant": "bodySmall",
           "color": "onSurfaceVariant"
@@ -359,7 +359,7 @@
   {
     "paintMeta": {
       "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
-      "title": "Design review \u2014 agenda surface"
+      "title": "Design review — agenda surface"
     }
   }
 ]

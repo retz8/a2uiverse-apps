@@ -64,7 +64,7 @@ CONFIG = AgentAppConfig(
     catalog_path=_AGENT_DIR.parents[0]
     / "calendar-catalog"
     / "catalogs"
-    / "v0.9.1"
+    / "v1.0"
     / "catalog.json",
     catalog_kind="custom",
     examples_dir=_APP_PKG / "knowledge" / "examples",

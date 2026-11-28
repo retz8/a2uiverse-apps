@@ -1,6 +1,6 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "rsvp-o49vnbegq501jme5all5bt82eo",
       "value": {
@@ -9,33 +9,33 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "rsvp-o49vnbegq501jme5all5bt82eo",
       "value": {
-        "when": "Tomorrow, 10:00 \u2013 11:30 UTC"
+        "when": "Tomorrow, 10:00 – 11:30 UTC"
       }
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "rsvp-o49vnbegq501jme5all5bt82eo",
       "path": "/",
       "value": {
         "summary": "Quarter planning",
-        "when": "Tomorrow, 10:00 \u2013 11:30 UTC",
+        "when": "Tomorrow, 10:00 – 11:30 UTC",
         "current": "You're going"
       }
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
           "id": "root",
-          "component": "Surface",
+          "component": "SurfaceContainer",
           "child": "body",
           "container": "high",
           "shape": "extraLarge",
@@ -54,25 +54,25 @@
           "id": "content",
           "component": "Stack",
           "children": [
-            "title-row",
+            "title_row",
             "current"
           ],
           "gap": "md",
           "padding": "lg"
         },
         {
-          "id": "title-row",
+          "id": "title_row",
           "component": "Stack",
           "children": [
-            "title-swatch",
-            "title-block"
+            "title_swatch",
+            "title_block"
           ],
           "direction": "horizontal",
           "gap": "lg",
           "align": "start"
         },
         {
-          "id": "title-block",
+          "id": "title_block",
           "component": "Stack",
           "children": [
             "summary",
@@ -81,7 +81,7 @@
           "gap": "xs"
         },
         {
-          "id": "title-swatch",
+          "id": "title_swatch",
           "component": "ColorSwatch",
           "color": "peacock"
         },
@@ -89,7 +89,7 @@
           "id": "summary",
           "component": "Text",
           "text": {
-            "path": "/summary"
+            "@path": "/summary"
           },
           "variant": "titleLarge"
         },
@@ -97,7 +97,7 @@
           "id": "when",
           "component": "Text",
           "text": {
-            "path": "/when"
+            "@path": "/when"
           },
           "color": "onSurfaceVariant"
         },
@@ -105,14 +105,14 @@
           "id": "current",
           "component": "Text",
           "text": {
-            "path": "/current"
+            "@path": "/current"
           },
           "variant": "bodySmall",
           "color": "onSurfaceVariant"
         },
         {
           "id": "footer",
-          "component": "Surface",
+          "component": "SurfaceContainer",
           "child": "going",
           "container": "highest",
           "shape": "none",
@@ -122,7 +122,7 @@
           "id": "going",
           "component": "Stack",
           "children": [
-            "going-label",
+            "going_label",
             "answers"
           ],
           "direction": "horizontal",
@@ -130,7 +130,7 @@
           "wrap": true
         },
         {
-          "id": "going-label",
+          "id": "going_label",
           "component": "Text",
           "text": "Going?"
         },
