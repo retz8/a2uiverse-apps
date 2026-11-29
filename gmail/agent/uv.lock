@@ -36,7 +36,7 @@ signing = [
 
 [[package]]
 name = "a2ui-agent-kit"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "../../agent-kit" }
 dependencies = [
     { name = "a2a-sdk", extra = ["grpc", "http-server", "signing"] },

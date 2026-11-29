@@ -95,15 +95,15 @@ WORKFLOW_DESCRIPTION = (
     "nothing can be refined or repainted without regenerating the whole surface, and they cost "
     "several times the components. A template's rows are still individually actionable: put the "
     "action on the row component and DATA-BIND ITS EVENT CONTEXT by relative path — "
-    '{"action": {"event": {"name": "open-thing", "context": {"path": {"path": "path"}}}}} — which '
+    '{"action": {"event": {"name": "open-thing", "context": {"path": {"@path": "path"}}}}} — which '
     "gives every row the same action carrying its own target. Inside a template an enum-typed "
     "property cannot vary per row: fold that state into a bound text field, or, where the differing "
     "property is the row's icon, emit ONE TEMPLATE PER ROW SHAPE — each with its own literal icon "
     "over its own slice of the data. Two templates covering fifteen and nine bound rows is right; "
     "twenty-four hand-authored rows is not. Unrolling a whole collection is a last resort for rows "
     "that genuinely differ in structure, never a way to vary one property. Bind item "
-    "fields inside a template with RELATIVE paths — {\"path\": \"title\"}, never "
-    "{\"path\": \"/title\"}; a leading slash resolves from the surface root, not the item."
+    "fields inside a template with RELATIVE paths — {\"@path\": \"title\"}, never "
+    "{\"@path\": \"/title\"}; a leading slash resolves from the surface root, not the item."
 )
 
 # The canvas shell's paint-title contract (task 8.5): the tag the executor converts

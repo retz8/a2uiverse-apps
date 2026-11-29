@@ -20,14 +20,14 @@ Gmail's visual language.
 
 ## A screen is a white sheet on a tinted ground
 
-- **Root every surface in a `Surface` with `container: "low"`** — the tinted ground Gmail's lists
+- **Root every surface in a `SurfaceContainer` with `container: "low"`** — the tinted ground Gmail's lists
   sit on — with `padding: "small"`. Its child is a `Stack`: a header, then the sheet.
 - **The header is a `Stack` with `padding: "sm"`** holding the title — one `Text` in `titleLarge` —
   and, when it says something, a `bodySmall` line in `onSurfaceVariant` under it.
-- **The sheet is a `Surface` with `container: "lowest"` and `padding: "none"`**: the white panel
+- **The sheet is a `SurfaceContainer` with `container: "lowest"` and `padding: "none"`**: the white panel
   that holds a thread list, a thread's messages, or the controls that act on them.
-- **A proposal to confirm is a compose window** instead: a `Surface` with `container: "lowest"`,
-  `elevation: "level2"` and `padding: "none"`, whose first child is a title bar — a `Surface` with
+- **A proposal to confirm is a compose window** instead: a `SurfaceContainer` with `container: "lowest"`,
+  `elevation: "level2"` and `padding: "none"`, whose first child is a title bar — a `SurfaceContainer` with
   `container: "high"`, `shape: "none"` and `padding: "medium"` holding a `titleSmall` `Text` — then
   the fields, then the actions.
 - **Do not put a sheet inside a sheet.** Inside the sheet, separate sections with a `Divider` or a
@@ -53,10 +53,10 @@ Gmail's visual language.
 
 A `ListItem` or `NavigationItem` with an `action` is the whole row's press target and lifts on
 hover. Never put a `Button` inside a row to open it: that gives every row two hit targets where a
-mail client has one. `Stack`, `Surface` and `List` carry no action.
+mail client has one. `Stack`, `SurfaceContainer` and `List` carry no action.
 
 Inside a template, data-bind the action's event context by RELATIVE path —
-`{"context": {"threadId": {"path": "id"}}}` — so every row carries its own target.
+`{"context": {"threadId": {"@path": "id"}}}` — so every row carries its own target.
 
 ## Never fake a shape a component provides
 

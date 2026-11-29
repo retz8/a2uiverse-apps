@@ -88,13 +88,13 @@ WORKFLOW_DESCRIPTION = (
     "and they cost several times the components. A template's rows are still individually "
     "actionable: put the action on the row component and DATA-BIND ITS EVENT CONTEXT by "
     'relative path — {"action": {"event": {"name": "open-thread", "context": {"threadId": '
-    '{"path": "id"}}}}} — which gives every row the same action carrying its own target. '
+    '{"@path": "id"}}}}} — which gives every row the same action carrying its own target. '
     "Inside a template an enum-typed property cannot vary per row: fold that state into a "
     "bound text field, or, where the differing property is the row's icon, emit ONE TEMPLATE "
     "PER ROW SHAPE — each with its own literal icon over its own slice of the data. Unrolling "
     "a whole collection is a last resort for rows that genuinely differ in structure, never a "
     "way to vary one property. Bind item fields inside a template with RELATIVE paths — "
-    '{"path": "subject"}, never {"path": "/subject"}; a leading slash resolves from the '
+    '{"@path": "subject"}, never {"@path": "/subject"}; a leading slash resolves from the '
     "surface root, not the item."
 )
 

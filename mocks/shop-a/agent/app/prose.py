@@ -58,10 +58,10 @@ WORKFLOW_DESCRIPTION = (
     "object. Data-bind only properties whose schema is a dynamic type. Enum- or "
     "literal-typed properties can NEVER be data-bound: always write a literal value. "
     "Render the catalogue as a list template — children bound by componentId + path, item "
-    'fields data-bound with RELATIVE paths ({"path": "name"}, never {"path": "/name"}) — '
+    'fields data-bound with RELATIVE paths ({"@path": "name"}, never {"@path": "/name"}) — '
     "not as individually authored rows. A template's rows are still individually "
     "actionable: put the action on the row component and data-bind its event context by "
-    'relative path — {"context": {"cameraId": {"path": "id"}}} — so every row carries the '
+    'relative path — {"context": {"cameraId": {"@path": "id"}}} — so every row carries the '
     "same action pointed at its own camera. "
     "One kind of turn deliberately paints nothing: there is nothing to show that is not "
     "already on screen, or the request is outside what this store sells. Do NOT compose a "

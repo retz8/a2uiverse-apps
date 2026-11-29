@@ -43,7 +43,7 @@ visual language.
   dense). A surface is a panel inside a conversation, not a standalone web page: a `large` title
   outweighs the rows it introduces and pushes the actual content out of view. The content is the
   subject; the title only names it.
-- A `PageHeader`'s title is sized on its `PageHeader.TitleArea`, whose `variant` has sizes of its
+- A `PageHeader`'s title is sized on its `PageHeaderTitleArea`, whose `variant` has sizes of its
   own: `"medium"` for a screen's title — a list, a queue, a summary — and `"large"` only for the
   title of one issue or pull request, the words a person wrote.
 - Render list-item primary labels as `Text`, not `Heading`. Reserve `Heading` for section titles.
@@ -113,11 +113,11 @@ visual language.
   `event` carrying the subject's identity — reviewing or commenting on the item you are showing,
   opening something it references. A read-only wall of facts is a dead end: the user's only move
   is to type their next request from scratch.
-- Put the row-level open/navigate action on the `ActionList.Item` (or `NavList.Item`) itself, not
+- Put the row-level open/navigate action on the `ActionListItem` (or `NavListItem`) itself, not
   on a nested button, so the whole row is the target. In a multi-select list the row's click
   toggles its bound `selected` instead — rows carry no action; the batch commit lives on a button.
 - Carry per-item identity in an action's `context` (the issue `number`, the item id). Keep static
-  identifiers as literal values; use a `{path}` only when the value must come from the data model.
+  identifiers as literal values; use a `{@path}` only when the value must come from the data model.
 
 ## Data binding and templating
 
@@ -126,18 +126,18 @@ visual language.
   hand-written items when the data comes from a tool — unless per-row enum-typed treatment (a
   `StateLabel`, an `Icon` fill) must differ per row: enum props cannot be bound, so a
   state-emphasized list is authored as unrolled rows carrying literal state values.
-- **A dynamic-typed property takes one of three forms**: a literal, a `{path}` binding, or a
-  **function call returning that type** (`{"call": …, "args": …, "returnType": …}`). The third form
+- **A dynamic-typed property takes one of three forms**: a literal, a `{@path}` binding, or a
+  **function call returning that type** (`{"@call": …, "args": …}`). The third form
   is how a component's own state derives from data the user is editing — the call re-evaluates as
   the bound path changes, entirely on the client, with no agent round-trip. A property whose schema
   names `DynamicString`, `DynamicBoolean` or `DynamicNumber` accepts all three; an enum- or
   literal-typed property accepts none of them.
-- Reference item fields from inside a template with **relative** JSON pointers — `{"path": "title"}`,
+- Reference item fields from inside a template with **relative** JSON pointers — `{"@path": "title"}`,
   no leading slash. Reserve absolute paths (leading slash) for the surface-level data model outside
   a template.
 - Seed every bound path with an `updateDataModel` on `"/"` in the same sequence. Never bind a
   component to a path the surface never populates.
-- Bind a two-way control (a selectable `ActionList.Item`, a `Checkbox`, a `Textarea` value) to a
+- Bind a two-way control (a selectable `ActionListItem`, a `Checkbox`, a `Textarea` value) to a
   data-model path so the user's change writes back; the click or keystroke updates that path
   automatically. Seed it with a sensible initial value.
 - Enable multi-select on a list by setting the container's `selectionVariant: "multiple"` and
@@ -157,7 +157,7 @@ visual language.
   function call over the input's bound path — `not(required(...))` for a field that must be
   non-empty, `not(length(...))` for a minimum. The catalog ships `required`, `length`, `regex`,
   `numeric` and `email` as boolean validators, and `and` / `or` / `not` to compose them. This
-  catalog expresses validation through those dynamic properties; it declares no `checks` list.
+  catalog expresses validation through those dynamic properties; it declares no `@checks` list.
 - A `required` marker on a `FormControl` labels the field, it does not enforce anything. A form
   whose submit stays enabled over an empty required field will send that empty value.
 

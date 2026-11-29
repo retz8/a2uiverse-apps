@@ -21,15 +21,15 @@ Calendar's visual language.
 
 ## Three kinds of screen
 
-- **An agenda is a white sheet on a tinted ground**: a root `Surface` with `container: "low"` and
+- **An agenda is a white sheet on a tinted ground**: a root `SurfaceContainer` with `container: "low"` and
   `padding: "small"`, holding a `Stack` of a header — a `Stack` with `padding: "sm"` and one
-  `titleLarge` `Text` — and the sheet, a `Surface` with `container: "lowest"` and
+  `titleLarge` `Text` — and the sheet, a `SurfaceContainer` with `container: "lowest"` and
   `padding: "none"`.
-- **One event is its details card**: a root `Surface` with `container: "high"`,
+- **One event is its details card**: a root `SurfaceContainer` with `container: "high"`,
   `shape: "extraLarge"` and `padding: "medium"`. It opens with the title row — a horizontal `Stack`
   with `gap: "lg"` and `align: "start"` of the event's `ColorSwatch` and a `Stack` of the title in
   `titleLarge` over the date line in `onSurfaceVariant` — then its details.
-- **A proposal to confirm is the create dialog**: a root `Surface` with `container: "high"`,
+- **A proposal to confirm is the create dialog**: a root `SurfaceContainer` with `container: "high"`,
   `shape: "extraLarge"`, `padding: "large"` and `elevation: "level2"`, holding the title as a
   `TextField` with `variant: "plain"` and `size: "large"`, the details, and the actions at the end
   of a horizontal `Stack` with `justify: "end"`.
@@ -61,11 +61,11 @@ Calendar's visual language.
 ## A tappable row carries its own action
 
 A `ListItem` with an `action` is the whole row's press target. Never put a `Button` inside a row to
-open it: that gives every row two hit targets where an agenda has one. `Stack`, `Surface` and
+open it: that gives every row two hit targets where an agenda has one. `Stack`, `SurfaceContainer` and
 `List` carry no action.
 
 Inside a template, data-bind the action's event context by RELATIVE path —
-`{"context": {"eventId": {"path": "id"}}}` — so every row carries its own target.
+`{"context": {"eventId": {"@path": "id"}}}` — so every row carries its own target.
 
 ## Never fake a shape a component provides
 
@@ -109,7 +109,7 @@ structure and produces a wall of prose no reader scans. You are the renderer for
 ## Actions
 
 - A committing action is the one `filled` `Button`; everything else is `outlined` or `text`.
-- **An invitation's answers are a "Going?" bar**: a `Surface` with `container: "highest"`,
+- **An invitation's answers are a "Going?" bar**: a `SurfaceContainer` with `container: "highest"`,
   `shape: "none"` and `padding: "medium"` closing the card, holding a horizontal `Stack` with
   `justify: "spaceBetween"` of the `Text` "Going?" and a `Stack` of three `Button`s — Yes, No,
   Maybe, as Calendar words them. The answer already given is `tonal`; the others are `outlined`.

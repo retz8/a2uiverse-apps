@@ -47,7 +47,7 @@ Linear's issue list is one dense line per issue. Build every row as a `ListItem`
   `Text`.
 - The row that opens the issue carries the `action` itself; never put a `Button` inside a row.
   Inside a template, bind the action's event context by RELATIVE path —
-  `{"context": {"issueId": {"path": "id"}}}` — so every row carries its own target.
+  `{"context": {"issueId": {"@path": "id"}}}` — so every row carries its own target.
 
 A row never spells out its status or priority in words; the glyphs carry them and are labelled for
 assistive technology.

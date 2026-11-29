@@ -110,10 +110,10 @@ def derive_deterministic(account: str) -> None:
         deterministic / "cancel-draft.json",
         [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "components": [
-                        {"id": "root", "component": "Surface", "child": "declined", "container": "low"},
+                        {"id": "root", "component": "SurfaceContainer", "child": "declined", "container": "low"},
                         {"id": "declined", "component": "Text", "text": "Draft discarded"},
                     ]
                 },

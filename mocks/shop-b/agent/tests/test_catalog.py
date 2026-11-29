@@ -22,7 +22,7 @@ def test_catalog_id_is_the_hosted_catalog_url():
 def test_validate_accepts_a_known_good_text_update():
     payload = [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [{"id": "label", "component": "Text", "text": "ok"}],
@@ -32,14 +32,14 @@ def test_validate_accepts_a_known_good_text_update():
     _ctx.validate_payload(payload)  # must not raise
 
 
-def test_validate_rejects_an_undeclared_property():
+def test_validate_rejects_a_value_its_property_does_not_take():
     payload = [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [
-                    {"id": "label", "component": "Text", "text": "x", "bogus": 1}
+                    {"id": "label", "component": "Text", "text": "x", "variant": "sideways"}
                 ],
             },
         }

@@ -121,7 +121,7 @@ def derive_deterministic() -> None:
         DETERMINISTIC / "decline-change.json",
         [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "components": [
                         {"id": "root", "component": "Panel", "child": "declined"},

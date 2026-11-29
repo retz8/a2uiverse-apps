@@ -4,7 +4,7 @@ presents the same card."""
 
 from a2ui_agent_kit.catalog import catalog_context
 from a2ui_agent_kit.server import build_agent_card
-from a2ui_agent_kit.versions import EXTENSION_URIS
+from a2ui_agent_kit.versions import A2UI_EXTENSION_URI
 
 from app.card import APP_NAME
 from app.config import CONFIG
@@ -28,11 +28,10 @@ def test_skills_are_capabilities_with_several_examples_each():
 
 
 def test_the_card_advertises_the_a2ui_extension_and_the_catalog():
-    # v0.9.1 alone, as `a2ui_versions` in app/config.py names it: one entry, naming
-    # the catalog under the version's key.
+    # One entry, for v1.0, naming the catalog flat.
     card = _card()
     assert card.capabilities.streaming is True
     params = {"supportedCatalogIds": catalog_context(CONFIG).supported_catalog_ids()}
     assert [(ext.uri, ext.params) for ext in card.capabilities.extensions] == [
-        (EXTENSION_URIS["v0.9.1"], {"v0.9.1": params}),
+        (A2UI_EXTENSION_URI, params),
     ]

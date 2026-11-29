@@ -9,7 +9,7 @@ creates a surface; both are updates to one that already exists.
 
 from __future__ import annotations
 
-from a2ui_agent_kit.versions import FIXTURE_VERSION
+from a2ui_agent_kit.versions import A2UI_VERSION
 
 from app import dataset
 from app.card import STORE_BRAND
@@ -19,7 +19,7 @@ POLICY_SURFACE = "policy"
 
 
 def _msg(op: str, payload: dict) -> dict:
-    return {"version": FIXTURE_VERSION, op: payload}
+    return {"version": A2UI_VERSION, op: payload}
 
 
 def create(surface_id: str, catalog_id: str) -> dict:
@@ -42,42 +42,42 @@ def list_tree() -> list[dict]:
     return [
         {"id": "root", "component": "Card", "child": "body"},
         {"id": "body", "component": "Column", "children": ["title", "controls", "rows"]},
-        {"id": "title", "component": "Text", "variant": "h3", "text": STORE_BRAND},
-        {"id": "controls", "component": "Row", "children": ["sort-price", "sort-rating"]},
+        {"id": "title", "component": "Text", "text": f"### {STORE_BRAND}"},
+        {"id": "controls", "component": "Row", "children": ["sort_price", "sort_rating"]},
         {
-            "id": "sort-price",
+            "id": "sort_price",
             "component": "Button",
             "variant": "borderless",
-            "child": "sort-price-label",
+            "child": "sort_price_label",
             "action": {"event": {"name": "sort-by", "context": {"key": "price"}}},
         },
-        {"id": "sort-price-label", "component": "Text", "text": "Price"},
+        {"id": "sort_price_label", "component": "Text", "text": "Price"},
         {
-            "id": "sort-rating",
+            "id": "sort_rating",
             "component": "Button",
             "variant": "borderless",
-            "child": "sort-rating-label",
+            "child": "sort_rating_label",
             "action": {"event": {"name": "sort-by", "context": {"key": "rating"}}},
         },
-        {"id": "sort-rating-label", "component": "Text", "text": "Rating"},
+        {"id": "sort_rating_label", "component": "Text", "text": "Rating"},
         {"id": "rows", "component": "List", "children": {"path": "/items", "componentId": "row"}},
         {
             "id": "row",
             "component": "Button",
             "variant": "borderless",
-            "child": "row-body",
+            "child": "row_body",
             # The row's own id rides the event, so every row carries the same action
             # pointed at its own camera.
-            "action": {"event": {"name": "open-camera", "context": {"cameraId": {"path": "id"}}}},
+            "action": {"event": {"name": "open-camera", "context": {"cameraId": {"@path": "id"}}}},
         },
         {
-            "id": "row-body",
+            "id": "row_body",
             "component": "Row",
-            "children": ["row-name", "row-price", "row-rating"],
+            "children": ["row_name", "row_price", "row_rating"],
         },
-        {"id": "row-name", "component": "Text", "text": {"path": "name"}},
-        {"id": "row-price", "component": "Text", "text": {"path": "price"}},
-        {"id": "row-rating", "component": "Text", "variant": "caption", "text": {"path": "rating"}},
+        {"id": "row_name", "component": "Text", "text": {"@path": "name"}},
+        {"id": "row_price", "component": "Text", "text": {"@path": "price"}},
+        {"id": "row_rating", "component": "Text", "variant": "caption", "text": {"@path": "rating"}},
     ]
 
 
@@ -88,30 +88,34 @@ def detail_tree() -> list[dict]:
         {
             "id": "body",
             "component": "Column",
-            "children": ["detail-name", "detail-blurb", "detail-figures", "back"],
+            "children": ["detail_name", "detail_blurb", "detail_figures", "back"],
         },
-        {"id": "detail-name", "component": "Text", "variant": "h3", "text": {"path": "/detail/name"}},
-        {"id": "detail-blurb", "component": "Text", "text": {"path": "/detail/blurb"}},
         {
-            "id": "detail-figures",
+            "id": "detail_name",
+            "component": "Text",
+            "text": {"@call": "formatString", "args": {"value": "### ${/detail/name}"}},
+        },
+        {"id": "detail_blurb", "component": "Text", "text": {"@path": "/detail/blurb"}},
+        {
+            "id": "detail_figures",
             "component": "Row",
-            "children": ["detail-price", "detail-rating"],
+            "children": ["detail_price", "detail_rating"],
         },
-        {"id": "detail-price", "component": "Text", "text": {"path": "/detail/price"}},
+        {"id": "detail_price", "component": "Text", "text": {"@path": "/detail/price"}},
         {
-            "id": "detail-rating",
+            "id": "detail_rating",
             "component": "Text",
             "variant": "caption",
-            "text": {"path": "/detail/rating"},
+            "text": {"@path": "/detail/rating"},
         },
         {
             "id": "back",
             "component": "Button",
             "variant": "primary",
-            "child": "back-label",
+            "child": "back_label",
             "action": {"event": {"name": "back-to-list", "context": {"from": "detail"}}},
         },
-        {"id": "back-label", "component": "Text", "text": "Back to the list"},
+        {"id": "back_label", "component": "Text", "text": "Back to the list"},
     ]
 
 
@@ -119,9 +123,9 @@ def policy_tree() -> list[dict]:
     """Text and no array: the surface the Synthesizer must look at and reject."""
     return [
         {"id": "root", "component": "Card", "child": "body"},
-        {"id": "body", "component": "Column", "children": ["policy-title", "policy-text"]},
-        {"id": "policy-title", "component": "Text", "variant": "h3", "text": "Shipping and returns"},
-        {"id": "policy-text", "component": "Text", "text": {"path": "/policy"}},
+        {"id": "body", "component": "Column", "children": ["policy_title", "policy_text"]},
+        {"id": "policy_title", "component": "Text", "text": "### Shipping and returns"},
+        {"id": "policy_text", "component": "Text", "text": {"@path": "/policy"}},
     ]
 
 

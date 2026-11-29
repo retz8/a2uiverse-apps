@@ -9,7 +9,7 @@ from tests.helpers import run_executor, run_executor_text
 OPEN_THREAD = {
     "name": "open-thread",
     "surfaceId": "gmail-1",
-    "sourceComponentId": "thread-row",
+    "sourceComponentId": "thread_row",
     "context": {"threadId": "th-1"},
 }
 
