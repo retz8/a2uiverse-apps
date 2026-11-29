@@ -71,7 +71,7 @@ The public card lists three interfaces at A2A 1.0, in the order of `Order` in [`
 2. HTTP+JSON at `/rest`.
 3. JSON-RPC at `/jsonrpc`.
 
-To run another order, edit that list. The card names upstream's A2UI extension at v0.9.1 with the basic catalog's id, says it streams, and says it serves an extended card.
+To run another order, edit that list. The card names upstream's A2UI extension at v1.0 with the basic catalog's id, says it streams, and says it serves an extended card.
 
 A signed-in member is served a card of their own. It lists the same interfaces and the same sign-in, and differs only in its skills: the trade member's card adds "Trade prices".
 
@@ -79,7 +79,7 @@ Every card is signed by `a2a-go`'s signer under ES256, with a P-256 key the stor
 
 ## What it paints
 
-Each answer is one message holding one data part. The part's `data` is the list of the answer's A2UI v0.9.1 messages, marked `application/a2ui+json` in `metadata.mimeType`, as upstream's [A2UI extension specification](https://github.com/a2ui-project/a2ui/blob/main/specification/v0_9_1/docs/a2ui_extension_specification.md) has it. A press is read by its content, from one message or from a list.
+Each answer is one message holding one data part. The part's `data` is the list of the answer's A2UI v1.0 messages, marked `application/a2ui+json` in `metadata.mimeType`, as upstream's [A2UI extension specification](https://github.com/a2ui-project/a2ui/blob/main/specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md) has it. A press is read by its content, from one message or from a list.
 
 Two surfaces, in the basic catalog:
 
@@ -118,7 +118,7 @@ go test ./...
 gofmt -l . && go vet ./...
 ```
 
-The tests drive the store over real sockets on each binding with `a2a-go`'s own client, cover the authorization server, and check every A2UI message against the A2UI v0.9.1 schemas and the basic catalog, copied from upstream into `internal/paint/testdata`.
+The tests drive the store over real sockets on each binding with `a2a-go`'s own client, cover the authorization server, and check every A2UI message against the A2UI v1.0 schemas and the v1 basic catalog, copied from upstream into `internal/paint/testdata`, and every component id against v1.0's identifier rule, which the schemas do not check.
 
 <details>
 <summary><b>Layout</b></summary>
