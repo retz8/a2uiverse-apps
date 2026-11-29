@@ -25,7 +25,7 @@ async def test_emitted_unknown_event_fallback_conforms_to_catalog():
 def test_validator_rejects_non_conformant_component():
     bad = [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [{"id": "x", "component": "NotARealComponent", "text": "y"}],
