@@ -3,15 +3,15 @@
   "intent": "What's assigned to me?",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "createSurface": {
         "surfaceId": "my-issues",
-        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json",
+        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json",
         "sendDataModel": true
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "my-issues",
         "path": "/",
@@ -54,7 +54,7 @@
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateComponents": {
         "surfaceId": "my-issues",
         "components": [
@@ -77,7 +77,7 @@
             "id": "header",
             "component": "ViewHeader",
             "context": {
-              "path": "/team"
+              "@path": "/team"
             },
             "title": "My issues"
           },
@@ -85,189 +85,189 @@
             "id": "list",
             "component": "List",
             "children": [
-              "started-group",
-              "unstarted-group"
+              "started_group",
+              "unstarted_group"
             ]
           },
           {
-            "id": "started-group",
+            "id": "started_group",
             "component": "ListGroup",
             "label": "In Progress",
             "count": {
-              "path": "/startedCount"
+              "@path": "/startedCount"
             },
-            "leading": "started-group-status",
+            "leading": "started_group_status",
             "children": {
               "path": "/started",
-              "componentId": "started-row"
+              "componentId": "started_row"
             }
           },
           {
-            "id": "started-group-status",
+            "id": "started_group_status",
             "component": "StatusIcon",
             "status": "In Progress",
             "type": "started"
           },
           {
-            "id": "started-row",
+            "id": "started_row",
             "component": "ListItem",
-            "child": "started-title",
+            "child": "started_title",
             "leading": [
-              "started-priority",
-              "started-id",
-              "started-status"
+              "started_priority",
+              "started_id",
+              "started_status"
             ],
             "trailing": [
-              "started-labels",
-              "started-when"
+              "started_labels",
+              "started_when"
             ],
             "action": {
               "event": {
                 "name": "open-issue",
                 "context": {
                   "issueId": {
-                    "path": "id"
+                    "@path": "id"
                   }
                 }
               }
             }
           },
           {
-            "id": "started-priority",
+            "id": "started_priority",
             "component": "PriorityIcon",
             "priority": {
-              "path": "priority"
+              "@path": "priority"
             }
           },
           {
-            "id": "started-id",
+            "id": "started_id",
             "component": "Text",
             "text": {
-              "path": "id"
+              "@path": "id"
             },
             "variant": "secondary"
           },
           {
-            "id": "started-status",
+            "id": "started_status",
             "component": "StatusIcon",
             "status": {
-              "path": "status"
+              "@path": "status"
             },
             "type": {
-              "path": "statusType"
+              "@path": "statusType"
             }
           },
           {
-            "id": "started-title",
+            "id": "started_title",
             "component": "Text",
             "text": {
-              "path": "title"
+              "@path": "title"
             },
             "weight": "medium"
           },
           {
-            "id": "started-labels",
+            "id": "started_labels",
             "component": "Chip",
             "label": {
-              "path": "labels"
+              "@path": "labels"
             }
           },
           {
-            "id": "started-when",
+            "id": "started_when",
             "component": "Text",
             "text": {
-              "path": "updated"
+              "@path": "updated"
             },
             "variant": "caption"
           },
           {
-            "id": "unstarted-group",
+            "id": "unstarted_group",
             "component": "ListGroup",
             "label": "Todo",
             "count": {
-              "path": "/unstartedCount"
+              "@path": "/unstartedCount"
             },
-            "leading": "unstarted-group-status",
+            "leading": "unstarted_group_status",
             "children": {
               "path": "/unstarted",
-              "componentId": "unstarted-row"
+              "componentId": "unstarted_row"
             }
           },
           {
-            "id": "unstarted-group-status",
+            "id": "unstarted_group_status",
             "component": "StatusIcon",
             "status": "Todo",
             "type": "unstarted"
           },
           {
-            "id": "unstarted-row",
+            "id": "unstarted_row",
             "component": "ListItem",
-            "child": "unstarted-title",
+            "child": "unstarted_title",
             "leading": [
-              "unstarted-priority",
-              "unstarted-id",
-              "unstarted-status"
+              "unstarted_priority",
+              "unstarted_id",
+              "unstarted_status"
             ],
             "trailing": [
-              "unstarted-labels",
-              "unstarted-when"
+              "unstarted_labels",
+              "unstarted_when"
             ],
             "action": {
               "event": {
                 "name": "open-issue",
                 "context": {
                   "issueId": {
-                    "path": "id"
+                    "@path": "id"
                   }
                 }
               }
             }
           },
           {
-            "id": "unstarted-priority",
+            "id": "unstarted_priority",
             "component": "PriorityIcon",
             "priority": {
-              "path": "priority"
+              "@path": "priority"
             }
           },
           {
-            "id": "unstarted-id",
+            "id": "unstarted_id",
             "component": "Text",
             "text": {
-              "path": "id"
+              "@path": "id"
             },
             "variant": "secondary"
           },
           {
-            "id": "unstarted-status",
+            "id": "unstarted_status",
             "component": "StatusIcon",
             "status": {
-              "path": "status"
+              "@path": "status"
             },
             "type": {
-              "path": "statusType"
+              "@path": "statusType"
             }
           },
           {
-            "id": "unstarted-title",
+            "id": "unstarted_title",
             "component": "Text",
             "text": {
-              "path": "title"
+              "@path": "title"
             },
             "weight": "medium"
           },
           {
-            "id": "unstarted-labels",
+            "id": "unstarted_labels",
             "component": "Chip",
             "label": {
-              "path": "labels"
+              "@path": "labels"
             }
           },
           {
-            "id": "unstarted-when",
+            "id": "unstarted_when",
             "component": "Text",
             "text": {
-              "path": "updated"
+              "@path": "updated"
             },
             "variant": "caption"
           }

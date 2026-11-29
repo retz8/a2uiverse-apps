@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer ActionList.Item, props-only (component name
@@ -26,7 +26,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * `.strict()` forbids any prop outside this surface.
  */
 export const ActionListItemApi = {
-  name: 'ActionList.Item',
+  name: 'ActionListItem',
   schema: z
     .object({
       children: CommonSchemas.ChildList.optional(),

@@ -17,6 +17,6 @@ describe('NavListGroupApi.schema', () => {
   });
 
   it('accepts a data-binding for title (DynamicString)', () => {
-    expect(NavListGroupApi.schema.safeParse({title: {path: '/section'}}).success).toBe(true);
+    expect(NavListGroupApi.schema.safeParse({title: {'@path': '/section'}}).success).toBe(true);
   });
 });

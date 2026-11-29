@@ -32,10 +32,10 @@
           "offsetMs": 11069,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "job-failure",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -46,7 +46,7 @@
           "offsetMs": 11624,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "job-failure",
                 "value": {
@@ -63,7 +63,7 @@
           "offsetMs": 11798,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "job-failure",
                 "value": {
@@ -81,7 +81,7 @@
           "offsetMs": 11999,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "job-failure",
                 "value": {
@@ -100,7 +100,7 @@
           "offsetMs": 12253,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "job-failure",
                 "value": {
@@ -117,7 +117,7 @@
           "offsetMs": 12427,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "job-failure",
                 "value": {
@@ -135,7 +135,7 @@
           "offsetMs": 12604,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "job-failure",
                 "value": {
@@ -161,7 +161,7 @@
           "offsetMs": 12803,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "job-failure",
                 "value": {
@@ -189,7 +189,7 @@
           "offsetMs": 12979,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "job-failure",
                 "value": {
@@ -220,7 +220,7 @@
           "offsetMs": 13160,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "job-failure",
                 "path": "/",
@@ -261,7 +261,7 @@
           "offsetMs": 13733,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -285,7 +285,7 @@
           "offsetMs": 13930,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -329,7 +329,7 @@
           "offsetMs": 14106,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -346,7 +346,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     }
                   },
                   {
@@ -375,7 +375,7 @@
           "offsetMs": 14300,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -392,7 +392,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -422,7 +422,7 @@
           "offsetMs": 14479,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -439,7 +439,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -470,7 +470,7 @@
           "offsetMs": 14659,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -487,7 +487,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -501,7 +501,7 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "loading_step-body"
+                    "child": "loading_step_body"
                   },
                   {
                     "id": "loading_actions",
@@ -509,7 +509,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_step-body",
+                    "id": "loading_step_body",
                     "component": "Row",
                     "children": []
                   }
@@ -524,7 +524,7 @@
           "offsetMs": 14981,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -541,7 +541,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -555,14 +555,14 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "loading_step-top",
+                      "loading_step_top",
                       "loading_log"
                     ]
                   },
@@ -572,7 +572,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_step-top",
+                    "id": "loading_step_top",
                     "component": "Row",
                     "children": []
                   },
@@ -592,7 +592,7 @@
           "offsetMs": 15142,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -609,7 +609,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -623,19 +623,19 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "loading_log"
                     ]
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal"
                   },
@@ -660,7 +660,7 @@
           "offsetMs": 15503,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -677,7 +677,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -691,26 +691,26 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "loading_log"
                     ]
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "loading_step-lead",
-                      "loading_step-exit"
+                      "loading_step_lead",
+                      "loading_step_exit"
                     ]
                   },
                   {
@@ -724,12 +724,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_step-lead",
+                    "id": "loading_step_lead",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_step-exit",
+                    "id": "loading_step_exit",
                     "component": "Row",
                     "children": []
                   }
@@ -744,7 +744,7 @@
           "offsetMs": 15909,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -761,7 +761,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -775,37 +775,37 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "loading_log"
                     ]
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "loading_step-status",
-                      "loading_step-name"
+                      "loading_step_status",
+                      "loading_step_name"
                     ]
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "loading_step-exit"
+                      "step_lead",
+                      "loading_step_exit"
                     ]
                   },
                   {
@@ -819,17 +819,17 @@
                     "children": []
                   },
                   {
-                    "id": "loading_step-status",
+                    "id": "loading_step_status",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_step-name",
+                    "id": "loading_step_name",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_step-exit",
+                    "id": "loading_step_exit",
                     "component": "Row",
                     "children": []
                   }
@@ -844,7 +844,7 @@
           "offsetMs": 16283,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -861,7 +861,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -875,43 +875,43 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "loading_log"
                     ]
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "step-status",
-                      "loading_step-name"
+                      "step_status",
+                      "loading_step_name"
                     ]
                   },
                   {
-                    "id": "step-status",
+                    "id": "step_status",
                     "component": "StatusIcon",
                     "status": "Failed",
                     "size": "small"
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "loading_step-exit"
+                      "step_lead",
+                      "loading_step_exit"
                     ]
                   },
                   {
@@ -925,12 +925,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_step-name",
+                    "id": "loading_step_name",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_step-exit",
+                    "id": "loading_step_exit",
                     "component": "Row",
                     "children": []
                   }
@@ -945,7 +945,7 @@
           "offsetMs": 16681,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -962,7 +962,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -976,51 +976,51 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "loading_log"
                     ]
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "step-status",
-                      "step-name"
+                      "step_status",
+                      "step_name"
                     ]
                   },
                   {
-                    "id": "step-name",
+                    "id": "step_name",
                     "component": "Text",
                     "text": {
-                      "path": "/step/name"
+                      "@path": "/step/name"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "step-status",
+                    "id": "step_status",
                     "component": "StatusIcon",
                     "status": "Failed",
                     "size": "small"
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "loading_step-exit"
+                      "step_lead",
+                      "loading_step_exit"
                     ]
                   },
                   {
@@ -1034,7 +1034,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_step-exit",
+                    "id": "loading_step_exit",
                     "component": "Row",
                     "children": []
                   }
@@ -1049,7 +1049,7 @@
           "offsetMs": 17272,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1066,7 +1066,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -1084,60 +1084,60 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "log"
                     ]
                   },
                   {
-                    "id": "step-exit",
+                    "id": "step_exit",
                     "component": "Text",
                     "text": {
-                      "path": "/step/exitCode"
+                      "@path": "/step/exitCode"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "step-status",
-                      "step-name"
+                      "step_status",
+                      "step_name"
                     ]
                   },
                   {
-                    "id": "step-name",
+                    "id": "step_name",
                     "component": "Text",
                     "text": {
-                      "path": "/step/name"
+                      "@path": "/step/name"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "step-status",
+                    "id": "step_status",
                     "component": "StatusIcon",
                     "status": "Failed",
                     "size": "small"
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "step-exit"
+                      "step_lead",
+                      "step_exit"
                     ]
                   },
                   {
@@ -1156,7 +1156,7 @@
           "offsetMs": 17421,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1173,7 +1173,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -1182,7 +1182,7 @@
                     "component": "LogBlock",
                     "children": {
                       "path": "/lines",
-                      "componentId": "loading_log-line"
+                      "componentId": "loading_log_line"
                     }
                   },
                   {
@@ -1195,60 +1195,60 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "log"
                     ]
                   },
                   {
-                    "id": "step-exit",
+                    "id": "step_exit",
                     "component": "Text",
                     "text": {
-                      "path": "/step/exitCode"
+                      "@path": "/step/exitCode"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "step-status",
-                      "step-name"
+                      "step_status",
+                      "step_name"
                     ]
                   },
                   {
-                    "id": "step-name",
+                    "id": "step_name",
                     "component": "Text",
                     "text": {
-                      "path": "/step/name"
+                      "@path": "/step/name"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "step-status",
+                    "id": "step_status",
                     "component": "StatusIcon",
                     "status": "Failed",
                     "size": "small"
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "step-exit"
+                      "step_lead",
+                      "step_exit"
                     ]
                   },
                   {
@@ -1257,7 +1257,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_log-line",
+                    "id": "loading_log_line",
                     "component": "Row",
                     "children": []
                   }
@@ -1272,7 +1272,7 @@
           "offsetMs": 17826,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1289,7 +1289,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -1298,14 +1298,14 @@
                     "component": "LogBlock",
                     "children": {
                       "path": "/lines",
-                      "componentId": "log-line"
+                      "componentId": "log_line"
                     }
                   },
                   {
-                    "id": "log-line",
+                    "id": "log_line",
                     "component": "LogLine",
                     "text": {
-                      "path": "text"
+                      "@path": "text"
                     }
                   },
                   {
@@ -1318,60 +1318,60 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "log"
                     ]
                   },
                   {
-                    "id": "step-exit",
+                    "id": "step_exit",
                     "component": "Text",
                     "text": {
-                      "path": "/step/exitCode"
+                      "@path": "/step/exitCode"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "step-status",
-                      "step-name"
+                      "step_status",
+                      "step_name"
                     ]
                   },
                   {
-                    "id": "step-name",
+                    "id": "step_name",
                     "component": "Text",
                     "text": {
-                      "path": "/step/name"
+                      "@path": "/step/name"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "step-status",
+                    "id": "step_status",
                     "component": "StatusIcon",
                     "status": "Failed",
                     "size": "small"
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "step-exit"
+                      "step_lead",
+                      "step_exit"
                     ]
                   },
                   {
@@ -1390,7 +1390,7 @@
           "offsetMs": 18183,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1398,7 +1398,7 @@
                     "component": "Stack",
                     "direction": "horizontal",
                     "children": [
-                      "loading_rerun-failed"
+                      "loading_rerun_failed"
                     ]
                   },
                   {
@@ -1415,7 +1415,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -1424,14 +1424,14 @@
                     "component": "LogBlock",
                     "children": {
                       "path": "/lines",
-                      "componentId": "log-line"
+                      "componentId": "log_line"
                     }
                   },
                   {
-                    "id": "log-line",
+                    "id": "log_line",
                     "component": "LogLine",
                     "text": {
-                      "path": "text"
+                      "@path": "text"
                     }
                   },
                   {
@@ -1444,64 +1444,64 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "log"
                     ]
                   },
                   {
-                    "id": "step-exit",
+                    "id": "step_exit",
                     "component": "Text",
                     "text": {
-                      "path": "/step/exitCode"
+                      "@path": "/step/exitCode"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "step-status",
-                      "step-name"
+                      "step_status",
+                      "step_name"
                     ]
                   },
                   {
-                    "id": "step-name",
+                    "id": "step_name",
                     "component": "Text",
                     "text": {
-                      "path": "/step/name"
+                      "@path": "/step/name"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "step-status",
+                    "id": "step_status",
                     "component": "StatusIcon",
                     "status": "Failed",
                     "size": "small"
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "step-exit"
+                      "step_lead",
+                      "step_exit"
                     ]
                   },
                   {
-                    "id": "loading_rerun-failed",
+                    "id": "loading_rerun_failed",
                     "component": "Row",
                     "children": []
                   }
@@ -1516,7 +1516,7 @@
           "offsetMs": 18363,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1524,7 +1524,7 @@
                     "component": "Stack",
                     "direction": "horizontal",
                     "children": [
-                      "rerun-failed"
+                      "rerun_failed"
                     ]
                   },
                   {
@@ -1541,7 +1541,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -1550,18 +1550,18 @@
                     "component": "LogBlock",
                     "children": {
                       "path": "/lines",
-                      "componentId": "log-line"
+                      "componentId": "log_line"
                     }
                   },
                   {
-                    "id": "log-line",
+                    "id": "log_line",
                     "component": "LogLine",
                     "text": {
-                      "path": "text"
+                      "@path": "text"
                     }
                   },
                   {
-                    "id": "rerun-failed",
+                    "id": "rerun_failed",
                     "component": "Button",
                     "label": "Rerun from failed"
                   },
@@ -1575,60 +1575,60 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "log"
                     ]
                   },
                   {
-                    "id": "step-exit",
+                    "id": "step_exit",
                     "component": "Text",
                     "text": {
-                      "path": "/step/exitCode"
+                      "@path": "/step/exitCode"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "step-status",
-                      "step-name"
+                      "step_status",
+                      "step_name"
                     ]
                   },
                   {
-                    "id": "step-name",
+                    "id": "step_name",
                     "component": "Text",
                     "text": {
-                      "path": "/step/name"
+                      "@path": "/step/name"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "step-status",
+                    "id": "step_status",
                     "component": "StatusIcon",
                     "status": "Failed",
                     "size": "small"
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "step-exit"
+                      "step_lead",
+                      "step_exit"
                     ]
                   }
                 ],
@@ -1642,7 +1642,7 @@
           "offsetMs": 18574,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1650,7 +1650,7 @@
                     "component": "Stack",
                     "direction": "horizontal",
                     "children": [
-                      "rerun-failed"
+                      "rerun_failed"
                     ]
                   },
                   {
@@ -1667,7 +1667,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -1676,18 +1676,18 @@
                     "component": "LogBlock",
                     "children": {
                       "path": "/lines",
-                      "componentId": "log-line"
+                      "componentId": "log_line"
                     }
                   },
                   {
-                    "id": "log-line",
+                    "id": "log_line",
                     "component": "LogLine",
                     "text": {
-                      "path": "text"
+                      "@path": "text"
                     }
                   },
                   {
-                    "id": "rerun-failed",
+                    "id": "rerun_failed",
                     "component": "Button",
                     "label": "Rerun from failed",
                     "action": {
@@ -1706,60 +1706,60 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "log"
                     ]
                   },
                   {
-                    "id": "step-exit",
+                    "id": "step_exit",
                     "component": "Text",
                     "text": {
-                      "path": "/step/exitCode"
+                      "@path": "/step/exitCode"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "step-status",
-                      "step-name"
+                      "step_status",
+                      "step_name"
                     ]
                   },
                   {
-                    "id": "step-name",
+                    "id": "step_name",
                     "component": "Text",
                     "text": {
-                      "path": "/step/name"
+                      "@path": "/step/name"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "step-status",
+                    "id": "step_status",
                     "component": "StatusIcon",
                     "status": "Failed",
                     "size": "small"
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "step-exit"
+                      "step_lead",
+                      "step_exit"
                     ]
                   }
                 ],
@@ -1773,7 +1773,7 @@
           "offsetMs": 18935,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1781,7 +1781,7 @@
                     "component": "Stack",
                     "direction": "horizontal",
                     "children": [
-                      "rerun-failed"
+                      "rerun_failed"
                     ]
                   },
                   {
@@ -1798,7 +1798,7 @@
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/job/name"
+                      "@path": "/job/name"
                     },
                     "size": "large"
                   },
@@ -1807,18 +1807,18 @@
                     "component": "LogBlock",
                     "children": {
                       "path": "/lines",
-                      "componentId": "log-line"
+                      "componentId": "log_line"
                     }
                   },
                   {
-                    "id": "log-line",
+                    "id": "log_line",
                     "component": "LogLine",
                     "text": {
-                      "path": "text"
+                      "@path": "text"
                     }
                   },
                   {
-                    "id": "rerun-failed",
+                    "id": "rerun_failed",
                     "component": "Button",
                     "label": "Rerun from failed",
                     "action": {
@@ -1826,7 +1826,7 @@
                         "name": "rerun-workflow",
                         "context": {
                           "workflowId": {
-                            "path": "/job/workflowId"
+                            "@path": "/job/workflowId"
                           },
                           "fromFailed": true
                         }
@@ -1843,60 +1843,60 @@
                     "component": "Panel",
                     "tone": "danger",
                     "padding": "small",
-                    "child": "step-body"
+                    "child": "step_body"
                   },
                   {
-                    "id": "step-body",
+                    "id": "step_body",
                     "component": "Stack",
                     "gap": "small",
                     "children": [
-                      "step-top",
+                      "step_top",
                       "log"
                     ]
                   },
                   {
-                    "id": "step-exit",
+                    "id": "step_exit",
                     "component": "Text",
                     "text": {
-                      "path": "/step/exitCode"
+                      "@path": "/step/exitCode"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "step-lead",
+                    "id": "step_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
                     "children": [
-                      "step-status",
-                      "step-name"
+                      "step_status",
+                      "step_name"
                     ]
                   },
                   {
-                    "id": "step-name",
+                    "id": "step_name",
                     "component": "Text",
                     "text": {
-                      "path": "/step/name"
+                      "@path": "/step/name"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "step-status",
+                    "id": "step_status",
                     "component": "StatusIcon",
                     "status": "Failed",
                     "size": "small"
                   },
                   {
-                    "id": "step-top",
+                    "id": "step_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
                     "children": [
-                      "step-lead",
-                      "step-exit"
+                      "step_lead",
+                      "step_exit"
                     ]
                   }
                 ],
@@ -1910,5 +1910,8 @@
       "outcome": "completed",
       "durationMs": 19225
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

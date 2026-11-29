@@ -75,7 +75,7 @@ def test_missing_fixture_raises_a_named_error():
 
 
 def test_stamp_surface_touches_only_operation_keys():
-    messages = [{"version": "v0.9", "somethingElse": {"surfaceId": "keep"}}]
+    messages = [{"version": "1.0", "somethingElse": {"surfaceId": "keep"}}]
     stamp_surface(messages, "new")
     assert messages[0]["somethingElse"]["surfaceId"] == "keep"
 
@@ -92,7 +92,7 @@ def test_stamp_surface_names_the_surface_in_a_paint_meta():
 
 
 def test_fallback_shape():
-    # No version until the executor stamps the request's own (a2uiverse task-19.4).
+    # No version until the executor stamps "1.0" (a2uiverse task-21.16 decision 10).
     messages = fallback("x", "s")
     assert "version" not in messages[0]
     assert messages[0]["updateComponents"]["surfaceId"] == "s"

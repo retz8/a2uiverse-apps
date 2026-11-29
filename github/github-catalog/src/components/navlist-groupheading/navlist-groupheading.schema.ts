@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer NavList.GroupHeading, props-only. A semantic heading for a
@@ -13,7 +13,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  *   `_internalBackwardCompatibleTitle`, `className`, `style` are dropped).
  */
 export const NavListGroupHeadingApi = {
-  name: 'NavList.GroupHeading',
+  name: 'NavListGroupHeading',
   schema: z
     .object({
       text: CommonSchemas.DynamicString,

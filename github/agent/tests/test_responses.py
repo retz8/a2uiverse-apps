@@ -24,7 +24,7 @@ def test_submit_returns_data_model_then_components_with_surface_echoed():
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "button-event"
     assert uc["components"] == [
-        {"id": "label", "component": "Text", "text": "✅ Sent — server received submit"}
+        {"id": "label", "component": "Text", "text": "✅ Sent"}
     ]
 
 
@@ -60,7 +60,7 @@ def test_token_remove_returns_data_model_then_status_swap_with_surface_echoed():
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "token-remove-event"
     assert uc["components"] == [
-        {"id": "status", "component": "Text", "text": "✅ Removed — server received token-remove"}
+        {"id": "status", "component": "Text", "text": "✅ Removed"}
     ]
 
 
@@ -79,7 +79,7 @@ def test_issue_label_remove_returns_data_model_then_status_swap_with_surface_ech
         {
             "id": "status",
             "component": "Text",
-            "text": "✅ Removed — server received issue-label-remove",
+            "text": "✅ Removed",
         }
     ]
 
@@ -96,7 +96,7 @@ def test_select_returns_data_model_then_components_with_surface_echoed():
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "radio-event"
     assert uc["components"] == [
-        {"id": "status", "component": "Text", "text": '✅ Selected — server received "option-1"'}
+        {"id": "status", "component": "Text", "text": "✅ Selected"}
     ]
 
 
@@ -144,7 +144,7 @@ def test_approve_writes_approved_then_swaps_icon_with_surface_echoed():
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "iconbutton-event"
     assert uc["components"] == [
-        {"id": "approve-icon", "component": "Icon", "name": "check-circle-fill"}
+        {"id": "approve_icon", "component": "Icon", "name": "check-circle-fill"}
     ]
 
 
@@ -173,7 +173,7 @@ def test_change_echoes_the_selected_index_and_names_the_view_with_surface_echoed
         {
             "id": "status",
             "component": "Text",
-            "text": "✅ Now showing: Blame — server received index 2",
+            "text": "✅ Now showing: Blame",
         }
     ]
 
@@ -183,14 +183,14 @@ def test_change_reflects_a_different_index_not_a_canned_value():
     msgs = build_response(_change(1))
     assert msgs[0]["updateDataModel"]["value"] == 1
     assert msgs[1]["updateComponents"]["components"][0]["text"] == (
-        "✅ Now showing: Raw — server received index 1"
+        "✅ Now showing: Raw"
     )
 
 
 SEARCH = {
     "name": "search",
     "surfaceId": "textinput-action-event",
-    "sourceComponentId": "search-action",
+    "sourceComponentId": "search_action",
     "context": {"query": "octocat"},
 }
 
@@ -234,7 +234,7 @@ COPY = {
 SELECT_ITEM = {
     "name": "select-item",
     "surfaceId": "tree-view-item-event",
-    "sourceComponentId": "item-src",
+    "sourceComponentId": "item_src",
     "context": {"id": "src"},
 }
 
@@ -253,14 +253,14 @@ def test_select_item_writes_item_selected_then_swaps_label_with_surface_echoed()
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "tree-view-item-event"
     assert uc["components"] == [
-        {"id": "label-src", "component": "Text", "text": "✅ src selected"}
+        {"id": "label_src", "component": "Text", "text": "✅ src selected"}
     ]
 
 
 DELETE = {
     "name": "delete",
     "surfaceId": "tree-view-item-secondary-actions",
-    "sourceComponentId": "item-src",
+    "sourceComponentId": "item_src",
     "context": {},
 }
 
@@ -279,7 +279,7 @@ def test_pin_writes_pin_status_then_swaps_icon_with_surface_echoed():
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "navlist-trailingaction-event"
     assert uc["components"] == [
-        {"id": "pin-icon", "component": "Icon", "name": "check-circle-fill"}
+        {"id": "pin_icon", "component": "Icon", "name": "check-circle-fill"}
     ]
 
 
@@ -294,13 +294,13 @@ ACTIONLIST_SELECT = {
 ACTIONLIST_REMOVE = {
     "name": "remove",
     "surfaceId": "actionlist-trailingaction-event",
-    "sourceComponentId": "labelrow-ta",
+    "sourceComponentId": "labelrow_ta",
     "context": {"label": "bug"},
 }
 
 
 def test_actionlist_select_echoes_assigned_then_swaps_status_with_surface_echoed():
-    # The ActionList.Item `select` echoes the item's optimistic `context.assigned` write
+    # The ActionListItem `select` echoes the item's optimistic `context.assigned` write
     # dynamically (distinct from the Radio `select` static fixture, keyed on `assigned`). The
     # /assigned echo is visible through the item's `selected <- /assigned` coupling.
     msgs = build_response(ACTIONLIST_SELECT)
@@ -336,13 +336,13 @@ def test_radio_select_still_falls_through_to_the_static_fixture():
 UNDERLINE_NAV_SELECT = {
     "name": "select",
     "surfaceId": "underline-nav-item-event",
-    "sourceComponentId": "tab-pulls",
+    "sourceComponentId": "tab_pulls",
     "context": {"tab": "pulls"},
 }
 
 
 def test_underline_nav_select_refreshes_the_count_then_marks_the_tab_current_with_surface_echoed():
-    # The UnderlineNav.Item `select` (context `{tab}`) confirms the selection: it writes the tab's
+    # The UnderlineNavItem `select` (context `{tab}`) confirms the selection: it writes the tab's
     # refreshed count and re-emits `tab-pulls` as the current tab. The /pullsCount write is visible
     # through the item's `counter <- /pullsCount` coupling (4 -> 5).
     msgs = build_response(UNDERLINE_NAV_SELECT)
@@ -357,11 +357,11 @@ def test_underline_nav_select_refreshes_the_count_then_marks_the_tab_current_wit
     assert uc["surfaceId"] == "underline-nav-item-event"
     assert uc["components"] == [
         {
-            "id": "tab-pulls",
-            "component": "UnderlineNav.Item",
+            "id": "tab_pulls",
+            "component": "UnderlineNavItem",
             "text": "Pull requests",
-            "aria-current": "page",
-            "counter": {"path": "/pullsCount"},
+            "ariaCurrent": "page",
+            "counter": {"@path": "/pullsCount"},
             "href": "#/pulls",
             "action": {"event": {"name": "select", "context": {"tab": "pulls"}}},
         }
@@ -405,7 +405,7 @@ def test_save_writes_saved_then_swaps_icon_with_surface_echoed():
 
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "action-bar-icon-button-event"
-    assert uc["components"] == [{"id": "save-icon", "component": "Icon", "name": "check"}]
+    assert uc["components"] == [{"id": "save_icon", "component": "Icon", "name": "check"}]
 
 
 def test_copy_writes_status_then_swaps_menu_icon_with_surface_echoed():
@@ -421,7 +421,7 @@ def test_copy_writes_status_then_swaps_menu_icon_with_surface_echoed():
 
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "action-bar-menu"
-    assert uc["components"] == [{"id": "menu-icon", "component": "Icon", "name": "check"}]
+    assert uc["components"] == [{"id": "menu_icon", "component": "Icon", "name": "check"}]
 
 
 def test_delete_writes_row_deleted_then_swaps_label_with_surface_echoed():
@@ -435,13 +435,13 @@ def test_delete_writes_row_deleted_then_swaps_label_with_surface_echoed():
 
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "tree-view-item-secondary-actions"
-    assert uc["components"] == [{"id": "label-src", "component": "Text", "text": "🗑 Deleted"}]
+    assert uc["components"] == [{"id": "label_src", "component": "Text", "text": "🗑 Deleted"}]
 
 
 RETRY_SUBTREE = {
     "name": "retry-subtree",
     "surfaceId": "tree-view-error-dialog",
-    "sourceComponentId": "error-dialog",
+    "sourceComponentId": "error_dialog",
     "context": {},
 }
 
@@ -460,7 +460,7 @@ def test_retry_subtree_writes_message_then_swaps_subtree_to_loading_with_surface
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "tree-view-error-dialog"
     assert uc["components"] == [
-        {"id": "subtree-src", "component": "TreeViewSubTree", "state": "loading", "count": 3}
+        {"id": "subtree_src", "component": "TreeViewSubTree", "state": "loading", "count": 3}
     ]
 
 
@@ -494,7 +494,7 @@ def test_dialog_close_acknowledges_dismissal_reopens_then_swaps_body_with_surfac
     assert uc["surfaceId"] == "dialog-close-event"
     assert uc["components"] == [
         {
-            "id": "dialog-body",
+            "id": "dialog_body",
             "component": "Text",
             "text": "The server has logged this dialog as dismissed.",
         }
@@ -524,9 +524,9 @@ def test_confirm_delete_disables_the_danger_button_then_swaps_body_with_surface_
     assert uc["surfaceId"] == "dialog-buttons"
     assert uc["components"] == [
         {
-            "id": "dialog-body",
+            "id": "dialog_body",
             "component": "Text",
-            "text": "🗑️ Deleted — server received confirm-delete",
+            "text": "🗑️ Deleted",
         }
     ]
 
@@ -534,7 +534,7 @@ def test_confirm_delete_disables_the_danger_button_then_swaps_body_with_surface_
 SAVE_CHANGES = {
     "name": "save-changes",
     "surfaceId": "dialog-slots",
-    "sourceComponentId": "slots-buttons",
+    "sourceComponentId": "slots_buttons",
     "context": {},
 }
 
@@ -555,7 +555,7 @@ def test_save_changes_writes_title_through_the_slot_subtree_then_swaps_body_with
     assert uc["surfaceId"] == "dialog-slots"
     assert uc["components"] == [
         {
-            "id": "slots-body-text",
+            "id": "slots_body_text",
             "component": "Text",
             "text": "The server saved your changes — you can close this dialog.",
         }
@@ -585,7 +585,7 @@ PANEL_CLOSE = {
 POPOVER_DISMISS = {
     "name": "popover-dismiss",
     "surfaceId": "content-clickoutside-event",
-    "sourceComponentId": "popover-content",
+    "sourceComponentId": "popover_content",
     "context": {},
 }
 
@@ -605,9 +605,9 @@ def test_cd_confirm_delete_enters_loading_then_swaps_body_with_surface_echoed():
     assert uc["surfaceId"] == "confirmation-dialog-event"
     assert uc["components"] == [
         {
-            "id": "cd-body",
+            "id": "cd_body",
             "component": "Text",
-            "text": "🗑️ Deleting branch — server received confirm",
+            "text": "🗑️ Deleting branch",
         }
     ]
 
@@ -628,7 +628,7 @@ def test_panel_open_loads_options_then_swaps_status_with_surface_echoed():
     assert uc["surfaceId"] == "anchored-overlay-actions-event"
     assert uc["components"] == [
         {
-            "id": "panel-status",
+            "id": "panel_status",
             "component": "Text",
             "text": "✅ Options loaded — server acknowledged",
         }
@@ -665,7 +665,7 @@ def test_create_label_confirms_selects_then_swaps_status_with_surface_echoed():
     assert uc["surfaceId"] == "autocomplete-addnew-event"
     assert uc["components"] == [
         {
-            "id": "add-status",
+            "id": "add_status",
             "component": "Text",
             "text": "✅ Server added the label",
         }
@@ -695,9 +695,9 @@ def test_cd_cancel_delete_updates_the_title_then_swaps_body_with_surface_echoed(
     assert uc["surfaceId"] == "confirmation-dialog-event"
     assert uc["components"] == [
         {
-            "id": "cd-body",
+            "id": "cd_body",
             "component": "Text",
-            "text": "No changes made — server received cancel",
+            "text": "No changes made",
         }
     ]
 
@@ -717,7 +717,7 @@ def test_popover_dismiss_acknowledges_and_stays_open_with_surface_echoed():
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "content-clickoutside-event"
     assert uc["components"] == [
-        {"id": "popover-heading", "component": "Heading", "text": "✅ Dismissed"}
+        {"id": "popover_heading", "component": "Heading", "text": "✅ Dismissed"}
     ]
 
 
@@ -764,11 +764,11 @@ def test_panel_toggle_writes_panel_title_then_swaps_trigger_label_with_surface_e
 
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "selectpanel-onopenchange-event"
-    assert uc["components"] == [{"id": "anchor-label", "component": "Text", "text": "Labels ▾"}]
+    assert uc["components"] == [{"id": "anchor_label", "component": "Text", "text": "Labels ▾"}]
 
 
 def test_label_select_echoes_selected_then_swaps_trigger_label_with_surface_echoed():
-    # SelectPanel.Item `label-select` echoes the item's optimistic `context.selected` write
+    # SelectPanelItem `label-select` echoes the item's optimistic `context.selected` write
     # dynamically. The /sel/bug echo is visible through the item's `selected <- /sel/bug` coupling.
     msgs = build_response(LABEL_SELECT)
     assert len(msgs) == 2
@@ -780,7 +780,7 @@ def test_label_select_echoes_selected_then_swaps_trigger_label_with_surface_echo
 
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "selectpanel-item-event"
-    assert uc["components"] == [{"id": "anchor-label", "component": "Text", "text": "✅ bug applied"}]
+    assert uc["components"] == [{"id": "anchor_label", "component": "Text", "text": "✅ bug applied"}]
 
 
 def test_label_select_echoes_a_false_selection_not_a_canned_value():

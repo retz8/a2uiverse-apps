@@ -1,5 +1,5 @@
 import {NavList as PrimerNavList} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {NavListGroupHeadingApi} from './navlist-groupheading.schema.js';
 
 /** Resolved props: the Dynamic* strings resolve to plain strings; content arrives as `text`. */

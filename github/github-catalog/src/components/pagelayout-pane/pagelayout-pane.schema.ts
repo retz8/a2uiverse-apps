@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 import {responsive} from '../../shared/responsive.js';
 import {spacing, dividerResponsive, paneWidth} from '../../shared/page-layout.js';
 
@@ -28,7 +28,7 @@ import {spacing, dividerResponsive, paneWidth} from '../../shared/page-layout.js
  * - `.strict()` forbids any prop outside this surface.
  */
 export const PageLayoutPaneApi = {
-  name: 'PageLayout.Pane',
+  name: 'PageLayoutPane',
   schema: z
     .object({
       children: CommonSchemas.ChildList.optional(),

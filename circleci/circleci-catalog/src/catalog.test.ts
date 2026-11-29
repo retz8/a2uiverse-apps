@@ -16,7 +16,7 @@ type JsonComponent = {
 };
 
 // Path from the package root (vitest's cwd); import.meta.url is http-scheme under jsdom.
-const catalog = JSON.parse(readFileSync('catalogs/v0.9.1/catalog.json', 'utf8')) as {
+const catalog = JSON.parse(readFileSync('catalogs/v1.0/catalog.json', 'utf8')) as {
   $id: string;
   catalogId: string;
   components: Record<string, JsonComponent>;
@@ -78,10 +78,9 @@ describe.each(Object.entries(COMPONENT_APIS))('component %s: zod ↔ catalog.jso
     }
   });
 
-  it("takes the protocol's common props, its id among them", () => {
-    expect(json.allOf).toEqual([
-      {$ref: 'https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentCommon'},
-    ]);
+  it("leaves the protocol's common props, its id among them, to the message's envelope", () => {
+    expect(json).not.toHaveProperty('allOf');
+    expect(json).not.toHaveProperty('unevaluatedProperties');
   });
 
   it('names itself in its component const', () => {
@@ -102,7 +101,7 @@ describe('functions', () => {
   it('are the basic catalog’s, declared as the pinned runtime declares them', () => {
     // A mismatch means the @a2ui/web_core pin moved: copy its basic catalog's functions again.
     const basicPath = resolve(
-      dirname(createRequire(resolve('package.json')).resolve('@a2ui/web_core/v0_9')),
+      dirname(createRequire(resolve('package.json')).resolve('@a2ui/web_core/v1_0')),
       'schemas/catalogs/basic/catalog.json',
     );
     const basic = JSON.parse(readFileSync(basicPath, 'utf8')) as {functions: unknown};

@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {TextApi, type TextProps, type TextVariant} from './text.schema.js';
 
 const ELEMENT: Record<TextVariant, 'h2' | 'h3' | 'span'> = {

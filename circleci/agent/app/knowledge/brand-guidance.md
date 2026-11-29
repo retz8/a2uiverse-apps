@@ -50,7 +50,7 @@ language.
 - A collection is a `List` of `ListItem`s bound as a template, each row's content a horizontal
   `Stack`. A pipeline's jobs under it use `connector: "tree"`.
 - A row that opens its object carries the action on its `ListItem` — the whole row is the target.
-  Bind the event context by relative path — `{"context": {"jobId": {"path": "id"}}}` — so every row
+  Bind the event context by relative path — `{"context": {"jobId": {"@path": "id"}}}` — so every row
   carries its own target. Never put a `Link` or a `Button` inside a row that already acts.
 - Both horizontal `Stack`s of a run row — the one holding its `StatusBadge`, repository and branch,
   and the one around it holding the time — have `align: "start"`, never `"center"`: a branch that

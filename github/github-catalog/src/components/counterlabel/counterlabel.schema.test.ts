@@ -28,11 +28,13 @@ describe('CounterLabelApi.schema', () => {
   });
 
   it('accepts a data-binding for count (DynamicNumber)', () => {
-    expect(CounterLabelApi.schema.safeParse({count: {path: '/notifications'}}).success).toBe(true);
+    expect(CounterLabelApi.schema.safeParse({count: {'@path': '/notifications'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts a number-returning function call for count', () => {
-    const call = {call: 'countSelected', args: {items: {path: '/prs'}}, returnType: 'number'};
+    const call = {'@call': 'countSelected', args: {items: {'@path': '/prs'}}, returnType: 'number'};
     expect(CounterLabelApi.schema.safeParse({count: call}).success).toBe(true);
   });
 });

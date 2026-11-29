@@ -32,6 +32,6 @@ describe('LabelApi.schema', () => {
   });
 
   it('accepts a data-binding for text (DynamicString)', () => {
-    expect(LabelApi.schema.safeParse({text: {path: '/status'}}).success).toBe(true);
+    expect(LabelApi.schema.safeParse({text: {'@path': '/status'}}).success).toBe(true);
   });
 });

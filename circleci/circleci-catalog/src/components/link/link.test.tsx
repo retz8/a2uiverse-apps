@@ -1,17 +1,17 @@
 import {fireEvent, screen} from '@testing-library/react';
 import {expect, test} from 'vitest';
-import type {A2uiClientAction} from '@a2ui/web_core/v0_9';
+import type {ActionPayload} from '@a2ui/web_core/v1_0';
 import {renderTree} from '../../testing/render';
 
 test('pressing it sends its action with the bound context', () => {
-  const actions: A2uiClientAction[] = [];
+  const actions: ActionPayload[] = [];
   renderTree(
     [
       {
         id: 'root',
         component: 'Link',
-        text: {path: '/branch'},
-        action: {event: {name: 'open-run', context: {runId: {path: '/id'}}}},
+        text: {'@path': '/branch'},
+        action: {event: {name: 'open-run', context: {runId: {'@path': '/id'}}}},
       },
     ],
     {data: {branch: 'main', id: 'run-7'}, onAction: action => actions.push(action)},

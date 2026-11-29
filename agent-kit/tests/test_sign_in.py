@@ -44,7 +44,7 @@ from a2ui_agent_kit.sign_in import (
     require_tool_scopes,
     unbind_account,
 )
-from a2ui_agent_kit.versions import FIXTURE_VERSION
+from a2ui_agent_kit.versions import A2UI_VERSION
 from a2ui_agent_kit.wire import part_data, text_part
 from tests.conftest import make_config
 
@@ -76,7 +76,7 @@ def _respond(action: dict) -> list[dict]:
     who = (account.claims.get("email") or account.claims.get("name")) if account else None
     return [
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "updateDataModel": {
                 "surfaceId": "s",
                 "path": "/",
@@ -201,7 +201,7 @@ class Agent:
                 "parts": [
                     {
                         "kind": "data",
-                        "data": {"version": FIXTURE_VERSION, "action": {"name": action, "surfaceId": "s"}},
+                        "data": {"version": A2UI_VERSION, "action": {"name": action, "surfaceId": "s"}},
                     }
                 ],
             }

@@ -1,6 +1,6 @@
 import type {ElementType, ReactNode} from 'react';
 import {NavList as PrimerNavList} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {NavListTrailingActionApi} from './navlist-trailingaction.schema.js';
 
 /** Resolved accessibility: nested DynamicStrings are plain strings after the binder resolves them. */

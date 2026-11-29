@@ -13,9 +13,9 @@ describe('ActionMenuButtonApi.schema', () => {
         variant: 'primary',
         size: 'medium',
         alignContent: 'center',
-        disabled: {path: '/disabled'},
+        disabled: {'@path': '/disabled'},
         loading: false,
-        inactive: {path: '/inactive'},
+        inactive: {'@path': '/inactive'},
         count: '3',
         block: true,
         labelWrap: true,
@@ -32,10 +32,10 @@ describe('ActionMenuButtonApi.schema', () => {
   it('accepts data-binding on the Dynamic props', () => {
     expect(
       ActionMenuButtonApi.schema.safeParse({
-        disabled: {path: '/d'},
-        loading: {path: '/l'},
-        inactive: {path: '/i'},
-        count: {path: '/c'},
+        disabled: {'@path': '/d'},
+        loading: {'@path': '/l'},
+        inactive: {'@path': '/i'},
+        count: {'@path': '/c'},
       }).success,
     ).toBe(true);
   });
@@ -51,7 +51,7 @@ describe('ActionMenuButtonApi.schema', () => {
   it('rejects the dropped action prop (owned by the parent menu; strict)', () => {
     expect(
       ActionMenuButtonApi.schema.safeParse({
-        action: {functionCall: {call: 'consoleLog', args: {}, returnType: 'void'}},
+        action: {functionCall: {'@call': 'consoleLog', args: {}, returnType: 'void'}},
       }).success,
     ).toBe(false);
   });

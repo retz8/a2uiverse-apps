@@ -7,7 +7,7 @@ describe('RadioGroupLabelApi.schema', () => {
   });
 
   it('accepts a bound (path) text label', () => {
-    expect(RadioGroupLabelApi.schema.safeParse({text: {path: '/labelText'}}).success).toBe(true);
+    expect(RadioGroupLabelApi.schema.safeParse({text: {'@path': '/labelText'}}).success).toBe(true);
   });
 
   it('accepts the full surface', () => {

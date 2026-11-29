@@ -67,8 +67,8 @@ def _valid_surface_text_with_id(surface_id: str) -> str:
 # An attempt that creates surface s1 but fails validation (component "Nope" is not in
 # the catalog): it streams createSurface(s1) + updateComponents before validate rejects.
 _BAD_SURFACE_S1 = (
-    'oops<a2ui-json>[{"version":"v0.9","createSurface":{"surfaceId":"s1",'
-    '"catalogId":"' + CATALOG_ID + '"}},{"version":"v0.9","updateComponents":{"surfaceId":"s1",'
+    'oops<a2ui-json>[{"version":"1.0","createSurface":{"surfaceId":"s1",'
+    '"catalogId":"' + CATALOG_ID + '"}},{"version":"1.0","updateComponents":{"surfaceId":"s1",'
     '"components":[{"id":"root","component":"Nope"}]}}]</a2ui-json>'
 )
 
@@ -105,29 +105,27 @@ class _Ctx:
         self.current_task = None
         self.task_id = "t1"
         self.context_id = "c1"
-        self.requested_extensions = set()
 
 
 class _ActionCtx:
-    """A message carrying one v0.9 A2UI action DataPart (the client's action wire form)."""
+    """A message carrying one v1.0 A2UI action DataPart (the renderer's action wire form)."""
 
     def __init__(self, action, metadata=None):
         self.message = Message(
             message_id="m1",
             role=Role.ROLE_USER,
-            parts=[data_part({"version": "v0.9", "action": action})],
+            parts=[data_part({"version": "1.0", "action": action})],
             metadata=metadata,
         )
         self.current_task = None
         self.task_id = "t1"
         self.context_id = "c1"
-        self.requested_extensions = set()
 
 
 class _EmptyCtx:
     """A message carrying a part that is neither usable text nor an A2UI action.
 
-    (A2A rejects a truly empty parts list, so this uses a v0.9 DataPart with no
+    (A2A rejects a truly empty parts list, so this uses a v1.0 DataPart with no
     `action` key — which the executor must still treat as "nothing to compose".)
     """
 
@@ -135,12 +133,11 @@ class _EmptyCtx:
         self.message = Message(
             message_id="m1",
             role=Role.ROLE_USER,
-            parts=[data_part({"version": "v0.9"})],
+            parts=[data_part({"version": "1.0"})],
         )
         self.current_task = None
         self.task_id = "t1"
         self.context_id = "c1"
-        self.requested_extensions = set()
 
 
 class _FakeQueue:
@@ -185,7 +182,7 @@ async def test_valid_first_attempt_streams_and_completes():
 @pytest.mark.asyncio
 async def test_invalid_then_valid_retries_with_correction():
     bad = (
-        'oops<a2ui-json>[{"version":"v0.9","createSurface":{"surfaceId":"s1",'
+        'oops<a2ui-json>[{"version":"1.0","createSurface":{"surfaceId":"s1",'
         '"catalogId":"' + CATALOG_ID + '"},"updateComponents":{"surfaceId":"s1","components":'
         '[{"id":"root","component":"Nope"}]}}]</a2ui-json>'
     )
@@ -263,11 +260,11 @@ async def test_streaming_traverses_custom_component_reference_props():
     surface = json.dumps(
         [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "createSurface": {"surfaceId": "s", "catalogId": CATALOG_ID},
             },
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "surfaceId": "s",
                     "components": [
@@ -301,7 +298,7 @@ async def test_exhausted_infra_failure_tears_down_partial_surface():
     queue = _FakeQueue()
 
     async def failing_stream(prompt, correction=None, context_id=None):
-        yield '<a2ui-json>[{"version": "v0.9", "createSurface": {"surfaceId": "zomb", "catalogId": "' + CATALOG_ID + '"}}'
+        yield '<a2ui-json>[{"version": "1.0", "createSurface": {"surfaceId": "zomb", "catalogId": "' + CATALOG_ID + '"}}'
         raise RuntimeError("503 UNAVAILABLE")
 
     responder.stream = failing_stream
@@ -457,11 +454,11 @@ async def test_streamed_parts_preserve_relative_template_bindings():
     surface = json.dumps(
         [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "createSurface": {"surfaceId": "s", "catalogId": CATALOG_ID},
             },
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "surfaceId": "s",
                     "components": [
@@ -470,12 +467,12 @@ async def test_streamed_parts_preserve_relative_template_bindings():
                             "component": "Column",
                             "children": {"componentId": "row", "path": "/items"},
                         },
-                        {"id": "row", "component": "Text", "text": {"path": "title"}},
+                        {"id": "row", "component": "Text", "text": {"@path": "title"}},
                     ],
                 },
             },
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateDataModel": {
                     "surfaceId": "s",
                     "path": "/",
@@ -520,39 +517,39 @@ async def test_exhaustion_emits_plain_text_apology():
 
 @pytest.mark.asyncio
 async def test_chunk_split_inside_a_prefixed_child_id_does_not_fail_the_attempt():
-    # A chunk boundary inside "row-0-lv", right after the parent id "row-0", heals into
-    # a momentary self-reference (children ["row-0"] on 'row-0'); the incremental
+    # A chunk boundary inside "row_0_lv", right after the parent id "row_0", heals into
+    # a momentary self-reference (children ["row_0"] on 'row_0'); the incremental
     # parser must skip that yield and let the next chunk complete the id, instead of
     # failing the attempt. Genuine cycles are still rejected at end-of-stream by
-    # validate_surface's topology pass. (Live regression: 'body', then 'row-0'.)
+    # validate_surface's topology pass. (Live regression: 'body', then 'row_0'.)
     surface = json.dumps(
         [
-            {"version": "v0.9", "createSurface": {"surfaceId": "s", "catalogId": CATALOG_ID}},
+            {"version": "1.0", "createSurface": {"surfaceId": "s", "catalogId": CATALOG_ID}},
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "surfaceId": "s",
                     "components": [
                         {
                             "id": "root",
                             "component": "Column",
-                                                                                    "children": ["row-0"],
+                                                                                    "children": ["row_0"],
                         },
                         {
-                            "id": "row-0",
+                            "id": "row_0",
                             "component": "Column",
                             "align": "center",
-                            "children": ["row-0-lv", "row-0-title"],
+                            "children": ["row_0_lv", "row_0_title"],
                         },
-                        {"id": "row-0-lv", "component": "Text", "text": "x"},
-                        {"id": "row-0-title", "component": "Text", "text": "y"},
+                        {"id": "row_0_lv", "component": "Text", "text": "x"},
+                        {"id": "row_0_title", "component": "Text", "text": "y"},
                     ],
                 },
             },
         ]
     )
     text = "<a2ui-json>" + surface + "</a2ui-json>"
-    cut = text.index('"row-0-lv"') + len('"row-0')
+    cut = text.index('"row_0_lv"') + len('"row_0')
 
     class _ChunkedResponder:
         def __init__(self, chunks):
@@ -575,7 +572,7 @@ async def test_chunk_split_inside_a_prefixed_child_id_does_not_fail_the_attempt(
     for d in _data_parts(queue):
         for c in (d.get("updateComponents") or {}).get("components", []):
             streamed_ids.add(c.get("id"))
-    assert "row-0-lv" in streamed_ids  # the completed id made it to the client
+    assert "row_0_lv" in streamed_ids  # the completed id made it to the renderer
 
 
 @pytest.mark.asyncio
@@ -647,12 +644,12 @@ async def test_action_event_is_framed_into_the_model_prompt():
     assert "action" in prompt.lower()  # framed as an activated action
 
 
-# The client data model as it rides the A2A wire: surfaces created with
-# sendDataModel:true make the client attach metadata["a2uiClientDataModel"] =
+# The renderer data model as it rides the A2A wire: surfaces created with
+# sendDataModel:true make the renderer attach metadata["a2uiRendererDataModel"] =
 # {version, surfaces: {surfaceId: dataModel}} to every message it sends.
-_CLIENT_DM_METADATA = {
-    "a2uiClientDataModel": {
-        "version": "v0.9",
+_RENDERER_DM_METADATA = {
+    "a2uiRendererDataModel": {
+        "version": "1.0",
         "surfaces": {
             "review-queue": {
                 "prs": [
@@ -666,15 +663,15 @@ _CLIENT_DM_METADATA = {
 
 
 @pytest.mark.asyncio
-async def test_client_data_model_metadata_is_framed_into_the_text_prompt():
-    # The user's local edits (checkbox selections) live only in the client-side data
-    # model; the client reports them via message metadata, and the executor must put
+async def test_renderer_data_model_metadata_is_framed_into_the_text_prompt():
+    # The user's local edits (checkbox selections) live only in the renderer-side data
+    # model; the renderer reports them via message metadata, and the executor must put
     # them in front of the model or "show me the selected PRs" cannot be answered.
     responder = _FakeResponder([_valid_surface_text()])
     executor = _executor(responder)
     queue = _FakeQueue()
     await executor.execute(
-        _Ctx("show me the selected PRs", metadata=_CLIENT_DM_METADATA), queue
+        _Ctx("show me the selected PRs", metadata=_RENDERER_DM_METADATA), queue
     )
 
     prompt = responder.prompts[0]
@@ -685,7 +682,7 @@ async def test_client_data_model_metadata_is_framed_into_the_text_prompt():
 
 
 @pytest.mark.asyncio
-async def test_client_data_model_metadata_is_framed_into_the_action_prompt():
+async def test_renderer_data_model_metadata_is_framed_into_the_action_prompt():
     action = {
         "name": "openSelected",
         "surfaceId": "review-queue",
@@ -695,11 +692,11 @@ async def test_client_data_model_metadata_is_framed_into_the_action_prompt():
     responder = _FakeResponder([_valid_surface_text()])
     executor = _executor(responder)
     queue = _FakeQueue()
-    await executor.execute(_ActionCtx(action, metadata=_CLIENT_DM_METADATA), queue)
+    await executor.execute(_ActionCtx(action, metadata=_RENDERER_DM_METADATA), queue)
 
     prompt = responder.prompts[0]
     assert "openSelected" in prompt  # the action framing is still there
-    assert "Add incremental heal" in prompt  # and the client state rides along
+    assert "Add incremental heal" in prompt  # and the renderer state rides along
 
 
 @pytest.mark.asyncio
@@ -712,12 +709,12 @@ async def test_absent_metadata_leaves_the_prompt_untouched():
 
 
 @pytest.mark.asyncio
-async def test_malformed_client_data_model_metadata_is_ignored():
+async def test_malformed_renderer_data_model_metadata_is_ignored():
     responder = _FakeResponder([_valid_surface_text()])
     executor = _executor(responder)
     queue = _FakeQueue()
     await executor.execute(
-        _Ctx("show me open PRs", metadata={"a2uiClientDataModel": "garbage"}), queue
+        _Ctx("show me open PRs", metadata={"a2uiRendererDataModel": "garbage"}), queue
     )
     assert responder.prompts[0] == "show me open PRs"
 
@@ -742,8 +739,8 @@ async def test_empty_message_apologizes_without_calling_the_model():
 # so the id reaches a dict subscript and raises TypeError mid-stream — a different
 # exception class from the ValueError the malformed-block path is built around.
 _DICT_ID_SURFACE = (
-    '<a2ui-json>[{"version":"v0.9","createSurface":{"surfaceId":"s1","catalogId":"' + CATALOG_ID + '"}},'
-    '{"version":"v0.9","updateComponents":{"surfaceId":"s1","root":"root",'
+    '<a2ui-json>[{"version":"1.0","createSurface":{"surfaceId":"s1","catalogId":"' + CATALOG_ID + '"}},'
+    '{"version":"1.0","updateComponents":{"surfaceId":"s1","root":"root",'
     '"components":[{"id":{"componentId":"root"},"component":"Text","text":"hi"}]}}]'
     "</a2ui-json>"
 )
@@ -877,7 +874,7 @@ async def test_an_armed_executor_records_the_turn_it_streamed(tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_the_recorded_batches_carry_the_surface_the_client_would_have_received(tmp_path):
+async def test_the_recorded_batches_carry_the_surface_the_renderer_would_have_received(tmp_path):
     executor = _executor(
         _FakeResponder([_valid_surface_text()]), recorder=create_recorder(str(tmp_path))
     )
@@ -886,8 +883,8 @@ async def test_the_recorded_batches_carry_the_surface_the_client_would_have_rece
     (turn,) = _recorded_session(tmp_path)["turns"]
     streamed = [msg for batch in turn["batches"] for msg in batch["messages"]]
     assert any("createSurface" in msg for msg in streamed)
-    # As they went out: in the app's newest, the request naming no version.
-    assert all(msg["version"] == "v0.9.1" for msg in streamed)
+    # As they went out, stamped "1.0".
+    assert all(msg["version"] == "1.0" for msg in streamed)
 
 
 @pytest.mark.asyncio
@@ -977,7 +974,7 @@ async def test_unanswerable_question_marker_feeds_correction_retry():
     actionless = (
         '<paint-title surface="s1" kind="question">Save this reply?</paint-title>\n'
         "Here is your surface:\n<a2ui-json>\n"
-        + json.dumps([{"version": "v0.9", "createSurface": {"surfaceId": "s1", "catalogId": CATALOG_ID}}, {"version": "v0.9", "updateComponents": {"surfaceId": "s1", "components": [{"id": "root", "component": "Card", "child": "q"}, {"id": "q", "component": "Text", "text": "Save this reply?"}]}}])
+        + json.dumps([{"version": "1.0", "createSurface": {"surfaceId": "s1", "catalogId": CATALOG_ID}}, {"version": "1.0", "updateComponents": {"surfaceId": "s1", "components": [{"id": "root", "component": "Card", "child": "q"}, {"id": "q", "component": "Text", "text": "Save this reply?"}]}}])
         + "\n</a2ui-json>"
     )
     responder = _FakeResponder([actionless, _titled_surface_text("s1")])
@@ -1124,7 +1121,7 @@ async def test_a_turn_updating_a_surface_painted_before_sends_its_update():
     update = json.dumps(
         [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "surfaceId": "proposal",
                     "components": [
@@ -1134,7 +1131,7 @@ async def test_a_turn_updating_a_surface_painted_before_sends_its_update():
                 },
             },
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateDataModel": {"surfaceId": "proposal", "path": "/state", "value": "done"},
             },
         ]
@@ -1153,12 +1150,12 @@ async def test_a_turn_updating_a_surface_painted_before_sends_its_update():
 
 @pytest.mark.asyncio
 async def test_a_turn_deleting_a_surface_painted_before_sends_the_delete():
-    delete = json.dumps([{"version": "v0.9", "deleteSurface": {"surfaceId": "old"}}])
+    delete = json.dumps([{"version": "1.0", "deleteSurface": {"surfaceId": "old"}}])
     responder = _FakeResponder(["<a2ui-json>" + delete + "</a2ui-json>"])
     queue = _FakeQueue()
     await _executor(responder).execute(_Ctx("close it"), queue)
     assert [d for d in _data_parts(queue) if "deleteSurface" in d] == [
-        {"version": "v0.9.1", "deleteSurface": {"surfaceId": "old"}}
+        {"version": "1.0", "deleteSurface": {"surfaceId": "old"}}
     ]
 
 
@@ -1170,7 +1167,7 @@ async def test_the_blocks_after_one_the_stream_refuses_still_stream():
     settle = json.dumps(
         [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateDataModel": {"surfaceId": "old", "path": "/state", "value": "done"},
             }
         ]
@@ -1200,7 +1197,7 @@ async def test_the_blocks_after_one_the_stream_refuses_still_stream():
 async def test_a_response_ending_inside_a_block_retries_with_the_parsers_verdict():
     # A block still open when the response ends leaves nothing to judge: the stream's verdict
     # is the correction.
-    cut_off = 'Here is your surface:\n<a2ui-json>\n[{"version": "v0.9", "createSurface"'
+    cut_off = 'Here is your surface:\n<a2ui-json>\n[{"version": "1.0", "createSurface"'
     responder = _FakeResponder([cut_off, _valid_surface_text()])
     queue = _FakeQueue()
     await _executor(responder).execute(_Ctx("show me open PRs"), queue)
@@ -1252,9 +1249,9 @@ async def test_a_retry_sends_no_component_the_client_already_holds():
     # out a second time: the client holds them.
     def surface(*extra):
         return (
-            '<a2ui-json>[{"version":"v0.9","createSurface":{"surfaceId":"s1","catalogId":"'
+            '<a2ui-json>[{"version":"1.0","createSurface":{"surfaceId":"s1","catalogId":"'
             + CATALOG_ID
-            + '"}},{"version":"v0.9","updateComponents":{"surfaceId":"s1","components":['
+            + '"}},{"version":"1.0","updateComponents":{"surfaceId":"s1","components":['
             + '{"id":"root","component":"Column","children":["t"]},'
             + '{"id":"t","component":"Text","text":"hello"}'
             + "".join("," + c for c in extra)

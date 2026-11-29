@@ -7,7 +7,7 @@ describe('CheckboxGroupLabelApi.schema', () => {
   });
 
   it('accepts a bound (path) text label', () => {
-    expect(CheckboxGroupLabelApi.schema.safeParse({text: {path: '/groupLabel'}}).success).toBe(
+    expect(CheckboxGroupLabelApi.schema.safeParse({text: {'@path': '/groupLabel'}}).success).toBe(
       true,
     );
   });

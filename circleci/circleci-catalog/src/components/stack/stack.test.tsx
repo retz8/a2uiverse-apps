@@ -26,7 +26,7 @@ test('a template renders one child per item, each bound in its own scope', () =>
         direction: 'horizontal',
         children: {componentId: 'item', path: '/runs'},
       },
-      {id: 'item', component: 'Text', text: {path: 'branch'}},
+      {id: 'item', component: 'Text', text: {'@path': 'branch'}},
     ],
     {data: {runs: [{branch: 'main'}, {branch: 'fix/cart'}]}},
   );

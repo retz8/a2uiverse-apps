@@ -74,21 +74,25 @@ describe('AutocompleteMenuApi.schema', () => {
 
   it('accepts a data-binding for selectedItemIds (the array|DataBinding union)', () => {
     expect(
-      AutocompleteMenuApi.schema.safeParse({items: [minimalItem], selectedItemIds: {path: '/sel'}})
-        .success,
+      AutocompleteMenuApi.schema.safeParse({
+        items: [minimalItem],
+        selectedItemIds: {'@path': '/sel'},
+      }).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for emptyStateText (DynamicString)', () => {
     expect(
-      AutocompleteMenuApi.schema.safeParse({items: [minimalItem], emptyStateText: {path: '/empty'}})
-        .success,
+      AutocompleteMenuApi.schema.safeParse({
+        items: [minimalItem],
+        emptyStateText: {'@path': '/empty'},
+      }).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for loading (DynamicBoolean)', () => {
     expect(
-      AutocompleteMenuApi.schema.safeParse({items: [minimalItem], loading: {path: '/loading'}})
+      AutocompleteMenuApi.schema.safeParse({items: [minimalItem], loading: {'@path': '/loading'}})
         .success,
     ).toBe(true);
   });

@@ -1,5 +1,5 @@
 import {createElement, type CSSProperties} from 'react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {TextApi, type TextProps, type TypeRole} from './text.schema.js';
 
 /** Display and headline roles title a surface; title roles head its sections. */

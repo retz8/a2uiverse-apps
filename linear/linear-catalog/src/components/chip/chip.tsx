@@ -1,5 +1,5 @@
 import type {CSSProperties, ReactNode} from 'react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {ChipApi} from './chip.schema.js';
 
 /** Only a hex colour becomes a dot; anything else a vendor string carries is dropped. */

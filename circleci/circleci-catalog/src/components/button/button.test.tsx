@@ -1,13 +1,13 @@
 import {fireEvent, screen} from '@testing-library/react';
 import {expect, test} from 'vitest';
-import type {A2uiClientAction} from '@a2ui/web_core/v0_9';
+import type {ActionPayload} from '@a2ui/web_core/v1_0';
 import {renderTree} from '../../testing/render';
 import {ButtonApi} from './button.schema';
 
 const action = {event: {name: 'confirm-rerun', context: {fromFailed: true}}};
 
 test('a secondary medium pill by default, sending its action when pressed', () => {
-  const actions: A2uiClientAction[] = [];
+  const actions: ActionPayload[] = [];
   renderTree([{id: 'root', component: 'Button', label: 'Rerun failed jobs', action}], {
     onAction: a => actions.push(a),
   });
@@ -26,7 +26,7 @@ test('disabled follows its binding', () => {
         component: 'Button',
         label: 'Cancel workflow',
         action,
-        disabled: {path: '/ended'},
+        disabled: {'@path': '/ended'},
       },
     ],
     {data: {ended: true}},

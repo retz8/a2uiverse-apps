@@ -1,6 +1,6 @@
 import type {ChangeEvent} from 'react';
 import {Textarea as PrimerTextarea} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {useFormControlInputProps} from '../../shared/form-control-forwarding.js';
 import {TextareaApi} from './textarea.schema.js';
 

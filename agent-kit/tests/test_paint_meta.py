@@ -147,9 +147,9 @@ def _actionable_payload(surface_id: str, *, answerable: bool) -> list[dict]:
     else:
         components.append({"id": "body", "component": "Text", "text": "Save this reply?"})
     return [
-        {"version": "v0.9", "createSurface": {"surfaceId": surface_id, "catalogId": "c"}},
+        {"version": "1.0", "createSurface": {"surfaceId": surface_id, "catalogId": "c"}},
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {"surfaceId": surface_id, "components": components},
         },
     ]
@@ -184,9 +184,9 @@ _dialog_policy = require_root_component("ConfirmationDialog")
 
 def _rooted_payload(surface_id: str, root_component: str) -> list[dict]:
     return [
-        {"version": "v0.9", "createSurface": {"surfaceId": surface_id, "catalogId": "c"}},
+        {"version": "1.0", "createSurface": {"surfaceId": surface_id, "catalogId": "c"}},
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": surface_id,
                 "components": [{"id": "root", "component": root_component}],

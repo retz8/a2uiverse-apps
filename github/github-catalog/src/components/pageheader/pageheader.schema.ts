@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer PageHeader, props-only. Part of the PageHeader
@@ -14,7 +14,7 @@ export const PageHeaderApi = {
       as: z.enum(['header', 'div']).optional(),
       role: z.string().optional(),
       hasBorder: z.boolean().optional(),
-      'aria-label': CommonSchemas.DynamicString.optional(),
+      ariaLabel: CommonSchemas.DynamicString.optional(),
     })
     .strict(),
 } as const;

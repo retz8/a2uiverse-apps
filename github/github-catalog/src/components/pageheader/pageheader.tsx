@@ -1,6 +1,6 @@
 import type {ComponentProps, ReactNode} from 'react';
 import {PageHeader as PrimerPageHeader} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {PageHeaderApi} from './pageheader.schema.js';
 import {renderChildList} from '../../shared/child-list.js';
 
@@ -41,7 +41,7 @@ export const PageHeaderComponent = createComponentImplementation(
       as={props.as}
       role={props.role}
       hasBorder={props.hasBorder}
-      ariaLabel={props['aria-label']}
+      ariaLabel={props.ariaLabel}
     >
       {renderChildList(props.children, buildChild)}
     </PageHeaderView>

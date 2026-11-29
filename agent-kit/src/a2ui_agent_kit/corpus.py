@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from a2ui_agent_kit.recorder import RECORD_DIR_ENV
-from a2ui_agent_kit.versions import FIXTURE_VERSION
+from a2ui_agent_kit.versions import A2UI_VERSION
 
 logger = logging.getLogger(__name__)
 
@@ -104,7 +104,7 @@ def settled_messages(beat_path: Path) -> list[dict]:
     if kept:
         out.append(
             {
-                "version": FIXTURE_VERSION,
+                "version": A2UI_VERSION,
                 "updateComponents": {"components": kept},
             }
         )

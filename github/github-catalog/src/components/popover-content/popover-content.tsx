@@ -1,6 +1,6 @@
 import {type ComponentType, type CSSProperties, type ReactNode} from 'react';
 import {Popover as PrimerPopover} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {PopoverContentApi} from './popover-content.schema.js';
 import {renderChildList} from '../../shared/child-list.js';
 

@@ -3,7 +3,7 @@ import {expect, test} from 'vitest';
 import {renderTree} from '../../testing/render';
 
 test('a round glyph named by its word', () => {
-  renderTree([{id: 'root', component: 'StatusIcon', status: {path: '/status'}}], {
+  renderTree([{id: 'root', component: 'StatusIcon', status: {'@path': '/status'}}], {
     data: {status: 'failed'},
   });
   const icon = screen.getByRole('img', {name: 'failed'});

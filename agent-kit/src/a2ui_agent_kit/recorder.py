@@ -30,7 +30,7 @@ from typing import Any
 
 from a2a.types import Part
 
-from a2ui_agent_kit.versions import A2UI_VERSIONS
+from a2ui_agent_kit.versions import A2UI_VERSION
 from a2ui_agent_kit.wire import part_data, part_text
 
 logger = logging.getLogger(__name__)
@@ -119,10 +119,10 @@ class SessionRecorder:
             data = part_data(part)
             text = part_text(part)
             if isinstance(data, dict) and (
-                data.get("version") in A2UI_VERSIONS or "paintMeta" in data
+                data.get("version") == A2UI_VERSION or "paintMeta" in data
             ):
-                # A message in any version the kit speaks is kept as it went out, stamp
-                # and all (a2uiverse task-19.4). paintMeta shell parts (task 8.5) record
+                # An A2UI message is kept as it went out, stamp and all. paintMeta shell
+                # parts (task 8.5) record
                 # alongside the A2UI messages, so a replayed fixture exercises the titled
                 # path too.
                 messages.append(data)

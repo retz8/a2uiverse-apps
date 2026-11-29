@@ -2,7 +2,7 @@ import {z} from 'zod';
 
 /**
  * Runtime (zod) representation of Primer `ActionBar.Divider` (exported as `VerticalDivider`),
- * props-only (component name `ActionBar.Divider`). A vertical separator inside an `ActionBar`
+ * props-only (component name `ActionBarDivider`). A vertical separator inside an `ActionBar`
  * toolbar.
  *
  * The Primer component takes no props — it renders a single `aria-hidden` separator and registers
@@ -10,7 +10,7 @@ import {z} from 'zod';
  * The schema is therefore an empty object; `.strict()` forbids any prop.
  */
 export const ActionBarDividerApi = {
-  name: 'ActionBar.Divider',
+  name: 'ActionBarDivider',
   schema: z.object({}).strict(),
 } as const;
 

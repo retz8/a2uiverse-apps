@@ -1,5 +1,5 @@
 import {describe, it, expect, vi} from 'vitest';
-import type {DataContext} from '@a2ui/web_core/v0_9';
+import type {DataContext} from '@a2ui/web_core/v1_0';
 import {setBoolean} from './set-boolean.js';
 
 describe('setBoolean function', () => {

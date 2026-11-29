@@ -4,7 +4,7 @@
   "$comment": "An UPDATE-ONLY turn: no createSurface. The list surface was created earlier in the conversation, so this turn replaces its data model and repaints its components against the id that already exists. Every turn after the first paint has this shape.",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "list",
         "path": "/",
@@ -13,14 +13,14 @@
             "id": "example-one",
             "name": "Example One",
             "price": 1000,
-            "rating": 4.0,
+            "rating": 4,
             "blurb": "An illustrative camera; never show this text."
           }
         }
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateComponents": {
         "surfaceId": "list",
         "components": [
@@ -37,30 +37,32 @@
           {
             "id": "name",
             "component": "Text",
-            "variant": "h3",
             "text": {
-              "path": "/detail/name"
+              "@call": "formatString",
+              "args": {
+                "value": "### ${/detail/name}"
+              }
             }
           },
           {
             "id": "blurb",
             "component": "Text",
             "text": {
-              "path": "/detail/blurb"
+              "@path": "/detail/blurb"
             }
           },
           {
             "id": "price",
             "component": "Text",
             "text": {
-              "path": "/detail/price"
+              "@path": "/detail/price"
             }
           },
           {
             "id": "back",
             "component": "Button",
             "variant": "primary",
-            "child": "back-label",
+            "child": "back_label",
             "action": {
               "event": {
                 "name": "back-to-list",
@@ -71,7 +73,7 @@
             }
           },
           {
-            "id": "back-label",
+            "id": "back_label",
             "component": "Text",
             "text": "Back to the list"
           }

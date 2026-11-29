@@ -1,5 +1,5 @@
 import {useContext, type ReactNode} from 'react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {SelectPanelItemApi} from './selectpanel-item.schema.js';
 import {SelectPanelItemVisualContext} from '../../shared/selectpanel-item-visual-context.js';
 

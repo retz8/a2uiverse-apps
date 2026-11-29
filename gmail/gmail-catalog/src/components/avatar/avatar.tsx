@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {AvatarApi} from './avatar.schema.js';
 
 /** The first letter or digit of the name, upper-cased; an address counts from its local part. */

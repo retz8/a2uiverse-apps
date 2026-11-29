@@ -3,7 +3,7 @@
   "intent": "Say hello",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "createSurface": {
         "surfaceId": "greeting",
         "catalogId": "__CATALOG_ID__",
@@ -11,7 +11,7 @@
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "greeting",
         "path": "/",
@@ -22,22 +22,26 @@
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateComponents": {
         "surfaceId": "greeting",
         "components": [
           {"id": "root", "component": "Card", "child": "body"},
           {"id": "body", "component": "Column", "children": ["heading", "note", "again"]},
-          {"id": "heading", "component": "Text", "variant": "h3", "text": {"path": "/greeting"}},
-          {"id": "note", "component": "Text", "variant": "caption", "text": {"path": "/note"}},
+          {
+            "id": "heading",
+            "component": "Text",
+            "text": {"@call": "formatString", "args": {"value": "### ${/greeting}"}}
+          },
+          {"id": "note", "component": "Text", "variant": "caption", "text": {"@path": "/note"}},
           {
             "id": "again",
             "component": "Button",
             "variant": "primary",
-            "child": "again-label",
+            "child": "again_label",
             "action": {"event": {"name": "greet", "context": {"source": "greeting"}}}
           },
-          {"id": "again-label", "component": "Text", "text": "Say it again"}
+          {"id": "again_label", "component": "Text", "text": "Say it again"}
         ]
       }
     }

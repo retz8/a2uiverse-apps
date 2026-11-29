@@ -1,6 +1,6 @@
 import type {ElementType, ReactNode} from 'react';
 import {SplitPageLayout as PrimerSplitPageLayout} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {SplitPageLayoutContentApi} from './split-page-layout-content.schema.js';
 import {renderChildList} from '../../shared/child-list.js';
 

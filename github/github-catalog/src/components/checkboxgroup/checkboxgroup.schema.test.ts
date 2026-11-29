@@ -24,7 +24,7 @@ describe('CheckboxGroupApi.schema', () => {
 
   it('accepts a bound (path) disabled', () => {
     expect(
-      CheckboxGroupApi.schema.safeParse({children: ['option'], disabled: {path: '/disabled'}})
+      CheckboxGroupApi.schema.safeParse({children: ['option'], disabled: {'@path': '/disabled'}})
         .success,
     ).toBe(true);
   });

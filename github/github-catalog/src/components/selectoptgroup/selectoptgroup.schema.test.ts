@@ -20,12 +20,12 @@ describe('SelectOptGroupApi.schema', () => {
   });
 
   it('accepts a data-binding for label (DynamicString)', () => {
-    expect(SelectOptGroupApi.schema.safeParse({label: {path: './name'}}).success).toBe(true);
+    expect(SelectOptGroupApi.schema.safeParse({label: {'@path': './name'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
     expect(
-      SelectOptGroupApi.schema.safeParse({label: 'Open', disabled: {path: '/locked'}}).success,
+      SelectOptGroupApi.schema.safeParse({label: 'Open', disabled: {'@path': '/locked'}}).success,
     ).toBe(true);
   });
 

@@ -9,7 +9,7 @@ test('draws its text with its style on data attributes', () => {
       {
         id: 'root',
         component: 'Text',
-        text: {path: '/sha'},
+        text: {'@path': '/sha'},
         tone: 'muted',
         font: 'mono',
         size: 'small',
@@ -34,5 +34,5 @@ test('truncated text keeps its whole value as a title', () => {
 });
 
 test('an enum prop cannot be bound', () => {
-  expect(TextApi.schema.safeParse({text: 'x', tone: {path: '/tone'}}).success).toBe(false);
+  expect(TextApi.schema.safeParse({text: 'x', tone: {'@path': '/tone'}}).success).toBe(false);
 });

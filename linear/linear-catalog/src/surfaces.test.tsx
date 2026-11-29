@@ -5,8 +5,8 @@
 import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {act, fireEvent, render} from '@testing-library/react';
-import {A2uiSurface} from '@a2ui/react/v0_9';
-import {MessageProcessor, type A2uiMessage} from '@a2ui/web_core/v0_9';
+import {A2uiSurface} from '@a2ui/react';
+import {MessageProcessor, type AgentToRendererMessage} from '@a2ui/web_core/v1_0';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {CATALOG} from './catalog';
 import {Provider} from './provider';
@@ -38,13 +38,13 @@ const surfaces: [string, Message[]][] = [
 ];
 
 /** The messages on one surface id, as the kit stamps them. */
-function stamp(messages: Message[], surfaceId: string): A2uiMessage[] {
+function stamp(messages: Message[], surfaceId: string): AgentToRendererMessage[] {
   // The shell's `paintMeta` beside the A2UI messages is not one of them.
   return messages
     .filter(message => 'version' in message)
     .map(message => {
       const [key] = Object.keys(message).filter(k => k !== 'version');
-      return {...message, [key]: {...message[key], surfaceId}} as unknown as A2uiMessage;
+      return {...message, [key]: {...message[key], surfaceId}} as unknown as AgentToRendererMessage;
     });
 }
 

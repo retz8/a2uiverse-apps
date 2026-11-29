@@ -1,13 +1,20 @@
 [
   {
-    "version": "v0.9",
-    "updateDataModel": {"path": "/validation", "value": "success"}
+    "version": "1.0",
+    "updateDataModel": {
+      "path": "/validation",
+      "value": "success"
+    }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
-        {"id": "result", "component": "Text", "text": "Found 3 repositories for \"octocat\""}
+        {
+          "id": "result",
+          "component": "Text",
+          "text": "Found 3 repositories for \"octocat\""
+        }
       ]
     }
   }

@@ -14,7 +14,7 @@ describe('DetailsApi.schema', () => {
         open: true,
         closeOnOutsideClick: true,
         onClickOutside: {
-          functionCall: {call: 'windowAlert', args: {message: 'x'}, returnType: 'void'},
+          functionCall: {'@call': 'windowAlert', args: {message: 'x'}, returnType: 'void'},
         },
         accessibility: {label: 'Show details'},
       }).success,
@@ -36,9 +36,9 @@ describe('DetailsApi.schema', () => {
   });
 
   it('accepts a data-binding for open (DynamicBoolean)', () => {
-    expect(DetailsApi.schema.safeParse({summary: 'sum', open: {path: '/expanded'}}).success).toBe(
-      true,
-    );
+    expect(
+      DetailsApi.schema.safeParse({summary: 'sum', open: {'@path': '/expanded'}}).success,
+    ).toBe(true);
   });
 
   it('accepts a dynamic-template ChildList for children', () => {

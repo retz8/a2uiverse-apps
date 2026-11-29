@@ -1,5 +1,5 @@
 import {useId, type ChangeEvent} from 'react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {TextFieldApi} from './text-field.schema.js';
 
 type TextFieldViewProps = {

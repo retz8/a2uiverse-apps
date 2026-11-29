@@ -1,13 +1,21 @@
 [
   {
-    "version": "v0.9",
-    "updateDataModel": {"path": "/retryMessage", "value": "Retrying…"}
+    "version": "1.0",
+    "updateDataModel": {
+      "path": "/retryMessage",
+      "value": "Retrying…"
+    }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
-        {"id": "subtree-src", "component": "TreeViewSubTree", "state": "loading", "count": 3}
+        {
+          "id": "subtree_src",
+          "component": "TreeViewSubTree",
+          "state": "loading",
+          "count": 3
+        }
       ]
     }
   }

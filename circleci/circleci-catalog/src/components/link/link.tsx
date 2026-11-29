@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {LinkApi} from './link.schema.js';
 
 /** Blue text that acts. A button underneath: its target is an action, never a URL. */

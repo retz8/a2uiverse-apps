@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 import {useRef} from 'react';
 import {PageHeader as PrimerPageHeader} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {PageHeaderTitleAreaApi} from './pageheader-titlearea.schema.js';
 import {renderChildList} from '../../shared/child-list.js';
 import type {Responsive} from '../../shared/pageheader-root.js';

@@ -45,18 +45,18 @@ describe('TextareaApi.schema', () => {
   });
 
   it('accepts a data-binding for value (DynamicString)', () => {
-    expect(TextareaApi.schema.safeParse({value: {path: '/draft'}}).success).toBe(true);
+    expect(TextareaApi.schema.safeParse({value: {'@path': '/draft'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for placeholder (DynamicString)', () => {
-    expect(TextareaApi.schema.safeParse({value: 'hi', placeholder: {path: '/hint'}}).success).toBe(
-      true,
-    );
+    expect(
+      TextareaApi.schema.safeParse({value: 'hi', placeholder: {'@path': '/hint'}}).success,
+    ).toBe(true);
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
-    expect(TextareaApi.schema.safeParse({value: 'hi', disabled: {path: '/locked'}}).success).toBe(
-      true,
-    );
+    expect(
+      TextareaApi.schema.safeParse({value: 'hi', disabled: {'@path': '/locked'}}).success,
+    ).toBe(true);
   });
 });

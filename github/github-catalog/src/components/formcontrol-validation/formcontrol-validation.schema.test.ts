@@ -20,14 +20,15 @@ describe('FormControlValidationApi.schema', () => {
 
   it('accepts a bound (path) variant', () => {
     expect(
-      FormControlValidationApi.schema.safeParse({text: 'Message', variant: {path: '/status'}})
+      FormControlValidationApi.schema.safeParse({text: 'Message', variant: {'@path': '/status'}})
         .success,
     ).toBe(true);
   });
 
   it('accepts a bound (path) text', () => {
     expect(
-      FormControlValidationApi.schema.safeParse({text: {path: '/msg'}, variant: 'error'}).success,
+      FormControlValidationApi.schema.safeParse({text: {'@path': '/msg'}, variant: 'error'})
+        .success,
     ).toBe(true);
   });
 

@@ -13,7 +13,7 @@ describe('PageHeaderParentLinkApi.schema', () => {
       PageHeaderParentLinkApi.schema.safeParse({
         text: 'Issues',
         href: '/issues',
-        'aria-label': 'Back to issues',
+        ariaLabel: 'Back to issues',
         hidden: true,
       }).success,
     ).toBe(true);
@@ -35,13 +35,14 @@ describe('PageHeaderParentLinkApi.schema', () => {
 
   it('accepts a data-binding for text (DynamicString)', () => {
     expect(
-      PageHeaderParentLinkApi.schema.safeParse({text: {path: '/label'}, href: '/issues'}).success,
+      PageHeaderParentLinkApi.schema.safeParse({text: {'@path': '/label'}, href: '/issues'})
+        .success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for href (DynamicString)', () => {
     expect(
-      PageHeaderParentLinkApi.schema.safeParse({text: 'Issues', href: {path: '/url'}}).success,
+      PageHeaderParentLinkApi.schema.safeParse({text: 'Issues', href: {'@path': '/url'}}).success,
     ).toBe(true);
   });
 });

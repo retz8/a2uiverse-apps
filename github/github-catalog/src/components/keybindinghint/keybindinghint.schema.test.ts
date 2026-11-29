@@ -41,6 +41,6 @@ describe('KeybindingHintApi.schema', () => {
   });
 
   it('accepts a data-binding for keys (DynamicString)', () => {
-    expect(KeybindingHintApi.schema.safeParse({keys: {path: '/keys'}}).success).toBe(true);
+    expect(KeybindingHintApi.schema.safeParse({keys: {'@path': '/keys'}}).success).toBe(true);
   });
 });

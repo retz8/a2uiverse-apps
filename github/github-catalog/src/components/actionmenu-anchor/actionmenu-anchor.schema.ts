@@ -1,8 +1,8 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
- * Runtime (zod) representation of Primer `ActionMenu.Anchor` (component name `ActionMenu.Anchor`),
+ * Runtime (zod) representation of Primer `ActionMenu.Anchor` (component name `ActionMenuAnchor`),
  * props-only. A custom element used as the menu's trigger, when a plain button is not wanted. Part
  * of the `ActionMenu` compound family (6.39); see `_dev/docs/new-components/actionmenu-anchor.md`.
  *
@@ -16,7 +16,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * `React.HTMLAttributes<HTMLElement>` spread (no A2UI representation).
  */
 export const ActionMenuAnchorApi = {
-  name: 'ActionMenu.Anchor',
+  name: 'ActionMenuAnchor',
   schema: z
     .object({
       child: CommonSchemas.ComponentId,

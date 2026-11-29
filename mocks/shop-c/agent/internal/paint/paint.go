@@ -1,4 +1,4 @@
-// Package paint writes Halide Supply's A2UI v0.9.1 messages and reads the press a client sends
+// Package paint writes Halide Supply's A2UI v1.0 messages and reads the press a client sends
 // back, as upstream's A2UI extension specification for A2A has them: an answer is one data part
 // whose data is the list of its messages, marked application/a2ui+json in metadata.mimeType; a
 // press is read by its content, from one message or from a list. No A2UI library is used.
@@ -13,14 +13,13 @@ import (
 )
 
 // Version is the A2UI version every message is stamped with.
-const Version = "v0.9.1"
+const Version = "1.0"
 
 // MIMEType marks a data part as A2UI.
 const MIMEType = "application/a2ui+json"
 
-// BasicCatalogID is the standard basic catalog, the one catalog Shop C paints in. Its id is the
-// same at A2UI v0.9 and v0.9.1.
-const BasicCatalogID = "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+// BasicCatalogID is the standard basic catalog at A2UI v1.0, the one catalog Shop C paints in.
+const BasicCatalogID = "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
 
 // The surfaces Shop C paints, and the paths their data sits at: the listing at /items on list,
 // a camera opened at /detail on the same surface, the policy at /policy on policy.
@@ -102,7 +101,15 @@ func button(id, child, variant, event string, context map[string]any) map[string
 	}
 }
 
-func path(p string) map[string]any { return map[string]any{"path": p} }
+func path(p string) map[string]any { return map[string]any{"@path": p} }
+
+// heading is a title's words written as a third-level Markdown heading.
+func heading(words string) string { return "### " + words }
+
+// headingOf is a value at a path in the data model written as a third-level Markdown heading.
+func headingOf(p string) map[string]any {
+	return map[string]any{"@call": "formatString", "args": map[string]any{"value": "### ${" + p + "}"}}
+}
 
 // listTree is the listing: a title, sort controls, a header row and one row per camera, each
 // row opening its camera.
@@ -116,71 +123,71 @@ func listTree(trade bool, note string) []map[string]any {
 		body = append(body, "note")
 	}
 	body = append(body, "controls", "header", "rows")
-	header := []any{"header-name", "header-price"}
-	cells := []any{"row-name", "row-price"}
+	header := []any{"header_name", "header_price"}
+	cells := []any{"row_name", "row_price"}
 	if trade {
-		header = append(header, "header-trade")
-		cells = append(cells, "row-trade")
+		header = append(header, "header_trade")
+		cells = append(cells, "row_trade")
 	}
-	header = append(header, "header-rating")
-	cells = append(cells, "row-rating")
+	header = append(header, "header_rating")
+	cells = append(cells, "row_rating")
 	tree := []map[string]any{
 		{"id": "root", "component": "Card", "child": "body"},
 		{"id": "body", "component": "Column", "children": body},
-		text("title", title, "h3"),
+		text("title", heading(title), ""),
 	}
 	if note != "" {
 		tree = append(tree, text("note", note, "caption"))
 	}
 	tree = append(tree,
-		map[string]any{"id": "controls", "component": "Row", "children": []any{"sort-price", "sort-rating"}},
-		button("sort-price", "sort-price-label", "borderless", SortBy, map[string]any{"key": "price", "view": view(trade)}),
-		text("sort-price-label", "Sort by price", ""),
-		button("sort-rating", "sort-rating-label", "borderless", SortBy, map[string]any{"key": "rating", "view": view(trade)}),
-		text("sort-rating-label", "Sort by rating", ""),
+		map[string]any{"id": "controls", "component": "Row", "children": []any{"sort_price", "sort_rating"}},
+		button("sort_price", "sort_price_label", "borderless", SortBy, map[string]any{"key": "price", "view": view(trade)}),
+		text("sort_price_label", "Sort by price", ""),
+		button("sort_rating", "sort_rating_label", "borderless", SortBy, map[string]any{"key": "rating", "view": view(trade)}),
+		text("sort_rating_label", "Sort by rating", ""),
 		map[string]any{"id": "header", "component": "Row", "children": header},
-		text("header-name", "Camera", "caption"),
-		text("header-price", "Price", "caption"),
+		text("header_name", "Camera", "caption"),
+		text("header_price", "Price", "caption"),
 	)
 	if trade {
-		tree = append(tree, text("header-trade", "Trade price", "caption"))
+		tree = append(tree, text("header_trade", "Trade price", "caption"))
 	}
 	tree = append(tree,
-		text("header-rating", "Rating", "caption"),
+		text("header_rating", "Rating", "caption"),
 		map[string]any{"id": "rows", "component": "List", "children": map[string]any{"componentId": "row", "path": "/items"}},
-		button("row", "row-body", "borderless", OpenCamera, map[string]any{"cameraId": path("id"), "view": view(trade)}),
-		map[string]any{"id": "row-body", "component": "Row", "children": cells},
-		text("row-name", path("name"), ""),
-		text("row-price", path("price"), ""),
+		button("row", "row_body", "borderless", OpenCamera, map[string]any{"cameraId": path("id"), "view": view(trade)}),
+		map[string]any{"id": "row_body", "component": "Row", "children": cells},
+		text("row_name", path("name"), ""),
+		text("row_price", path("price"), ""),
 	)
 	if trade {
-		tree = append(tree, text("row-trade", path("tradePrice"), ""))
+		tree = append(tree, text("row_trade", path("tradePrice"), ""))
 	}
-	return append(tree, text("row-rating", path("rating"), "caption"))
+	return append(tree, text("row_rating", path("rating"), "caption"))
 }
 
 // detailTree is one camera opened, on the listing's own surface, with the way back to the list.
 func detailTree(trade bool) []map[string]any {
-	figures := []any{"detail-price"}
+	figures := []any{"detail_price"}
 	if trade {
-		figures = append(figures, "detail-trade")
+		figures = append(figures, "detail_trade")
 	}
-	figures = append(figures, "detail-rating")
+	figures = append(figures, "detail_rating")
 	tree := []map[string]any{
 		{"id": "root", "component": "Card", "child": "body"},
-		{"id": "body", "component": "Column", "children": []any{"detail-name", "detail-blurb", "detail-figures", "back"}},
-		text("detail-name", path("/detail/name"), "h3"),
-		text("detail-blurb", path("/detail/blurb"), ""),
-		{"id": "detail-figures", "component": "Row", "children": figures},
-		text("detail-price", path("/detail/price"), ""),
+		{"id": "body", "component": "Column", "children": []any{"detail_name", "detail_blurb", "detail_figures", "back"}},
+		text("detail_name", headingOf("/detail/name"), ""),
+		text("detail_blurb", path("/detail/blurb"), ""),
+		{"id": "detail_figures", "component": "Row", "children": figures},
+		text("detail_price", path("/detail/price"), ""),
 	}
 	if trade {
-		tree = append(tree, text("detail-trade", path("/detail/tradePrice"), ""))
+		tree = append(tree, text("detail_trade", path("/detail/tradePrice"), ""))
 	}
 	return append(tree,
-		text("detail-rating", path("/detail/rating"), "caption"),
-		button("back", "back-label", "primary", BackToList, map[string]any{"view": view(trade)}),
-		text("back-label", "Back to the list", ""),
+		text("detail_rating", path("/detail/rating"), "caption"),
+		button("back", "back_label", "primary", BackToList, map[string]any{"view": view(trade)}),
+		text("back_label", "Back to the list", ""),
 	)
 }
 
@@ -201,9 +208,9 @@ func Policy(policy string) []Message {
 		updateDataModel(PolicySurface, "/", map[string]any{"policy": policy}),
 		updateComponents(PolicySurface, []map[string]any{
 			{"id": "root", "component": "Card", "child": "body"},
-			{"id": "body", "component": "Column", "children": []any{"policy-title", "policy-text"}},
-			text("policy-title", "Shipping and returns", "h3"),
-			text("policy-text", path("/policy"), ""),
+			{"id": "body", "component": "Column", "children": []any{"policy_title", "policy_text"}},
+			text("policy_title", heading("Shipping and returns"), ""),
+			text("policy_text", path("/policy"), ""),
 		}),
 	}
 }

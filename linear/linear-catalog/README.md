@@ -46,16 +46,16 @@ The Provider sets its tokens and its font family on its own wrapper element, nev
 
 ## Files
 
-| File                           | What it is                                                              |
-| ------------------------------ | ----------------------------------------------------------------------- |
-| `catalogs/v0.9.1/catalog.json` | the catalog's schema: its components, and the basic catalog's functions |
-| `src/catalog.ts`               | the runtime catalog, and each component's props schema by name          |
-| `src/components/`              | one folder per component: its schema, its render and its tests          |
-| `src/palette.ts`               | the LCH palette generator and its inputs                                |
-| `src/provider.tsx`             | the Provider: tokens and typeface on its wrapper                        |
-| `src/theme.css`                | the sheet, scoped to the Provider's wrapper, and the font face          |
-| `src/fonts/`                   | Inter and its licence                                                   |
-| `src/markdown.ts`              | the Markdown renderer                                                   |
+| File                         | What it is                                                              |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `catalogs/v1.0/catalog.json` | the catalog's schema: its components, and the basic catalog's functions |
+| `src/catalog.ts`             | the runtime catalog, and each component's props schema by name          |
+| `src/components/`            | one folder per component: its schema, its render and its tests          |
+| `src/palette.ts`             | the LCH palette generator and its inputs                                |
+| `src/provider.tsx`           | the Provider: tokens and typeface on its wrapper                        |
+| `src/theme.css`              | the sheet, scoped to the Provider's wrapper, and the font face          |
+| `src/fonts/`                 | Inter and its licence                                                   |
+| `src/markdown.ts`            | the Markdown renderer                                                   |
 
 ## Build and test
 

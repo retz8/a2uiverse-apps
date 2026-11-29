@@ -16,7 +16,7 @@ describe('NavListTrailingActionApi.schema', () => {
       NavListTrailingActionApi.schema.safeParse({
         icon: 'pin-icon',
         accessibility,
-        action: {functionCall: {call: 'consoleLog', args: {message: 'pin'}}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'pin'}}},
       }).success,
     ).toBe(true);
   });
@@ -65,7 +65,7 @@ describe('NavListTrailingActionApi.schema', () => {
         icon: 'pin-icon',
         accessibility,
         action,
-        loading: {path: '/loading'},
+        loading: {'@path': '/loading'},
       }).success,
     ).toBe(true);
   });

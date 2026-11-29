@@ -3,15 +3,15 @@
   "intent": "Show me the open pull requests on a2ui-project/a2ui that need review.",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "createSurface": {
         "surfaceId": "open-prs-needing-review",
-        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
         "sendDataModel": true
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateComponents": {
         "surfaceId": "open-prs-needing-review",
         "components": [
@@ -22,38 +22,38 @@
             "gap": "normal",
             "padding": "normal",
             "children": [
-              "header-stack",
+              "header_stack",
               "description",
               "list"
             ]
           },
           {
-            "id": "header-stack",
+            "id": "header_stack",
             "component": "Stack",
             "direction": "horizontal",
             "justify": "space-between",
             "align": "center",
             "children": [
-              "header-left",
-              "header-right"
+              "header_left",
+              "header_right"
             ]
           },
           {
-            "id": "header-left",
+            "id": "header_left",
             "component": "Stack",
             "direction": "horizontal",
             "gap": "condensed",
             "align": "center",
             "children": [
-              "repo-icon",
-              "repo-link",
-              "slash-text",
+              "repo_icon",
+              "repo_link",
+              "slash_text",
               "title",
-              "count-label"
+              "count_label"
             ]
           },
           {
-            "id": "repo-icon",
+            "id": "repo_icon",
             "component": "Icon",
             "name": "repo",
             "fill": "muted",
@@ -62,13 +62,13 @@
             }
           },
           {
-            "id": "repo-link",
+            "id": "repo_link",
             "component": "Link",
             "text": "a2ui-project/a2ui",
             "href": "https://github.com/a2ui-project/a2ui"
           },
           {
-            "id": "slash-text",
+            "id": "slash_text",
             "component": "Text",
             "text": "/"
           },
@@ -80,13 +80,13 @@
             "variant": "small"
           },
           {
-            "id": "count-label",
+            "id": "count_label",
             "component": "CounterLabel",
             "count": 56,
             "variant": "primary"
           },
           {
-            "id": "header-right",
+            "id": "header_right",
             "component": "Label",
             "text": "Needs Review",
             "variant": "attention"
@@ -104,42 +104,42 @@
             "role": "listbox",
             "showDividers": true,
             "children": {
-              "componentId": "pr-row",
+              "componentId": "pr_row",
               "path": "/prs"
             }
           },
           {
-            "id": "pr-row",
-            "component": "ActionList.Item",
+            "id": "pr_row",
+            "component": "ActionListItem",
             "children": [
-              "row-lv",
-              "row-title",
-              "row-desc",
-              "row-tv"
+              "row_lv",
+              "row_title",
+              "row_desc",
+              "row_tv"
             ],
             "action": {
               "event": {
                 "name": "open-pull-request",
                 "context": {
                   "repository": {
-                    "path": "repository"
+                    "@path": "repository"
                   },
                   "number": {
-                    "path": "number"
+                    "@path": "number"
                   }
                 }
               }
             }
           },
           {
-            "id": "row-lv",
-            "component": "ActionList.LeadingVisual",
+            "id": "row_lv",
+            "component": "ActionListLeadingVisual",
             "children": [
-              "row-icon"
+              "row_icon"
             ]
           },
           {
-            "id": "row-icon",
+            "id": "row_icon",
             "component": "Icon",
             "name": "git-pull-request",
             "fill": "open",
@@ -148,33 +148,33 @@
             }
           },
           {
-            "id": "row-title",
+            "id": "row_title",
             "component": "Text",
             "text": {
-              "path": "title"
+              "@path": "title"
             },
             "weight": "semibold"
           },
           {
-            "id": "row-desc",
-            "component": "ActionList.Description",
+            "id": "row_desc",
+            "component": "ActionListDescription",
             "text": {
-              "path": "meta"
+              "@path": "meta"
             },
             "variant": "block"
           },
           {
-            "id": "row-tv",
-            "component": "ActionList.TrailingVisual",
+            "id": "row_tv",
+            "component": "ActionListTrailingVisual",
             "children": [
-              "row-time"
+              "row_time"
             ]
           },
           {
-            "id": "row-time",
+            "id": "row_time",
             "component": "RelativeTime",
             "datetime": {
-              "path": "updatedAt"
+              "@path": "updatedAt"
             },
             "format": "relative"
           }
@@ -182,7 +182,7 @@
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "open-prs-needing-review",
         "path": "/",

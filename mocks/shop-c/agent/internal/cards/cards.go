@@ -35,13 +35,13 @@ const (
 )
 
 // A2UIExtension is upstream's A2UI extension for A2A at the version Shop C paints.
-const A2UIExtension = "https://a2ui.org/a2a-extension/a2ui/v0.9.1"
+const A2UIExtension = "https://a2ui.org/a2a-extension/a2ui/v1.0"
 
 // SchemeName is the card's one sign-in scheme.
 const SchemeName = "halide-membership"
 
 // Version is the card's version.
-const Version = "0.1.0"
+const Version = "0.2.0"
 
 // Config is where the store answers.
 type Config struct {
@@ -131,7 +131,7 @@ func (c *Cards) card(skills []a2a.AgentSkill) *a2a.AgentCard {
 			ExtendedAgentCard: true,
 			Extensions: []a2a.AgentExtension{{
 				URI:         A2UIExtension,
-				Description: "Answers in A2UI v0.9.1, in the basic catalog",
+				Description: "Answers in A2UI v1.0, in the basic catalog",
 				Params:      map[string]any{"supportedCatalogIds": []any{paint.BasicCatalogID}},
 			}},
 		},

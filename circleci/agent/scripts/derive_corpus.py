@@ -130,7 +130,7 @@ def derive_deterministic() -> None:
         DETERMINISTIC / "decline-rerun.json",
         [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "components": [
                         {"id": "root", "component": "Panel", "child": "declined"},

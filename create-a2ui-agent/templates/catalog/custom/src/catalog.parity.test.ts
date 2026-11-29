@@ -6,7 +6,7 @@ import {CATALOG_ID} from './catalog-id';
 import {COMPONENTS, FUNCTIONS} from './catalog.registry';
 
 // Path from the package root (vitest's cwd); import.meta.url is http-scheme under jsdom.
-const schema = JSON.parse(readFileSync('catalogs/v0.9.1/catalog.json', 'utf8')) as {
+const schema = JSON.parse(readFileSync('catalogs/v1.0/catalog.json', 'utf8')) as {
   $id: string;
   catalogId: string;
   components: Record<string, {properties: Record<string, unknown>; required?: string[]}>;

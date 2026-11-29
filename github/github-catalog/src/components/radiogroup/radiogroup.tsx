@@ -1,6 +1,6 @@
 import {type ReactNode} from 'react';
 import {RadioGroup as PrimerRadioGroup} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {RadioGroupApi} from './radiogroup.schema.js';
 import {renderSlottedChildList, type SlotMap} from '../../shared/slotted-child-list.js';
 
@@ -74,7 +74,7 @@ export const RadioGroupComponent = createComponentImplementation(
       name={props.name}
       disabled={props.disabled}
       required={props.required}
-      ariaLabelledby={props['aria-labelledby']}
+      ariaLabelledby={props.ariaLabelledBy}
       onChange={props.action}
     >
       {renderSlottedChildList(props.children, buildChild, context, RADIO_GROUP_SLOTS)}

@@ -33,10 +33,10 @@
           "offsetMs": 36585,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "draft-19829cbece7facf1",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -47,7 +47,7 @@
           "offsetMs": 37144,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "draft-19829cbece7facf1",
                 "value": {
@@ -63,7 +63,7 @@
           "offsetMs": 37332,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "draft-19829cbece7facf1",
                 "path": "/",
@@ -81,12 +81,12 @@
           "offsetMs": 37852,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "loading_body",
                     "container": "lowest",
                     "shape": "large",
@@ -109,14 +109,14 @@
           "offsetMs": 38214,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "loading_title-bar",
+                      "loading_title_bar",
                       "loading_fields",
                       "loading_actions"
                     ],
@@ -124,7 +124,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -132,7 +132,7 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "loading_title-bar",
+                    "id": "loading_title_bar",
                     "component": "Row",
                     "children": []
                   },
@@ -157,14 +157,14 @@
           "offsetMs": 38360,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "loading_fields",
                       "loading_actions"
                     ],
@@ -172,7 +172,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -180,8 +180,8 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface"
+                    "id": "title_bar",
+                    "component": "SurfaceContainer"
                   },
                   {
                     "id": "loading_fields",
@@ -204,14 +204,14 @@
           "offsetMs": 38539,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "loading_fields",
                       "loading_actions"
                     ],
@@ -219,7 +219,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -227,8 +227,8 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "loading_heading",
                     "container": "high",
                     "shape": "none"
@@ -259,14 +259,14 @@
           "offsetMs": 38714,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "loading_fields",
                       "loading_actions"
                     ],
@@ -274,7 +274,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -282,8 +282,8 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "loading_heading",
                     "container": "high",
                     "shape": "none",
@@ -315,14 +315,14 @@
           "offsetMs": 38905,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "loading_fields",
                       "loading_actions"
                     ],
@@ -336,7 +336,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -344,8 +344,8 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
@@ -372,14 +372,14 @@
           "offsetMs": 39449,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "loading_actions"
                     ],
@@ -389,9 +389,9 @@
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "loading_to-field",
-                      "loading_subject-field",
-                      "loading_body-field"
+                      "loading_to_field",
+                      "loading_subject_field",
+                      "loading_body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -404,7 +404,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -412,8 +412,8 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
@@ -425,17 +425,17 @@
                     "children": []
                   },
                   {
-                    "id": "loading_to-field",
+                    "id": "loading_to_field",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_subject-field",
+                    "id": "loading_subject_field",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_body-field",
+                    "id": "loading_body_field",
                     "component": "Row",
                     "children": []
                   }
@@ -450,14 +450,14 @@
           "offsetMs": 39651,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "loading_actions"
                     ],
@@ -467,9 +467,9 @@
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "to-field",
-                      "loading_subject-field",
-                      "loading_body-field"
+                      "to_field",
+                      "loading_subject_field",
+                      "loading_body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -482,7 +482,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -490,15 +490,15 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
                     "padding": "medium"
                   },
                   {
-                    "id": "to-field",
+                    "id": "to_field",
                     "component": "TextField",
                     "label": ""
                   },
@@ -508,12 +508,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_subject-field",
+                    "id": "loading_subject_field",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_body-field",
+                    "id": "loading_body_field",
                     "component": "Row",
                     "children": []
                   }
@@ -528,14 +528,14 @@
           "offsetMs": 39804,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "loading_actions"
                     ],
@@ -545,9 +545,9 @@
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "to-field",
-                      "loading_subject-field",
-                      "loading_body-field"
+                      "to_field",
+                      "loading_subject_field",
+                      "loading_body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -560,7 +560,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -568,19 +568,19 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
                     "padding": "medium"
                   },
                   {
-                    "id": "to-field",
+                    "id": "to_field",
                     "component": "TextField",
                     "label": "To",
                     "value": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
                     "variant": "plain"
                   },
@@ -590,12 +590,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_subject-field",
+                    "id": "loading_subject_field",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_body-field",
+                    "id": "loading_body_field",
                     "component": "Row",
                     "children": []
                   }
@@ -610,14 +610,14 @@
           "offsetMs": 40279,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "loading_actions"
                     ],
@@ -627,9 +627,9 @@
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "to-field",
-                      "subject-field",
-                      "loading_body-field"
+                      "to_field",
+                      "subject_field",
+                      "loading_body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -642,7 +642,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -650,28 +650,28 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "subject-field",
+                    "id": "subject_field",
                     "component": "TextField",
                     "label": "Subject",
                     "value": {
-                      "path": "/subject"
+                      "@path": "/subject"
                     },
                     "variant": "plain"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
                     "padding": "medium"
                   },
                   {
-                    "id": "to-field",
+                    "id": "to_field",
                     "component": "TextField",
                     "label": "To",
                     "value": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
                     "variant": "plain"
                   },
@@ -681,7 +681,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_body-field",
+                    "id": "loading_body_field",
                     "component": "Row",
                     "children": []
                   }
@@ -696,34 +696,34 @@
           "offsetMs": 40444,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "loading_actions"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "body-field",
+                    "id": "body_field",
                     "component": "TextField",
                     "label": "Message",
                     "value": {
-                      "path": "/body"
+                      "@path": "/body"
                     }
                   },
                   {
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "to-field",
-                      "subject-field",
-                      "body-field"
+                      "to_field",
+                      "subject_field",
+                      "body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -736,7 +736,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -744,28 +744,28 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "subject-field",
+                    "id": "subject_field",
                     "component": "TextField",
                     "label": "Subject",
                     "value": {
-                      "path": "/subject"
+                      "@path": "/subject"
                     },
                     "variant": "plain"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
                     "padding": "medium"
                   },
                   {
-                    "id": "to-field",
+                    "id": "to_field",
                     "component": "TextField",
                     "label": "To",
                     "value": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
                     "variant": "plain"
                   },
@@ -785,25 +785,25 @@
           "offsetMs": 40632,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "loading_actions"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "body-field",
+                    "id": "body_field",
                     "component": "TextField",
                     "label": "Message",
                     "value": {
-                      "path": "/body"
+                      "@path": "/body"
                     },
                     "variant": "plain",
                     "multiline": true
@@ -812,9 +812,9 @@
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "to-field",
-                      "subject-field",
-                      "body-field"
+                      "to_field",
+                      "subject_field",
+                      "body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -827,7 +827,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -835,28 +835,28 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "subject-field",
+                    "id": "subject_field",
                     "component": "TextField",
                     "label": "Subject",
                     "value": {
-                      "path": "/subject"
+                      "@path": "/subject"
                     },
                     "variant": "plain"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
                     "padding": "medium"
                   },
                   {
-                    "id": "to-field",
+                    "id": "to_field",
                     "component": "TextField",
                     "label": "To",
                     "value": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
                     "variant": "plain"
                   },
@@ -876,7 +876,7 @@
           "offsetMs": 40975,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -893,18 +893,18 @@
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "actions"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "body-field",
+                    "id": "body_field",
                     "component": "TextField",
                     "label": "Message",
                     "value": {
-                      "path": "/body"
+                      "@path": "/body"
                     },
                     "variant": "plain",
                     "multiline": true
@@ -913,9 +913,9 @@
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "to-field",
-                      "subject-field",
-                      "body-field"
+                      "to_field",
+                      "subject_field",
+                      "body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -928,7 +928,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -936,28 +936,28 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "subject-field",
+                    "id": "subject_field",
                     "component": "TextField",
                     "label": "Subject",
                     "value": {
-                      "path": "/subject"
+                      "@path": "/subject"
                     },
                     "variant": "plain"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
                     "padding": "medium"
                   },
                   {
-                    "id": "to-field",
+                    "id": "to_field",
                     "component": "TextField",
                     "label": "To",
                     "value": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
                     "variant": "plain"
                   },
@@ -982,7 +982,7 @@
           "offsetMs": 41173,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1000,18 +1000,18 @@
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "actions"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "body-field",
+                    "id": "body_field",
                     "component": "TextField",
                     "label": "Message",
                     "value": {
-                      "path": "/body"
+                      "@path": "/body"
                     },
                     "variant": "plain",
                     "multiline": true
@@ -1020,9 +1020,9 @@
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "to-field",
-                      "subject-field",
-                      "body-field"
+                      "to_field",
+                      "subject_field",
+                      "body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -1035,7 +1035,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -1043,28 +1043,28 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "subject-field",
+                    "id": "subject_field",
                     "component": "TextField",
                     "label": "Subject",
                     "value": {
-                      "path": "/subject"
+                      "@path": "/subject"
                     },
                     "variant": "plain"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
                     "padding": "medium"
                   },
                   {
-                    "id": "to-field",
+                    "id": "to_field",
                     "component": "TextField",
                     "label": "To",
                     "value": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
                     "variant": "plain"
                   },
@@ -1089,7 +1089,7 @@
           "offsetMs": 41741,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1107,18 +1107,18 @@
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "actions"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "body-field",
+                    "id": "body_field",
                     "component": "TextField",
                     "label": "Message",
                     "value": {
-                      "path": "/body"
+                      "@path": "/body"
                     },
                     "variant": "plain",
                     "multiline": true
@@ -1127,9 +1127,9 @@
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "to-field",
-                      "subject-field",
-                      "body-field"
+                      "to_field",
+                      "subject_field",
+                      "body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -1142,7 +1142,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -1164,28 +1164,28 @@
                     }
                   },
                   {
-                    "id": "subject-field",
+                    "id": "subject_field",
                     "component": "TextField",
                     "label": "Subject",
                     "value": {
-                      "path": "/subject"
+                      "@path": "/subject"
                     },
                     "variant": "plain"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
                     "padding": "medium"
                   },
                   {
-                    "id": "to-field",
+                    "id": "to_field",
                     "component": "TextField",
                     "label": "To",
                     "value": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
                     "variant": "plain"
                   },
@@ -1205,7 +1205,7 @@
           "offsetMs": 42498,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1223,18 +1223,18 @@
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-bar",
+                      "title_bar",
                       "fields",
                       "actions"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "body-field",
+                    "id": "body_field",
                     "component": "TextField",
                     "label": "Message",
                     "value": {
-                      "path": "/body"
+                      "@path": "/body"
                     },
                     "variant": "plain",
                     "multiline": true
@@ -1257,9 +1257,9 @@
                     "id": "fields",
                     "component": "Stack",
                     "children": [
-                      "to-field",
-                      "subject-field",
-                      "body-field"
+                      "to_field",
+                      "subject_field",
+                      "body_field"
                     ],
                     "gap": "none",
                     "padding": "md"
@@ -1272,7 +1272,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "lowest",
                     "shape": "large",
@@ -1294,28 +1294,28 @@
                     }
                   },
                   {
-                    "id": "subject-field",
+                    "id": "subject_field",
                     "component": "TextField",
                     "label": "Subject",
                     "value": {
-                      "path": "/subject"
+                      "@path": "/subject"
                     },
                     "variant": "plain"
                   },
                   {
-                    "id": "title-bar",
-                    "component": "Surface",
+                    "id": "title_bar",
+                    "component": "SurfaceContainer",
                     "child": "heading",
                     "container": "high",
                     "shape": "none",
                     "padding": "medium"
                   },
                   {
-                    "id": "to-field",
+                    "id": "to_field",
                     "component": "TextField",
                     "label": "To",
                     "value": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
                     "variant": "plain"
                   }
@@ -1330,5 +1330,8 @@
       "outcome": "completed",
       "durationMs": 42823
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

@@ -1,12 +1,21 @@
 [
   {
-    "version": "v0.9",
-    "updateDataModel": {"path": "/pinStatus", "value": "📌 Pinned — server confirmed"}
+    "version": "1.0",
+    "updateDataModel": {
+      "path": "/pinStatus",
+      "value": "📌 Pinned — server confirmed"
+    }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
-      "components": [{"id": "pin-icon", "component": "Icon", "name": "check-circle-fill"}]
+      "components": [
+        {
+          "id": "pin_icon",
+          "component": "Icon",
+          "name": "check-circle-fill"
+        }
+      ]
     }
   }
 ]

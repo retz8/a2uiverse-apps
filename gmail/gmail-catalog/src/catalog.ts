@@ -1,5 +1,6 @@
-import {BASIC_FUNCTIONS, Catalog} from '@a2ui/web_core/v0_9';
-import type {ReactCatalogComponent} from '@a2ui/react/v0_9';
+import {Catalog} from '@a2ui/web_core/v1_0';
+import {BASIC_FUNCTIONS} from '@a2ui/web_core/catalogs/basic/v1';
+import type {ReactCatalogComponent} from '@a2ui/react';
 import {CATALOG_ID, CATALOG_PROTOCOL_VERSION} from './catalog-id.js';
 import {Avatar, AvatarApi} from './components/avatar/index.js';
 import {Button, ButtonApi} from './components/button/index.js';
@@ -13,14 +14,14 @@ import {List, ListApi} from './components/list/index.js';
 import {ListItem, ListItemApi} from './components/list-item/index.js';
 import {NavigationItem, NavigationItemApi} from './components/navigation-item/index.js';
 import {Stack, StackApi} from './components/stack/index.js';
-import {Surface, SurfaceApi} from './components/surface/index.js';
+import {SurfaceContainer, SurfaceContainerApi} from './components/surface-container/index.js';
 import {Tag, TagApi} from './components/tag/index.js';
 import {Text, TextApi} from './components/text/index.js';
 import {TextField, TextFieldApi} from './components/text-field/index.js';
 
-/** Every component's props schema, by name — what `catalogs/v0.9.1/catalog.json` declares. */
+/** Every component's props schema, by name — what `catalogs/v1.0/catalog.json` declares. */
 export const COMPONENT_APIS = {
-  Surface: SurfaceApi,
+  SurfaceContainer: SurfaceContainerApi,
   Card: CardApi,
   Stack: StackApi,
   Divider: DividerApi,
@@ -46,7 +47,7 @@ export const CATALOG = new Catalog<ReactCatalogComponent>(
   CATALOG_ID,
   CATALOG_PROTOCOL_VERSION,
   [
-    Surface,
+    SurfaceContainer,
     Card,
     Stack,
     Divider,

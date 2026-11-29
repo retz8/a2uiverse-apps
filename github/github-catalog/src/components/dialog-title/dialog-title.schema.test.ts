@@ -9,7 +9,7 @@ describe('DialogTitleApi.schema', () => {
   });
 
   it('accepts a bound (path) text title', () => {
-    expect(DialogTitleApi.schema.safeParse({text: {path: '/dialog/title'}}).success).toBe(true);
+    expect(DialogTitleApi.schema.safeParse({text: {'@path': '/dialog/title'}}).success).toBe(true);
   });
 
   it('rejects a missing required text', () => {

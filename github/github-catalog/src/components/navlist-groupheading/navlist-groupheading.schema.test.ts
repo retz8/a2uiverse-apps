@@ -39,12 +39,15 @@ describe('NavListGroupHeadingApi.schema', () => {
   });
 
   it('accepts a data-binding for text (DynamicString)', () => {
-    expect(NavListGroupHeadingApi.schema.safeParse({text: {path: '/heading'}}).success).toBe(true);
+    expect(NavListGroupHeadingApi.schema.safeParse({text: {'@path': '/heading'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts a data-binding for auxiliaryText (DynamicString)', () => {
     expect(
-      NavListGroupHeadingApi.schema.safeParse({text: 'x', auxiliaryText: {path: '/aux'}}).success,
+      NavListGroupHeadingApi.schema.safeParse({text: 'x', auxiliaryText: {'@path': '/aux'}})
+        .success,
     ).toBe(true);
   });
 });

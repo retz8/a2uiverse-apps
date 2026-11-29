@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import {ConfirmationDialogApi} from './confirmationdialog.schema.js';
 
-const fnAction = {functionCall: {call: 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
+const fnAction = {functionCall: {'@call': 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
 const eventAction = {event: {name: 'cd-confirm-delete', context: {}}};
 
 describe('ConfirmationDialogApi.schema', () => {
@@ -25,7 +25,7 @@ describe('ConfirmationDialogApi.schema', () => {
         confirmButtonContent: 'Delete',
         confirmButtonType: 'danger',
         cancelButtonLoading: false,
-        confirmButtonLoading: {path: '/cd/deleting'},
+        confirmButtonLoading: {'@path': '/cd/deleting'},
         overrideButtonFocus: 'cancel',
         width: 'large',
         height: 'small',
@@ -37,9 +37,9 @@ describe('ConfirmationDialogApi.schema', () => {
   it('accepts bound (path) title and button labels', () => {
     expect(
       ConfirmationDialogApi.schema.safeParse({
-        title: {path: '/cd/title'},
-        confirmButtonContent: {path: '/cd/confirm'},
-        cancelButtonContent: {path: '/cd/cancel'},
+        title: {'@path': '/cd/title'},
+        confirmButtonContent: {'@path': '/cd/confirm'},
+        cancelButtonContent: {'@path': '/cd/cancel'},
         confirmAction: fnAction,
         cancelAction: fnAction,
       }).success,
@@ -52,7 +52,7 @@ describe('ConfirmationDialogApi.schema', () => {
         title: 'T',
         confirmAction: fnAction,
         cancelAction: fnAction,
-        confirmButtonLoading: {path: '/cd/deleting'},
+        confirmButtonLoading: {'@path': '/cd/deleting'},
       }).success,
     ).toBe(true);
   });

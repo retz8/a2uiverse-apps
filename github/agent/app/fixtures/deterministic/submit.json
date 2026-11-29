@@ -1,13 +1,20 @@
 [
   {
-    "version": "v0.9",
-    "updateDataModel": {"path": "/submitted", "value": true}
+    "version": "1.0",
+    "updateDataModel": {
+      "path": "/submitted",
+      "value": true
+    }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
-        {"id": "label", "component": "Text", "text": "✅ Sent — server received submit"}
+        {
+          "id": "label",
+          "component": "Text",
+          "text": "✅ Sent"
+        }
       ]
     }
   }

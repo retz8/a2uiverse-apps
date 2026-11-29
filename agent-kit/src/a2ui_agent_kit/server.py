@@ -3,7 +3,7 @@
 One AgentCard serves all three modes — the run mode is a launch detail, and a card
 describing the harness rather than the product would make the Router rank the no-LLM
 fan-out demo against a document nothing else matches. The card advertises one A2UI
-extension entry per version the app speaks, in every mode.
+extension entry, for v1.0, in every mode.
 
 The agent answers A2A 1.0 and 0.3 over JSON-RPC, HTTP+JSON and gRPC, its card listing the six
 paths in the order the app's config writes them (a2uiverse task-20.9 decisions 6 to 9). One
@@ -78,17 +78,10 @@ GRPC_SERVER_OPTIONS = [("grpc.so_reuseport", 0)]
 
 
 def a2ui_extensions(config: AgentAppConfig) -> list[AgentExtension]:
-    """The card's A2UI entries: one per version the app speaks, oldest first, each naming the
-    app's catalog ids, as upstream's card helper writes them (a2uiverse task-19.4).
-
-    Each version's extension spec fixes its own URI, `.../a2ui/v0.9` and `.../a2ui/v0.9.1`.
-    The params stay flat, as upstream's helper writes them, except on a v0.9.1-only app,
-    whose params are keyed under `v0.9.1`. The ids are the current catalog id and, beside
-    it, an old one the app still paints in (a2uiverse task-15.7).
-    """
-    ids = catalog_lines(config).ids()
-    keyed = config.a2ui_versions == ("v0.9.1",)
-    return [a2ui_extension(version, ids, keyed=keyed) for version in config.a2ui_versions]
+    """The card's one A2UI entry, under `https://a2ui.org/a2a-extension/a2ui/v1.0`, its params
+    flat (a2uiverse task-21.10 decision 5). The ids are the current catalog id and, beside it,
+    an old one the app still paints in (a2uiverse task-15.7)."""
+    return [a2ui_extension(catalog_lines(config).ids())]
 
 
 def interface_url(interface: Interface, base_url: str, grpc_address: str) -> str:
@@ -181,7 +174,6 @@ def build_app(
     grpc_port = grpc_port if grpc_port is not None else config.default_grpc_port
     grpc_address = f"{host}:{grpc_port}"
     state_dir = state_dir or default_state_dir(config)
-    # The executor chooses each request's version against the card the app serves.
     card = build_agent_card(config, base_url, public_url, grpc_address=grpc_address)
     signer = CardSigner(state_dir, base_url) if config.sign_card else None
     served = signer.sign(card) if signer is not None else card
@@ -215,7 +207,7 @@ def build_app(
         extended = {"extended_agent_card": card, "extended_card_modifier": own_card}
 
     handler = DefaultRequestHandler(
-        agent_executor=resolve_executor(config, mode, card),
+        agent_executor=resolve_executor(config, mode),
         task_store=TerminalGuardedTaskStore(),
         agent_card=served,
         **extended,

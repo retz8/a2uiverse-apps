@@ -28,7 +28,7 @@ describe('SegmentedControlIconButtonApi.schema', () => {
       SegmentedControlIconButtonApi.schema.safeParse({
         icon: 'glyph',
         accessibility: {label: 'Zoom'},
-        description: {path: '/tip'},
+        description: {'@path': '/tip'},
       }).success,
     ).toBe(true);
   });
@@ -38,7 +38,7 @@ describe('SegmentedControlIconButtonApi.schema', () => {
       SegmentedControlIconButtonApi.schema.safeParse({
         icon: 'glyph',
         accessibility: {label: 'Zoom'},
-        disabled: {path: '/locked'},
+        disabled: {'@path': '/locked'},
       }).success,
     ).toBe(true);
   });

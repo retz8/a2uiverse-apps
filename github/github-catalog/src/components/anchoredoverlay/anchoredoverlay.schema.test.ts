@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import {AnchoredOverlayApi} from './anchoredoverlay.schema.js';
 
-const fnAction = {functionCall: {call: 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
+const fnAction = {functionCall: {'@call': 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
 const eventAction = {event: {name: 'panel-open', context: {}}};
 
 describe('AnchoredOverlayApi.schema', () => {
@@ -13,7 +13,7 @@ describe('AnchoredOverlayApi.schema', () => {
     expect(
       AnchoredOverlayApi.schema.safeParse({
         anchor: 'trigger',
-        open: {path: '/open'},
+        open: {'@path': '/open'},
         onOpen: eventAction,
         onClose: fnAction,
         children: ['panel-content'],
@@ -34,7 +34,7 @@ describe('AnchoredOverlayApi.schema', () => {
 
   it('accepts a bound open path (two-way controlled visibility)', () => {
     expect(
-      AnchoredOverlayApi.schema.safeParse({anchor: 'trigger', open: {path: '/open'}}).success,
+      AnchoredOverlayApi.schema.safeParse({anchor: 'trigger', open: {'@path': '/open'}}).success,
     ).toBe(true);
   });
 

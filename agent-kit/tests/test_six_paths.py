@@ -33,7 +33,7 @@ from a2ui_agent_kit.bindings import DEFAULT_INTERFACES, GRPC, Interface
 from a2ui_agent_kit.card_signing import KEY_SET_PATH
 from a2ui_agent_kit.sign_in import ApiKeySignIn, FakeAccount, current_account
 from a2ui_agent_kit.testing import serving
-from a2ui_agent_kit.versions import FIXTURE_VERSION, a2ui_messages
+from a2ui_agent_kit.versions import A2UI_VERSION, a2ui_messages
 from a2ui_agent_kit.wire import data_part, part_data, plain, text_part
 
 from .conftest import make_config
@@ -50,7 +50,7 @@ def _respond(action: dict) -> list[dict]:
     account = current_account()
     return [
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "updateDataModel": {
                 "surfaceId": action.get("surfaceId") or "s",
                 "path": "/",
@@ -67,11 +67,11 @@ def _respond(action: dict) -> list[dict]:
 def _respond_text(prompt: str) -> list[dict]:
     return [
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "createSurface": {"surfaceId": "q", "catalogId": "c"},
         },
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "updateComponents": {
                 "surfaceId": "q",
                 "components": [{"id": "root", "component": "Text", "text": f"asked: {prompt}"}],
@@ -187,7 +187,7 @@ def _messages(events) -> list[dict]:
 
 def _press(name: str, context: dict | None = None) -> dict:
     return {
-        "version": FIXTURE_VERSION,
+        "version": A2UI_VERSION,
         "action": {"name": name, "surfaceId": "s1", "context": context or {}},
     }
 

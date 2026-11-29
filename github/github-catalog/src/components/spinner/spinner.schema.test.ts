@@ -28,7 +28,7 @@ describe('SpinnerApi.schema', () => {
   });
 
   it('accepts a data-binding for srText (DynamicString)', () => {
-    expect(SpinnerApi.schema.safeParse({srText: {path: '/status'}}).success).toBe(true);
+    expect(SpinnerApi.schema.safeParse({srText: {'@path': '/status'}}).success).toBe(true);
   });
 
   it('accepts null for srText (nullable — suppresses the hidden text)', () => {

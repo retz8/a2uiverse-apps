@@ -1,4 +1,4 @@
-/** The catalog's two faces stay in lockstep: catalogs/v0.9.1/catalog.json ↔ the zod schemas. */
+/** The catalog's two faces stay in lockstep: catalogs/v1.0/catalog.json ↔ the zod schemas. */
 import {readFileSync} from 'node:fs';
 import {describe, expect, it, test} from 'vitest';
 import {z} from 'zod';
@@ -13,7 +13,7 @@ type JsonComponent = {
 };
 
 // Path from the package root (vitest's cwd); import.meta.url is http-scheme under jsdom.
-const schema = JSON.parse(readFileSync('catalogs/v0.9.1/catalog.json', 'utf8')) as {
+const schema = JSON.parse(readFileSync('catalogs/v1.0/catalog.json', 'utf8')) as {
   $id: string;
   catalogId: string;
   components: Record<string, JsonComponent>;
@@ -53,10 +53,9 @@ describe.each(Object.entries(COMPONENT_APIS))('%s: zod ↔ catalog.json', (name,
   const json = schema.components[name];
   const shape = shapeOf(api);
 
-  it("takes the protocol's common props, its id among them", () => {
-    expect(json.allOf).toEqual([
-      {$ref: 'https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentCommon'},
-    ]);
+  it("leaves the protocol's common props, its id among them, to the message's envelope", () => {
+    expect(json).not.toHaveProperty('allOf');
+    expect(json).not.toHaveProperty('unevaluatedProperties');
   });
 
   it('names itself in its discriminator', () => {

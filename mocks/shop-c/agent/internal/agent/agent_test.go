@@ -141,7 +141,7 @@ func (r *running) client(t *testing.T, binding a2a.TransportProtocol, token stri
 func send(t *testing.T, client *a2aclient.Client, parts ...*a2a.Part) []map[string]any {
 	t.Helper()
 	msg := a2a.NewMessage(a2a.MessageRoleUser, parts...)
-	msg.Metadata = map[string]any{"a2uiClientCapabilities": map[string]any{
+	msg.Metadata = map[string]any{"a2uiRendererCapabilities": map[string]any{
 		paint.Version: map[string]any{"supportedCatalogIds": []any{paint.BasicCatalogID}},
 	}}
 	var answers []*a2a.Message
@@ -353,7 +353,8 @@ func TestTheHTTPBindingsAnswer401WithAChallenge(t *testing.T) {
 }
 
 // The public card lists gRPC, HTTP+JSON and JSON-RPC in that order, at A2A 1.0, offers device
-// code as its one sign-in and requires it, names upstream's A2UI extension, and its signature
+// code as its one sign-in and requires it, names upstream's A2UI extension with the basic catalog
+// in its params, and its signature
 // passes the Go A2A SDK's own verifier over the card as served.
 func TestThePublicCard(t *testing.T) {
 	r := run(t)
@@ -392,6 +393,10 @@ func TestThePublicCard(t *testing.T) {
 	}
 	if len(card.Capabilities.Extensions) != 1 || card.Capabilities.Extensions[0].URI != cards.A2UIExtension {
 		t.Fatalf("the extensions are %+v", card.Capabilities.Extensions)
+	}
+	params := card.Capabilities.Extensions[0].Params
+	if ids, _ := params["supportedCatalogIds"].([]any); len(params) != 1 || len(ids) != 1 || ids[0] != paint.BasicCatalogID {
+		t.Fatalf("the A2UI params are %v", params)
 	}
 	r.verifyRaw(t, raw, card.Signatures)
 }

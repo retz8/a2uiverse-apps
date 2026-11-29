@@ -10,7 +10,7 @@ test('the lines as printed, in order, one component each', () => {
   const {container} = renderTree(
     [
       {id: 'root', component: 'LogBlock', children: {componentId: 'line', path: '/lines'}},
-      {id: 'line', component: 'LogLine', text: {path: 'text'}},
+      {id: 'line', component: 'LogLine', text: {'@path': 'text'}},
     ],
     {data: {lines: lines.map(text => ({text}))}},
   );

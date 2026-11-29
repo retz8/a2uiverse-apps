@@ -1,5 +1,5 @@
 import {SkeletonBox as PrimerSkeletonBox} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {SkeletonBoxApi, type SkeletonBoxProps} from './skeletonbox.schema.js';
 
 /**

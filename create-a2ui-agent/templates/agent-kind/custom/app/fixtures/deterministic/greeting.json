@@ -1,6 +1,6 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "createSurface": {
       "surfaceId": "greeting",
       "catalogId": "__CATALOG_ID__",
@@ -8,7 +8,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "greeting",
       "path": "/",
@@ -16,11 +16,11 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "surfaceId": "greeting",
       "components": [
-        {"id": "root", "component": "Text", "variant": "h1", "text": {"path": "/greeting"}}
+        {"id": "root", "component": "Text", "variant": "h1", "text": {"@path": "/greeting"}}
       ]
     }
   }

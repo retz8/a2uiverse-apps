@@ -33,10 +33,8 @@ def _live_tools():
 CONFIG = AgentAppConfig(
     name=APP_NAME,
     description=APP_DESCRIPTION,
-    version="0.2.0",
+    version="0.3.0",
     skills=SKILLS,
-    # The A2UI versions the agent speaks: ["v0.9"], ["v0.9.1"] or both.
-    a2ui_versions=["v0.9"],
     provider=AgentProvider(organization="Aperture & Co", url="https://aperture.example"),
     documentation_url="https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/agent/README.md",
     default_port=12001,
@@ -46,7 +44,7 @@ CONFIG = AgentAppConfig(
     responder_app_name="a2ui_shop_a_live",
     adk_agent_name="a2ui_shop_a_live_agent",
     app_dir=_AGENT_DIR,
-    catalog_path=_AGENT_DIR.parent / "shop-a-catalog" / "catalogs" / "v0.9.1" / "catalog.json",
+    catalog_path=_AGENT_DIR.parent / "shop-a-catalog" / "catalogs" / "v1.0" / "catalog.json",
     catalog_kind="basic",
     examples_dir=_APP_PKG / "knowledge" / "examples",
     role_description=prose.ROLE_DESCRIPTION,

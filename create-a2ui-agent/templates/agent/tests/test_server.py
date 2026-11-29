@@ -28,7 +28,8 @@ def test_cors_regex_allows_localhost_and_devtunnel_but_not_arbitrary():
 def test_agent_card_advertises_streaming_and_the_a2ui_extension():
     card = build_agent_card(CONFIG, "http://localhost:__PORT__")
     assert card.capabilities.streaming is True
-    a2ui_ext = next(e for e in card.capabilities.extensions if e.uri.endswith("a2ui/v0.9.1"))
+    (a2ui_ext,) = card.capabilities.extensions
+    assert a2ui_ext.uri == "https://a2ui.org/a2a-extension/a2ui/v1.0"
     assert list(a2ui_ext.params["supportedCatalogIds"]) == catalog_context(CONFIG).supported_catalog_ids()
 
 

@@ -40,18 +40,18 @@ describe('SelectApi.schema', () => {
   });
 
   it('accepts a data-binding for value (DynamicString)', () => {
-    expect(SelectApi.schema.safeParse({value: {path: '/selected'}}).success).toBe(true);
+    expect(SelectApi.schema.safeParse({value: {'@path': '/selected'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for placeholder (DynamicString)', () => {
     expect(
-      SelectApi.schema.safeParse({value: 'feature', placeholder: {path: '/hint'}}).success,
+      SelectApi.schema.safeParse({value: 'feature', placeholder: {'@path': '/hint'}}).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
     expect(
-      SelectApi.schema.safeParse({value: 'feature', disabled: {path: '/locked'}}).success,
+      SelectApi.schema.safeParse({value: 'feature', disabled: {'@path': '/locked'}}).success,
     ).toBe(true);
   });
 

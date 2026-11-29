@@ -48,10 +48,8 @@ def _after_tool(tool_name: str, tool_response: Any) -> Any:
 CONFIG = AgentAppConfig(
     name=APP_NAME,
     description=APP_DESCRIPTION,
-    version="0.2.0",
+    version="0.3.0",
     skills=SKILLS,
-    # The A2UI versions the agent speaks: ["v0.9"], ["v0.9.1"] or both.
-    a2ui_versions=["v0.9", "v0.9.1"],
     provider=AgentProvider(organization="Google", url="https://calendar.google.com"),
     documentation_url="https://github.com/retz8/a2uiverse-apps/blob/main/calendar/agent/README.md",
     default_port=11003,
@@ -64,7 +62,7 @@ CONFIG = AgentAppConfig(
     catalog_path=_AGENT_DIR.parents[0]
     / "calendar-catalog"
     / "catalogs"
-    / "v0.9.1"
+    / "v1.0"
     / "catalog.json",
     catalog_kind="custom",
     examples_dir=_APP_PKG / "knowledge" / "examples",

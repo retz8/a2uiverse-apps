@@ -1,6 +1,6 @@
 import {useContext} from 'react';
 import {Avatar as PrimerAvatar} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {AvatarApi} from './avatar.schema.js';
 import {AvatarStackItemContext} from '../../shared/avatar-stack-context.js';
 

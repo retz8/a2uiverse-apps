@@ -30,10 +30,10 @@
           "offsetMs": 11997,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "list",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -44,7 +44,7 @@
           "offsetMs": 12210,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "list",
                 "value": {
@@ -70,7 +70,7 @@
           "offsetMs": 12246,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "list",
                 "value": {
@@ -98,7 +98,7 @@
           "offsetMs": 12300,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "list",
                 "value": {
@@ -129,7 +129,7 @@
           "offsetMs": 12395,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "list",
                 "value": {
@@ -162,7 +162,7 @@
           "offsetMs": 12409,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "list",
                 "value": {
@@ -199,7 +199,7 @@
           "offsetMs": 12497,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "list",
                 "value": {
@@ -239,7 +239,7 @@
           "offsetMs": 12562,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "list",
                 "path": "/",
@@ -280,13 +280,13 @@
           "offsetMs": 12785,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["loading_title", "loading_sort-controls", "loading_rows"]
+                    "children": ["loading_title", "loading_sort_controls", "loading_rows"]
                   },
                   {
                     "id": "root",
@@ -299,7 +299,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_sort-controls",
+                    "id": "loading_sort_controls",
                     "component": "Row",
                     "children": []
                   },
@@ -319,13 +319,13 @@
           "offsetMs": 12904,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "loading_sort-controls", "loading_rows"]
+                    "children": ["title", "loading_sort_controls", "loading_rows"]
                   },
                   {
                     "id": "root",
@@ -335,11 +335,10 @@
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
-                    "id": "loading_sort-controls",
+                    "id": "loading_sort_controls",
                     "component": "Row",
                     "children": []
                   },
@@ -359,13 +358,13 @@
           "offsetMs": 13051,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "loading_rows"]
+                    "children": ["title", "sort_controls", "loading_rows"]
                   },
                   {
                     "id": "root",
@@ -373,15 +372,14 @@
                     "child": "body"
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["loading_sort-price-button", "loading_sort-rating-button"]
+                    "children": ["loading_sort_price_button", "loading_sort_rating_button"]
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
                     "id": "loading_rows",
@@ -389,12 +387,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_sort-price-button",
+                    "id": "loading_sort_price_button",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_sort-rating-button",
+                    "id": "loading_sort_rating_button",
                     "component": "Row",
                     "children": []
                   }
@@ -409,13 +407,13 @@
           "offsetMs": 13200,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "loading_rows"]
+                    "children": ["title", "sort_controls", "loading_rows"]
                   },
                   {
                     "id": "root",
@@ -423,20 +421,19 @@
                     "child": "body"
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "loading_sort-rating-button"]
+                    "children": ["sort_price_button", "loading_sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
                     "id": "loading_rows",
@@ -444,7 +441,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_sort-rating-button",
+                    "id": "loading_sort_rating_button",
                     "component": "Row",
                     "children": []
                   }
@@ -459,13 +456,13 @@
           "offsetMs": 13412,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "loading_rows"]
+                    "children": ["title", "sort_controls", "loading_rows"]
                   },
                   {
                     "id": "root",
@@ -473,15 +470,15 @@
                     "child": "body"
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "loading_sort-rating-button"]
+                    "children": ["sort_price_button", "loading_sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "loading_sort-price-label",
+                    "child": "loading_sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -494,8 +491,7 @@
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
                     "id": "loading_rows",
@@ -503,12 +499,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_sort-rating-button",
+                    "id": "loading_sort_rating_button",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_sort-price-label",
+                    "id": "loading_sort_price_label",
                     "component": "Row",
                     "children": []
                   }
@@ -523,13 +519,13 @@
           "offsetMs": 13562,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "loading_rows"]
+                    "children": ["title", "sort_controls", "loading_rows"]
                   },
                   {
                     "id": "root",
@@ -537,15 +533,15 @@
                     "child": "body"
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "loading_sort-rating-button"]
+                    "children": ["sort_price_button", "loading_sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -556,15 +552,14 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
                     "id": "loading_rows",
@@ -572,7 +567,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_sort-rating-button",
+                    "id": "loading_sort_rating_button",
                     "component": "Row",
                     "children": []
                   }
@@ -587,13 +582,13 @@
           "offsetMs": 13711,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "loading_rows"]
+                    "children": ["title", "sort_controls", "loading_rows"]
                   },
                   {
                     "id": "root",
@@ -601,15 +596,15 @@
                     "child": "body"
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -620,20 +615,19 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
                     "id": "loading_rows",
@@ -651,13 +645,13 @@
           "offsetMs": 13868,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "loading_rows"]
+                    "children": ["title", "sort_controls", "loading_rows"]
                   },
                   {
                     "id": "root",
@@ -665,15 +659,15 @@
                     "child": "body"
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -684,15 +678,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "loading_sort-rating-label",
+                    "child": "loading_sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -705,8 +699,7 @@
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
                     "id": "loading_rows",
@@ -714,7 +707,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_sort-rating-label",
+                    "id": "loading_sort_rating_label",
                     "component": "Row",
                     "children": []
                   }
@@ -729,13 +722,13 @@
           "offsetMs": 14025,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "loading_rows"]
+                    "children": ["title", "sort_controls", "loading_rows"]
                   },
                   {
                     "id": "root",
@@ -743,15 +736,15 @@
                     "child": "body"
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -762,15 +755,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -781,15 +774,14 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
                     "id": "loading_rows",
@@ -807,13 +799,13 @@
           "offsetMs": 14318,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -829,15 +821,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -848,15 +840,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -867,15 +859,14 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
                     "id": "loading_row",
@@ -893,13 +884,13 @@
           "offsetMs": 14379,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -920,15 +911,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -939,15 +930,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -958,15 +949,14 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   }
                 ],
                 "surfaceId": "list"
@@ -979,13 +969,13 @@
           "offsetMs": 14724,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -996,13 +986,13 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "loading_row-body",
+                    "child": "loading_row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
@@ -1017,15 +1007,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1036,15 +1026,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1055,18 +1045,17 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
-                    "id": "loading_row-body",
+                    "id": "loading_row_body",
                     "component": "Row",
                     "children": []
                   }
@@ -1081,13 +1070,13 @@
           "offsetMs": 14791,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -1098,20 +1087,20 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "row-body",
+                    "child": "row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-body",
+                    "id": "row_body",
                     "component": "Row",
                     "justify": "spaceBetween"
                   },
@@ -1124,15 +1113,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1143,15 +1132,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1162,15 +1151,14 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   }
                 ],
                 "surfaceId": "list"
@@ -1183,13 +1171,13 @@
           "offsetMs": 15043,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -1200,24 +1188,24 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "row-body",
+                    "child": "row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-body",
+                    "id": "row_body",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": ["loading_row-name", "loading_row-figures"]
+                    "children": ["loading_row_name", "loading_row_figures"]
                   },
                   {
                     "id": "rows",
@@ -1228,15 +1216,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1247,15 +1235,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1266,23 +1254,22 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
-                    "id": "loading_row-name",
+                    "id": "loading_row_name",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-figures",
+                    "id": "loading_row_figures",
                     "component": "Row",
                     "children": []
                   }
@@ -1297,13 +1284,13 @@
           "offsetMs": 15101,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -1314,30 +1301,30 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "row-body",
+                    "child": "row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-body",
+                    "id": "row_body",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": ["row-name", "loading_row-figures"]
+                    "children": ["row_name", "loading_row_figures"]
                   },
                   {
-                    "id": "row-name",
+                    "id": "row_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
@@ -1349,15 +1336,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1368,15 +1355,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1387,18 +1374,17 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
-                    "id": "loading_row-figures",
+                    "id": "loading_row_figures",
                     "component": "Row",
                     "children": []
                   }
@@ -1413,13 +1399,13 @@
           "offsetMs": 15233,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -1430,35 +1416,35 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "row-body",
+                    "child": "row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-body",
+                    "id": "row_body",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": ["row-name", "row-figures"]
+                    "children": ["row_name", "row_figures"]
                   },
                   {
-                    "id": "row-figures",
+                    "id": "row_figures",
                     "component": "Row",
-                    "children": ["loading_row-price", "loading_row-rating"]
+                    "children": ["loading_row_price", "loading_row_rating"]
                   },
                   {
-                    "id": "row-name",
+                    "id": "row_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
@@ -1470,15 +1456,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1489,15 +1475,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1508,23 +1494,22 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
-                    "id": "loading_row-price",
+                    "id": "loading_row_price",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-rating",
+                    "id": "loading_row_rating",
                     "component": "Row",
                     "children": []
                   }
@@ -1539,13 +1524,13 @@
           "offsetMs": 15338,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -1556,42 +1541,42 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "row-body",
+                    "child": "row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-body",
+                    "id": "row_body",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": ["row-name", "row-figures"]
+                    "children": ["row_name", "row_figures"]
                   },
                   {
-                    "id": "row-figures",
+                    "id": "row_figures",
                     "component": "Row",
-                    "children": ["row-price", "loading_row-rating"]
+                    "children": ["row_price", "loading_row_rating"]
                   },
                   {
-                    "id": "row-name",
+                    "id": "row_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "row-price",
+                    "id": "row_price",
                     "component": "Text",
                     "text": {
-                      "path": "price"
+                      "@path": "price"
                     }
                   },
                   {
@@ -1603,15 +1588,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1622,15 +1607,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1641,18 +1626,17 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   },
                   {
-                    "id": "loading_row-rating",
+                    "id": "loading_row_rating",
                     "component": "Row",
                     "children": []
                   }
@@ -1667,13 +1651,13 @@
           "offsetMs": 15484,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -1684,46 +1668,46 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "row-body",
+                    "child": "row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-body",
+                    "id": "row_body",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": ["row-name", "row-figures"]
+                    "children": ["row_name", "row_figures"]
                   },
                   {
-                    "id": "row-figures",
+                    "id": "row_figures",
                     "component": "Row",
-                    "children": ["row-price", "row-rating"]
+                    "children": ["row_price", "row_rating"]
                   },
                   {
-                    "id": "row-name",
+                    "id": "row_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "row-price",
+                    "id": "row_price",
                     "component": "Text",
                     "text": {
-                      "path": "price"
+                      "@path": "price"
                     }
                   },
                   {
-                    "id": "row-rating",
+                    "id": "row_rating",
                     "component": "Text"
                   },
                   {
@@ -1735,15 +1719,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1754,15 +1738,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1773,15 +1757,14 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   }
                 ],
                 "surfaceId": "list"
@@ -1794,13 +1777,13 @@
           "offsetMs": 15576,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": ["title", "sort-controls", "rows"]
+                    "children": ["title", "sort_controls", "rows"]
                   },
                   {
                     "id": "root",
@@ -1811,49 +1794,49 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "row-body",
+                    "child": "row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-body",
+                    "id": "row_body",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": ["row-name", "row-figures"]
+                    "children": ["row_name", "row_figures"]
                   },
                   {
-                    "id": "row-figures",
+                    "id": "row_figures",
                     "component": "Row",
-                    "children": ["row-price", "row-rating"]
+                    "children": ["row_price", "row_rating"]
                   },
                   {
-                    "id": "row-name",
+                    "id": "row_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "row-price",
+                    "id": "row_price",
                     "component": "Text",
                     "text": {
-                      "path": "price"
+                      "@path": "price"
                     }
                   },
                   {
-                    "id": "row-rating",
+                    "id": "row_rating",
                     "component": "Text",
                     "text": {
-                      "path": "rating"
+                      "@path": "rating"
                     }
                   },
                   {
@@ -1865,15 +1848,15 @@
                     }
                   },
                   {
-                    "id": "sort-controls",
+                    "id": "sort_controls",
                     "component": "Row",
-                    "children": ["sort-price-button", "sort-rating-button"]
+                    "children": ["sort_price_button", "sort_rating_button"]
                   },
                   {
-                    "id": "sort-price-button",
+                    "id": "sort_price_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1884,15 +1867,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Sort by price"
                   },
                   {
-                    "id": "sort-rating-button",
+                    "id": "sort_rating_button",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort",
@@ -1903,15 +1886,14 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Sort by rating"
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "In stock"
+                    "text": "### In stock"
                   }
                 ],
                 "surfaceId": "list"
@@ -1924,5 +1906,6 @@
       "outcome": "completed",
       "durationMs": 15772
     }
-  ]
+  ],
+  "convertedFrom": ["v0.9"]
 }

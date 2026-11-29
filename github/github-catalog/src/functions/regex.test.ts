@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest';
-import type {DataContext} from '@a2ui/web_core/v0_9';
+import type {DataContext} from '@a2ui/web_core/v1_0';
 import {regex} from './regex.js';
 
 const ctx = {} as DataContext;
@@ -7,7 +7,7 @@ const ctx = {} as DataContext;
 describe('regex function', () => {
   it('declares its api', () => {
     expect(regex.name).toBe('regex');
-    expect(regex.returnType).toBe('boolean');
+    expect(regex.returnType).toBe('validationResult');
   });
 
   it('validates its args (value and pattern both required)', () => {
@@ -23,7 +23,9 @@ describe('regex function', () => {
   });
 
   it('matches and rejects against the pattern', () => {
-    expect(regex.execute({value: 'a2ui-project', pattern: '^a2ui'}, ctx)).toBe(true);
-    expect(regex.execute({value: 'primer', pattern: '^a2ui'}, ctx)).toBe(false);
+    expect(regex.execute({value: 'a2ui-project', pattern: '^a2ui'}, ctx)).toMatchObject({
+      valid: true,
+    });
+    expect(regex.execute({value: 'primer', pattern: '^a2ui'}, ctx)).toMatchObject({valid: false});
   });
 });

@@ -13,8 +13,8 @@ describe('NavListApi.schema', () => {
   it('accepts the full prop surface', () => {
     const result = NavListApi.schema.safeParse({
       children: ['it1'],
-      'aria-label': 'Repository',
-      'aria-labelledby': 'nav-heading',
+      ariaLabel: 'Repository',
+      ariaLabelledBy: 'nav-heading',
     });
     expect(result.success).toBe(true);
   });
@@ -24,11 +24,11 @@ describe('NavListApi.schema', () => {
   });
 
   it('accepts a data-binding for aria-label (DynamicString)', () => {
-    expect(NavListApi.schema.safeParse({'aria-label': {path: '/label'}}).success).toBe(true);
+    expect(NavListApi.schema.safeParse({ariaLabel: {'@path': '/label'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for aria-labelledby (DynamicString)', () => {
-    expect(NavListApi.schema.safeParse({'aria-labelledby': {path: '/labelledby'}}).success).toBe(
+    expect(NavListApi.schema.safeParse({ariaLabelledBy: {'@path': '/labelledby'}}).success).toBe(
       true,
     );
   });

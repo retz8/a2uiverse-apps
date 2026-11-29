@@ -25,7 +25,8 @@ describe('FormControlApi.schema', () => {
 
   it('accepts a bound (path) disabled', () => {
     expect(
-      FormControlApi.schema.safeParse({children: ['input'], disabled: {path: '/disabled'}}).success,
+      FormControlApi.schema.safeParse({children: ['input'], disabled: {'@path': '/disabled'}})
+        .success,
     ).toBe(true);
   });
 

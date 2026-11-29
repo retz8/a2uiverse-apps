@@ -1,6 +1,6 @@
 import type {ComponentType, ReactNode} from 'react';
 import {NavList as PrimerNavList} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {NavListItemApi} from './navlist-item.schema.js';
 import {renderSlottedChildList, type SlotMap} from '../../shared/slotted-child-list.js';
 
@@ -14,15 +14,15 @@ type AriaCurrent = 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'fa
  * Any other child (the label `Text`) falls through to the item's main content.
  */
 const ITEM_SLOTS: SlotMap = {
-  'NavList.LeadingVisual': {mode: 'bridge', slot: PrimerNavList.LeadingVisual},
-  'NavList.TrailingVisual': {mode: 'bridge', slot: PrimerNavList.TrailingVisual},
-  'NavList.Description': {mode: 'bridge', slot: PrimerNavList.Description, forward: ['variant']},
-  'NavList.TrailingAction': {
+  NavListLeadingVisual: {mode: 'bridge', slot: PrimerNavList.LeadingVisual},
+  NavListTrailingVisual: {mode: 'bridge', slot: PrimerNavList.TrailingVisual},
+  NavListDescription: {mode: 'bridge', slot: PrimerNavList.Description, forward: ['variant']},
+  NavListTrailingAction: {
     mode: 'bridge',
     slot: PrimerNavList.TrailingAction,
     forward: ['loading'],
   },
-  'NavList.SubNav': {
+  NavListSubNav: {
     mode: 'wrapChildren',
     component: PrimerNavList.SubNav as ComponentType<{children?: ReactNode}>,
   },
@@ -68,7 +68,7 @@ export const NavListItemComponent = createComponentImplementation(
   ({props, buildChild, context}) => (
     <NavListItemView
       href={props.href}
-      ariaCurrent={props['aria-current']}
+      ariaCurrent={props.ariaCurrent}
       defaultOpen={props.defaultOpen}
       inactiveText={props.inactiveText}
     >

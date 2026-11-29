@@ -9,7 +9,9 @@ describe('CheckboxGroupCaptionApi.schema', () => {
   });
 
   it('accepts a bound (path) text caption', () => {
-    expect(CheckboxGroupCaptionApi.schema.safeParse({text: {path: '/caption'}}).success).toBe(true);
+    expect(CheckboxGroupCaptionApi.schema.safeParse({text: {'@path': '/caption'}}).success).toBe(
+      true,
+    );
   });
 
   it('rejects a missing required text', () => {

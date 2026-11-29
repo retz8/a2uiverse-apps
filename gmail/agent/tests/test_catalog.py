@@ -10,20 +10,20 @@ _ctx = catalog_context(CONFIG)
 def test_catalog_path_points_at_sibling_package():
     path = _ctx.catalog_json_path()
     assert path.is_file()
-    assert path.parts[-3:] == ("catalogs", "v0.9.1", "catalog.json")
+    assert path.parts[-3:] == ("catalogs", "v1.0", "catalog.json")
 
 
 def test_catalog_id_is_the_hosted_catalog_url():
     cid = _ctx.get_catalog().catalog_id
     assert cid.startswith("https://github.com/")
-    assert cid.endswith("gmail-catalog/catalogs/v0.9.1/catalog.json")
+    assert cid.endswith("gmail-catalog/catalogs/v1.0/catalog.json")
     assert _ctx.supported_catalog_ids() == [cid]
 
 
 def test_validate_accepts_a_known_good_text_update():
     payload = [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [{"id": "label", "component": "Text", "text": "ok"}],
@@ -33,14 +33,14 @@ def test_validate_accepts_a_known_good_text_update():
     _ctx.validate_payload(payload)  # must not raise
 
 
-def test_validate_rejects_an_undeclared_property():
+def test_validate_rejects_a_value_its_property_does_not_take():
     payload = [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [
-                    {"id": "label", "component": "Text", "text": "x", "bogus": 1}
+                    {"id": "label", "component": "Text", "text": "x", "variant": "sideways"}
                 ],
             },
         }

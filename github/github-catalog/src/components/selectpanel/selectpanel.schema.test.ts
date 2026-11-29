@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import {SelectPanelApi} from './selectpanel.schema.js';
 
-const fnAction = {functionCall: {call: 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
+const fnAction = {functionCall: {'@call': 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
 const eventAction = {event: {name: 'panel-toggle', context: {}}};
 
 const minimal = {anchor: 'trigger', open: true, children: ['i0']};
@@ -16,11 +16,11 @@ describe('SelectPanelApi.schema', () => {
       SelectPanelApi.schema.safeParse({
         anchor: 'trigger',
         children: {componentId: 'tpl', path: '/labels'},
-        open: {path: '/open'},
+        open: {'@path': '/open'},
         selectionVariant: 'multiple',
         title: 'Apply labels',
         subtitle: 'Select up to 10',
-        filterValue: {path: '/filter'},
+        filterValue: {'@path': '/filter'},
         placeholderText: 'Filter labels',
         inputLabel: 'Filter labels',
         variant: 'modal',
@@ -46,12 +46,14 @@ describe('SelectPanelApi.schema', () => {
   });
 
   it('accepts a bound open path (two-way controlled visibility)', () => {
-    expect(SelectPanelApi.schema.safeParse({...minimal, open: {path: '/open'}}).success).toBe(true);
+    expect(SelectPanelApi.schema.safeParse({...minimal, open: {'@path': '/open'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts a bound filterValue (two-way local filtering)', () => {
     expect(
-      SelectPanelApi.schema.safeParse({...minimal, filterValue: {path: '/filter'}}).success,
+      SelectPanelApi.schema.safeParse({...minimal, filterValue: {'@path': '/filter'}}).success,
     ).toBe(true);
   });
 

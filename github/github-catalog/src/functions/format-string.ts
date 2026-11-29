@@ -1,5 +1,6 @@
 import {z} from 'zod';
-import {createFunctionImplementation, FormatStringImplementation} from '@a2ui/web_core/v0_9';
+import {createFunctionImplementation} from '@a2ui/web_core/v1_0';
+import {FormatStringImplementation} from '@a2ui/web_core/catalogs/basic/v1';
 import {CoercedRequiredString} from '../shared/coerced-args.js';
 
 /**

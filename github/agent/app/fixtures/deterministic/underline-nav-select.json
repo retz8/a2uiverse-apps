@@ -1,20 +1,32 @@
 [
   {
-    "version": "v0.9",
-    "updateDataModel": {"path": "/pullsCount", "value": "5"}
+    "version": "1.0",
+    "updateDataModel": {
+      "path": "/pullsCount",
+      "value": "5"
+    }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
-          "id": "tab-pulls",
-          "component": "UnderlineNav.Item",
+          "id": "tab_pulls",
+          "component": "UnderlineNavItem",
           "text": "Pull requests",
-          "aria-current": "page",
-          "counter": {"path": "/pullsCount"},
+          "ariaCurrent": "page",
+          "counter": {
+            "@path": "/pullsCount"
+          },
           "href": "#/pulls",
-          "action": {"event": {"name": "select", "context": {"tab": "pulls"}}}
+          "action": {
+            "event": {
+              "name": "select",
+              "context": {
+                "tab": "pulls"
+              }
+            }
+          }
         }
       ]
     }

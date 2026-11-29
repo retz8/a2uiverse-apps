@@ -64,24 +64,27 @@ describe('ProgressBarApi.schema', () => {
   });
 
   it('accepts a data-binding for progress (DynamicNumber)', () => {
-    expect(ProgressBarApi.schema.safeParse({progress: {path: '/completion'}}).success).toBe(true);
+    expect(ProgressBarApi.schema.safeParse({progress: {'@path': '/completion'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts a data-binding for a segment progress (DynamicNumber)', () => {
     expect(
-      ProgressBarApi.schema.safeParse({segments: [{progress: {path: '/tsShare'}}]}).success,
+      ProgressBarApi.schema.safeParse({segments: [{progress: {'@path': '/tsShare'}}]}).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for a segment label (DynamicString)', () => {
     expect(
-      ProgressBarApi.schema.safeParse({segments: [{progress: 55, label: {path: '/lang'}}]}).success,
+      ProgressBarApi.schema.safeParse({segments: [{progress: 55, label: {'@path': '/lang'}}]})
+        .success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for the accessibility label (DynamicString)', () => {
     expect(
-      ProgressBarApi.schema.safeParse({progress: 65, accessibility: {label: {path: '/what'}}})
+      ProgressBarApi.schema.safeParse({progress: 65, accessibility: {label: {'@path': '/what'}}})
         .success,
     ).toBe(true);
   });

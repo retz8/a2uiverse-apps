@@ -41,7 +41,6 @@ CONFIG = AgentAppConfig(
     name=APP_NAME,
     version="0.1.0",                         # the agent card's version
     skills=SKILLS,                            # the agent card's skills
-    a2ui_versions=["v0.9", "v0.9.1"],         # the A2UI versions it speaks (below)
     default_port=11005,                       # JSON-RPC and HTTP+JSON
     default_grpc_port=11105,                  # gRPC
     catalog_path=CATALOG_JSON,                # the app's A2UI catalog
@@ -83,16 +82,19 @@ A Claude model runs with three limits on the kit: `low` turns its thinking off, 
 
 `version` is the agent card's version, the app's: when the card changes, it moves to one the app has never published, or the marketplace refuses the publish. `provider` and `documentation_url` go on the card too — where a person finishes on the app's own side, such as A2UIVerse's "Continue on" link and the help link on its key page. [`src/a2ui_agent_kit/config.py`](src/a2ui_agent_kit/config.py) lists every field.
 
-## A2UI versions
+## A2UI v1.0
 
-`a2ui_versions` names the A2UI versions the app speaks: `["v0.9"]`, `["v0.9.1"]`, or both, `["v0.9", "v0.9.1"]`. Left out, it's both. A version the kit doesn't speak, or an empty list, stops the app at startup.
+The kit speaks A2UI v1.0 alone, and an app names no version. Every request is answered in v1.0, whatever A2A extensions it names.
 
-- **The card** has one A2UI entry per version. The params are flat for v0.9 alone and for both, and keyed under `v0.9.1` for v0.9.1 alone.
-- **The choice.** Each request is answered in the newest version it names in its A2A extensions that the app speaks, as upstream's helper `a2ui-a2a` chooses. A request naming none of them gets the app's newest. No response names the choice; the stamp below carries it.
-- **The stamp.** Every A2UI message the agent sends carries that version, whatever its fixture or the model wrote.
-- **The actions accepted.** Answering in v0.9, the agent takes actions stamped `v0.9`; in v0.9.1, those stamped `v0.9` or `v0.9.1`. Any other stamp isn't an action.
+1. The card has one A2UI entry, under `https://a2ui.org/a2a-extension/a2ui/v1.0`, its params holding `supportedCatalogIds` and nothing else.
+2. Every A2UI message the agent sends is stamped `"1.0"`. A fixture that carries no version is stamped at send; one stamped anything else stops the turn with an error naming the stamp.
+3. The agent takes an action stamped `"1.0"`. Any other stamp isn't an action.
+4. The catalog ids the renderer draws are read from `a2uiRendererCapabilities` by `a2ui-agent-sdk`'s own reader. Capabilities it refuses are logged and read as none sent: the answer is painted in the app's current catalog.
+5. The renderer's data model is read from `a2uiRendererDataModel`.
+6. A catalog document declares `"protocolVersion": "1.0"`. One that declares another version, or none, stops the app at startup.
+7. The model is shown `createSurface`, `updateComponents`, `updateDataModel` and `deleteSurface`, and an answer carrying any other message is sent back to it as a correction.
 
-Why it works this way: [A2UI versions, per request](https://github.com/retz8/a2uiverse/blob/main/docs/design/agent-kit.md#a2ui-versions-per-request) in the kit's design record.
+Why it works this way: [A2UI v1.0 alone](https://github.com/retz8/a2uiverse/blob/main/docs/design/agent-kit.md#a2ui-v10-alone) in the kit's design record.
 
 ## Six paths
 
@@ -112,7 +114,7 @@ CONFIG = AgentAppConfig(
 
 The list names all six, each once: one that repeats a path, names another or leaves one out stops the app at startup. A client takes the first path in the card's order that it speaks.
 
-An A2UI part goes out as upstream's helper writes it, one message per part, marked `application/json+a2ui` for a message stamped v0.9 and `application/a2ui+json` for v0.9.1, in its metadata's `mimeType` and in its `media_type`. A press is read by what the part holds, one message or a list of them, whatever its mark.
+An A2UI part goes out as upstream's helper writes it, one message per part, marked `application/a2ui+json` in its metadata's `mimeType` and in its `media_type`. A press is read by what the part holds, one message or a list of them, whatever its mark.
 
 ## Signing the card
 
@@ -231,9 +233,9 @@ CONFIG = AgentAppConfig(..., catalog_path=NEW_CATALOG_JSON, old_catalog_line=OLD
 With an old line:
 
 - The card names both ids, newest first. The kit won't start if both are the same id.
-- A turn is painted in the newest id the client renders, or the newest when the client sends no capabilities.
-- An action is answered in the id of the surface it came from. If the client no longer renders that id, the answer is a new surface in the newest one; in deterministic mode, the line's answers stand as written. The kit knows a surface's id only from the `createSurface` it sent since it last started: an action on an older surface takes the newest line.
-- A client that renders neither id gets no UI, only "<App name> has changed and can't show this here."
+- A turn is painted in the newest id the renderer renders, or the newest when the renderer sends no capabilities.
+- An action is answered in the id of the surface it came from. If the renderer no longer renders that id, the answer is a new surface in the newest one; in deterministic mode, the line's answers stand as written. The kit knows a surface's id only from the `createSurface` it sent since it last started: an action on an older surface takes the newest line.
+- A renderer that renders neither id gets no UI, only "<App name> has changed and can't show this here."
 
 ## Previewing for the marketplace
 
@@ -253,7 +255,7 @@ export STELLIFY_CREDENTIAL=$(uv run python -m a2ui_agent_kit.preview_credential 
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `cli`, `server`, `modes`              | The entrypoint, the A2A server on the six paths with one agent card for every mode, and the executor per mode                                                                                            |
 | `bindings`, `gates`                   | The six paths in the card's order, and the one credential check over every A2A call on them                                                                                                              |
-| `wire`, `versions`                    | The A2A parts and messages the kit reads and writes, the A2UI part, the press read by content, and the A2UI version a request is answered in                                                             |
+| `wire`, `versions`                    | The A2A parts and messages the kit reads and writes, the A2UI part and its stamp, the press read by content, and the card's A2UI entry                                                                   |
 | `card_signing`                        | Optional: the card's signing key, its signer and its key set                                                                                                                                             |
 | `executor_llm`                        | Streams the model's A2UI as it's written, validates it against the catalog at the end, sends what the stream held back, and retries                                                                      |
 | `executor_deterministic`, `responses` | Deterministic mode: canned A2UI per action or question, from the app's fixtures, titled as recorded                                                                                                      |

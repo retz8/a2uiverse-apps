@@ -20,7 +20,7 @@ describe('ActionListGroupHeadingApi.schema', () => {
 
   it('accepts a data-binding for auxiliaryText (DynamicString)', () => {
     expect(
-      ActionListGroupHeadingApi.schema.safeParse({auxiliaryText: {path: '/text'}}).success,
+      ActionListGroupHeadingApi.schema.safeParse({auxiliaryText: {'@path': '/text'}}).success,
     ).toBe(true);
   });
 

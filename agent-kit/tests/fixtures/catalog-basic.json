@@ -1,133 +1,95 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.test/a2uiverse-kit/basic/catalog.json",
-  "catalogId": "https://example.test/a2uiverse-kit/basic/catalog.json",
+  "protocolVersion": "1.0",
   "title": "Kit test catalog (basic kind)",
-  "description": "Minimal allOf-composed catalog mirroring the themed basic catalog's shape: every component $refs ComponentCommon (id REQUIRED) and composes its properties through allOf branches.",
+  "description": "Minimal catalog mirroring the v1 basic catalog's shape: each component's properties written directly, with `weight`, and the checkable Button composed through allOf over Checkable.",
+  "catalogId": "https://example.test/a2uiverse-kit/basic/catalog.json",
   "components": {
     "Column": {
       "type": "object",
-      "allOf": [
-        {
-          "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentCommon"
+      "description": "A layout component that arranges its children vertically.",
+      "properties": {
+        "component": {
+          "const": "Column"
         },
-        {
-          "$ref": "#/$defs/CatalogComponentCommon"
+        "children": {
+          "description": "Defines the children. Use an array of strings for a fixed set of children, or a template object to generate children from a data list.",
+          "$ref": "common_types.json#/$defs/ChildList"
         },
-        {
-          "type": "object",
-          "description": "A layout component that arranges its children vertically.",
-          "properties": {
-            "component": {
-              "const": "Column"
-            },
-            "children": {
-              "description": "Defines the children. Use an array of strings for a fixed set of children, or a template object to generate children from a data list.",
-              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ChildList"
-            },
-            "align": {
-              "type": "string",
-              "description": "Alignment of children along the cross axis.",
-              "enum": ["center", "end", "start", "stretch"],
-              "default": "stretch"
-            }
-          },
-          "required": ["component", "children"]
+        "align": {
+          "type": "string",
+          "description": "Alignment of children along the cross axis.",
+          "enum": ["center", "end", "start", "stretch"],
+          "default": "stretch"
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
         }
-      ],
-      "unevaluatedProperties": false
+      },
+      "required": ["component", "children"]
     },
     "Text": {
       "type": "object",
-      "allOf": [
-        {
-          "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentCommon"
+      "properties": {
+        "component": {
+          "const": "Text"
         },
-        {
-          "$ref": "#/$defs/CatalogComponentCommon"
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The text content to display."
         },
-        {
-          "type": "object",
-          "properties": {
-            "component": {
-              "const": "Text"
-            },
-            "text": {
-              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
-              "description": "The text content to display."
-            },
-            "variant": {
-              "type": "string",
-              "description": "A hint for the base text style.",
-              "enum": ["h1", "caption", "body"],
-              "default": "body"
-            }
-          },
-          "required": ["component", "text"]
+        "variant": {
+          "type": "string",
+          "description": "A hint for the base text style.",
+          "enum": ["caption", "body"],
+          "default": "body"
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
         }
-      ],
-      "unevaluatedProperties": false
+      },
+      "required": ["component", "text"]
     },
     "Icon": {
       "type": "object",
-      "allOf": [
-        {
-          "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentCommon"
+      "properties": {
+        "component": {
+          "const": "Icon"
         },
-        {
-          "$ref": "#/$defs/CatalogComponentCommon"
+        "name": {
+          "type": "string",
+          "description": "The name of the icon to display.",
+          "enum": ["mail", "alert", "check"]
         },
-        {
-          "type": "object",
-          "properties": {
-            "component": {
-              "const": "Icon"
-            },
-            "name": {
-              "type": "string",
-              "description": "The name of the icon to display.",
-              "enum": ["mail", "alert", "check"]
-            }
-          },
-          "required": ["component", "name"]
+        "weight": {
+          "$ref": "#/$defs/Weight"
         }
-      ],
-      "unevaluatedProperties": false
+      },
+      "required": ["component", "name"]
     },
     "Card": {
       "type": "object",
-      "allOf": [
-        {
-          "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentCommon"
+      "description": "A card holding a single child component.",
+      "properties": {
+        "component": {
+          "const": "Card"
         },
-        {
-          "$ref": "#/$defs/CatalogComponentCommon"
+        "child": {
+          "$ref": "common_types.json#/$defs/ComponentId",
+          "description": "The ID of the single child component rendered inside the card."
         },
-        {
-          "type": "object",
-          "description": "A card holding a single child component.",
-          "properties": {
-            "component": {
-              "const": "Card"
-            },
-            "child": {
-              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentId",
-              "description": "The ID of the single child component rendered inside the card."
-            }
-          },
-          "required": ["component", "child"]
+        "weight": {
+          "$ref": "#/$defs/Weight"
         }
-      ],
-      "unevaluatedProperties": false
+      },
+      "required": ["component", "child"]
     },
     "Button": {
       "type": "object",
       "allOf": [
         {
-          "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentCommon"
-        },
-        {
-          "$ref": "#/$defs/CatalogComponentCommon"
+          "$ref": "common_types.json#/$defs/Checkable"
         },
         {
           "type": "object",
@@ -137,26 +99,29 @@
               "const": "Button"
             },
             "child": {
-              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentId",
+              "$ref": "common_types.json#/$defs/ComponentId",
               "description": "The ID of the button's label component."
             },
             "action": {
-              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/Action",
+              "$ref": "common_types.json#/$defs/Action",
               "description": "The action performed when the button is activated."
+            },
+            "weight": {
+              "$ref": "#/$defs/Weight"
             }
           },
           "required": ["component", "child"]
         }
-      ],
-      "unevaluatedProperties": false
+      ]
     }
   },
   "functions": {
     "required": {
       "type": "object",
       "description": "Checks that the value is not null, undefined, or empty.",
+      "returnType": "validationResult",
       "properties": {
-        "call": {
+        "@call": {
           "const": "required"
         },
         "args": {
@@ -167,26 +132,13 @@
             }
           },
           "required": ["value"],
-          "additionalProperties": false
-        },
-        "returnType": {
-          "const": "boolean"
+          "unevaluatedProperties": false
         }
       },
-      "required": ["call", "args"],
-      "unevaluatedProperties": false
+      "required": ["@call", "args"]
     }
   },
   "$defs": {
-    "CatalogComponentCommon": {
-      "type": "object",
-      "properties": {
-        "weight": {
-          "type": "number",
-          "description": "The relative weight of this component within a Column."
-        }
-      }
-    },
     "anyComponent": {
       "oneOf": [
         {
@@ -212,6 +164,10 @@
           "$ref": "#/functions/required"
         }
       ]
+    },
+    "Weight": {
+      "type": "number",
+      "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column."
     }
   }
 }

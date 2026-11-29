@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest';
-import type {DataContext} from '@a2ui/web_core/v0_9';
+import type {DataContext} from '@a2ui/web_core/v1_0';
 import {countSelected} from './count-selected.js';
 
 describe('countSelected function', () => {

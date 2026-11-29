@@ -1,5 +1,7 @@
 """Prompt-assembly mechanics: slot mapping, join order, and the examples splice."""
 
+import pytest
+
 from a2ui_agent_kit.knowledge import load_brand_guidance, load_domain_knowledge
 from a2ui_agent_kit.prompt import (
     _EXAMPLES_HEADER,
@@ -66,3 +68,20 @@ def test_a_time_is_the_persons_where_a_tool_gives_it_and_never_converted(any_con
     assert PROPOSALS + "\n\n" + TIMES + "\n\n" + any_config.workflow_descriptions[0] in prompt
     for words in ("the person's", "every call", "Never convert", "raw timestamp", "None"):
         assert words in TIMES
+
+
+@pytest.mark.parametrize(
+    ("message", "shown"),
+    [
+        ("createSurface", True),
+        ("updateComponents", True),
+        ("updateDataModel", True),
+        ("deleteSurface", True),
+        ("callRendererFunction", False),
+        ("agentFunctionResponse", False),
+    ],
+)
+def test_the_model_is_shown_four_messages(any_config, message, shown):
+    # The protocol's schema block holds the four messages the model may send, and none of
+    # v1.0's others (a2uiverse task-21.16 decision 5).
+    assert (message in build_system_prompt(any_config)) is shown

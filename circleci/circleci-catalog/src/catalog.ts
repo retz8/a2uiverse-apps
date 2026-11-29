@@ -1,5 +1,6 @@
-import {BASIC_FUNCTIONS, Catalog} from '@a2ui/web_core/v0_9';
-import type {ReactCatalogComponent} from '@a2ui/react/v0_9';
+import {Catalog} from '@a2ui/web_core/v1_0';
+import {BASIC_FUNCTIONS} from '@a2ui/web_core/catalogs/basic/v1';
+import type {ReactCatalogComponent} from '@a2ui/react';
 import {CATALOG_ID, CATALOG_PROTOCOL_VERSION} from './catalog-id.js';
 import {COMPONENTS} from './components/index.js';
 

@@ -305,7 +305,11 @@ def write_fixture(
     fixture_dir: Path, spec: Turn, session: dict, turn: dict, model: str, chained_from: str | None
 ) -> Path:
     """`model` is the driver's `--model`; a turn the agent stamped with its own model and
-    effort names them instead, the agent's word over the operator's (task-17.3 decision 5)."""
+    effort names them instead, the agent's word over the operator's (task-17.3 decision 5).
+
+    A converted beat also carries `convertedFrom`, the versions it was converted from, which
+    the converter writes and a fresh recording never does (a2uiverse task-21.11 decision 15).
+    """
     fixture_dir.mkdir(parents=True, exist_ok=True)
     name = f"beat-{spec.beat}-{spec.slug}"
     fixture = {

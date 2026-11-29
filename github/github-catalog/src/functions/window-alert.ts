@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {createFunctionImplementation} from '@a2ui/web_core/v0_9';
+import {createFunctionImplementation} from '@a2ui/web_core/v1_0';
 
 /**
  * A local client-side effect function wrapping `window.alert`. A second general-purpose effect

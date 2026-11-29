@@ -10,7 +10,7 @@ describe('NavListItemApi.schema', () => {
     const result = NavListItemApi.schema.safeParse({
       children: ['label', 'lv'],
       href: '#/dashboard',
-      'aria-current': 'page',
+      ariaCurrent: 'page',
       defaultOpen: true,
       inactiveText: 'Available once initialized',
     });
@@ -22,14 +22,14 @@ describe('NavListItemApi.schema', () => {
   });
 
   it('rejects out-of-enum aria-current', () => {
-    expect(NavListItemApi.schema.safeParse({'aria-current': 'active'}).success).toBe(false);
+    expect(NavListItemApi.schema.safeParse({ariaCurrent: 'active'}).success).toBe(false);
   });
 
   it('accepts a data-binding for href (DynamicString)', () => {
-    expect(NavListItemApi.schema.safeParse({href: {path: '/href'}}).success).toBe(true);
+    expect(NavListItemApi.schema.safeParse({href: {'@path': '/href'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for inactiveText (DynamicString)', () => {
-    expect(NavListItemApi.schema.safeParse({inactiveText: {path: '/why'}}).success).toBe(true);
+    expect(NavListItemApi.schema.safeParse({inactiveText: {'@path': '/why'}}).success).toBe(true);
   });
 });

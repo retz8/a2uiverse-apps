@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /** A label's name in a small tinted tag, set beside what it labels. Not interactive. */
 export const TagApi = {

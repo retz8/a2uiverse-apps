@@ -1,6 +1,6 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "draft-19829cbece7facf1",
       "value": {
@@ -10,7 +10,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "draft-19829cbece7facf1",
       "path": "/",
@@ -22,12 +22,12 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
           "id": "root",
-          "component": "Surface",
+          "component": "SurfaceContainer",
           "child": "body",
           "container": "lowest",
           "shape": "large",
@@ -38,15 +38,15 @@
           "id": "body",
           "component": "Stack",
           "children": [
-            "title-bar",
+            "title_bar",
             "fields",
             "actions"
           ],
           "gap": "none"
         },
         {
-          "id": "title-bar",
-          "component": "Surface",
+          "id": "title_bar",
+          "component": "SurfaceContainer",
           "child": "heading",
           "container": "high",
           "shape": "none",
@@ -62,37 +62,37 @@
           "id": "fields",
           "component": "Stack",
           "children": [
-            "to-field",
-            "subject-field",
-            "body-field"
+            "to_field",
+            "subject_field",
+            "body_field"
           ],
           "gap": "none",
           "padding": "md"
         },
         {
-          "id": "to-field",
+          "id": "to_field",
           "component": "TextField",
           "label": "To",
           "value": {
-            "path": "/to"
+            "@path": "/to"
           },
           "variant": "plain"
         },
         {
-          "id": "subject-field",
+          "id": "subject_field",
           "component": "TextField",
           "label": "Subject",
           "value": {
-            "path": "/subject"
+            "@path": "/subject"
           },
           "variant": "plain"
         },
         {
-          "id": "body-field",
+          "id": "body_field",
           "component": "TextField",
           "label": "Message",
           "value": {
-            "path": "/body"
+            "@path": "/body"
           },
           "variant": "plain",
           "multiline": true

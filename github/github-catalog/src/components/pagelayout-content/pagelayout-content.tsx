@@ -1,6 +1,6 @@
 import type {ElementType, ReactNode} from 'react';
 import {PageLayout as PrimerPageLayout} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {PageLayoutContentApi} from './pagelayout-content.schema.js';
 import {renderChildList} from '../../shared/child-list.js';
 

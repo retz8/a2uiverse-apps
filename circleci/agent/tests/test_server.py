@@ -4,7 +4,7 @@ from starlette.testclient import TestClient
 
 from a2ui_agent_kit.catalog import catalog_context
 from a2ui_agent_kit.server import CORS_ORIGIN_REGEX, build_agent_card, build_app
-from a2ui_agent_kit.versions import EXTENSION_URIS
+from a2ui_agent_kit.versions import A2UI_EXTENSION_URI
 
 from app.config import CONFIG
 
@@ -26,14 +26,12 @@ def test_cors_regex_allows_localhost_and_devtunnel_but_not_arbitrary():
 
 
 def test_agent_card_advertises_streaming_and_the_a2ui_extension():
-    # Both versions, as `a2ui_versions` in app/config.py names them: one entry per version, oldest
-    # first, each naming the catalog flat.
+    # One entry, for v1.0, naming the catalog flat.
     card = build_agent_card(CONFIG, "http://localhost:11004")
     assert card.capabilities.streaming is True
     params = {"supportedCatalogIds": catalog_context(CONFIG).supported_catalog_ids()}
     assert [(ext.uri, ext.params) for ext in card.capabilities.extensions] == [
-        (EXTENSION_URIS["v0.9"], params),
-        (EXTENSION_URIS["v0.9.1"], params),
+        (A2UI_EXTENSION_URI, params),
     ]
 
 

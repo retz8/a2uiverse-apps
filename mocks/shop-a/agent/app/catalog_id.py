@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 _CATALOG_PATH = (
-    Path(__file__).resolve().parents[2] / "shop-a-catalog" / "catalogs" / "v0.9.1" / "catalog.json"
+    Path(__file__).resolve().parents[2] / "shop-a-catalog" / "catalogs" / "v1.0" / "catalog.json"
 )
 
 

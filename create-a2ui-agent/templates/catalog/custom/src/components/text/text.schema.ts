@@ -1,9 +1,9 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of the seed `Text` component, props-only. Mirrors
- * `catalogs/v0.9.1/catalog.json` — the parity test keeps the two in lockstep.
+ * `catalogs/v1.0/catalog.json` — the parity test keeps the two in lockstep.
  *
  * - `text` is bound runtime state, so it composes `DynamicString`.
  * - `variant` is fixed configuration, so it stays a plain enum.

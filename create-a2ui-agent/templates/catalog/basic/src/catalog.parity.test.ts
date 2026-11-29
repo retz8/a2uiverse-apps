@@ -4,42 +4,68 @@ import {expect, test} from 'vitest';
 import {CATALOG} from './catalog';
 import {CATALOG_ID} from './catalog-id';
 
-// Path from the package root (vitest's cwd); import.meta.url is http-scheme under jsdom.
-const schema = JSON.parse(readFileSync('catalogs/v0.9.1/catalog.json', 'utf8')) as {
+type Document = {
   $id: string;
   catalogId: string;
+  protocolVersion: string;
   components: Record<string, unknown>;
   functions: Record<string, unknown>;
+  $defs: Record<string, unknown>;
 };
 
+// Paths from the package root (vitest's cwd); import.meta.url is http-scheme under jsdom.
+const schema = JSON.parse(readFileSync('catalogs/v1.0/catalog.json', 'utf8')) as Document;
+
+/** The v1 basic catalog document the pinned `@a2ui/web_core` ships. */
+const published = JSON.parse(
+  readFileSync('node_modules/@a2ui/web_core/src/v1_0/schemas/catalogs/basic/catalog.json', 'utf8'),
+) as Document;
+
 /**
- * This assertion is also the upstream-drift detector: the runtime catalog is built from the
- * pinned `@a2ui/web_core`'s basic catalog, while the schema is a checked-in copy of upstream's.
- * A mismatch almost always means the pin moved and `catalogs/v0.9.1/catalog.json` needs
- * refreshing from upstream's `specification/v0_9/catalogs/basic/catalog.json`.
+ * This assertion is also the upstream-drift detector: the document is a checked-in copy of the
+ * pinned `@a2ui/web_core`'s v1 basic catalog document. A mismatch almost always means the pin
+ * moved and `catalogs/v1.0/catalog.json` needs refreshing from it.
  */
 const DRIFT_HINT =
-  'component sets differ: the pinned @a2ui/web_core basic catalog and the checked-in ' +
-  'catalog.json disagree. Refresh catalog.json from upstream and re-apply the identity ' +
-  'fields ($id, catalogId, title, description).';
+  'the pinned @a2ui/web_core v1 basic catalog and the checked-in catalog.json disagree. ' +
+  'Copy its components, functions and $defs into catalog.json again.';
 
 test('catalog id matches the schema', () => {
   expect(CATALOG.id).toBe(CATALOG_ID);
   expect(schema.$id).toBe(CATALOG_ID);
   expect(schema.catalogId).toBe(CATALOG_ID);
+  expect(schema.protocolVersion).toBe('1.0');
 });
 
-test('every schema component has an implementation and vice versa', () => {
-  expect([...CATALOG.components.keys()].sort(), DRIFT_HINT).toEqual(
-    Object.keys(schema.components).sort(),
+test('the document’s components, functions and $defs are the published v1 basic catalog’s', () => {
+  for (const block of ['components', 'functions', '$defs'] as const) {
+    expect(schema[block], `${block}: ${DRIFT_HINT}`).toEqual(published[block]);
+  }
+});
+
+test('the document’s own fields are its identity and its protocol version', () => {
+  expect(Object.keys(schema).sort()).toEqual(
+    [
+      '$schema',
+      '$id',
+      'protocolVersion',
+      'title',
+      'description',
+      'catalogId',
+      'components',
+      'functions',
+      '$defs',
+    ].sort(),
   );
 });
 
-test('every schema function has an implementation', () => {
-  // Subset, not equality: the upstream implementation ships arithmetic beyond its own
-  // v0_9_1 schema. Those stay undeclared until a surface needs them.
-  const implemented = new Set(CATALOG.functions.keys());
-  for (const name of Object.keys(schema.functions)) {
-    expect(implemented.has(name), `function ${name} declared but not implemented`).toBe(true);
-  }
+test('every schema component has an implementation and vice versa', () => {
+  expect([...CATALOG.components.keys()].sort()).toEqual(Object.keys(schema.components).sort());
+});
+
+test('every schema function has an implementation and vice versa', () => {
+  // Less the system functions (`@index`), which no catalog document declares.
+  expect([...CATALOG.functions.keys()].filter(name => !name.startsWith('@')).sort()).toEqual(
+    Object.keys(schema.functions).sort(),
+  );
 });

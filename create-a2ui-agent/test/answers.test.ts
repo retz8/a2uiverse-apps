@@ -70,7 +70,7 @@ describe('repository URL', () => {
 
   it('builds the catalog id as a repo-path URL on main', () => {
     expect(catalogIdUrl('https://github.com/o/r', 'acme/acme-catalog')).toBe(
-      'https://github.com/o/r/blob/main/acme/acme-catalog/catalogs/v0.9.1/catalog.json',
+      'https://github.com/o/r/blob/main/acme/acme-catalog/catalogs/v1.0/catalog.json',
     );
     // Windows separators in the directory never reach the URL.
     expect(catalogIdUrl('https://github.com/o/r', 'acme\\acme-catalog')).toContain(

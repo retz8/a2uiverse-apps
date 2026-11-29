@@ -2,9 +2,9 @@
 each turn is painted in (a2uiverse task-15.7).
 
 A2UI's catalog negotiation is the whole mechanism: the card lists the ids the agent paints
-in, the client lists the ids it renders on every message, and each surface's id is chosen at
+in, the renderer lists the ids it renders on every message, and each surface's id is chosen at
 its creation, locked for its life. A breaking catalog change is a new id; an agent holding
-both prefers the new one where the client renders it, and a client still on the old one
+both prefers the new one where the renderer renders it, and a renderer still on the old one
 keeps matching the old (upstream `docs/public/concepts/catalogs.md`, "Handling Migrations").
 """
 
@@ -12,17 +12,18 @@ from __future__ import annotations
 
 import contextvars
 import functools
+import logging
 from typing import NamedTuple
 
-from a2ui.constants import A2UI_CLIENT_CAPABILITIES_KEY
+from a2ui.core import A2uiCatalogError
+from a2ui.utils.renderer_capabilities import read_renderer_capabilities
 
 from a2ui_agent_kit.catalog import CatalogContext, catalog_context
 from a2ui_agent_kit.config import AgentAppConfig, CatalogLine
-from a2ui_agent_kit.versions import A2UI_VERSIONS
+from a2ui_agent_kit.versions import A2UI_VERSION, SUPPORTED_CATALOG_IDS_KEY
 from a2ui_agent_kit.wire import message_metadata
 
-# The capabilities' field naming the ids a client renders; the SDK holds no constant for it.
-SUPPORTED_CATALOG_IDS_KEY = "supportedCatalogIds"
+logger = logging.getLogger(__name__)
 
 
 class Turn(NamedTuple):
@@ -59,7 +60,7 @@ class CatalogLines:
                 f"the old catalog line names {self.catalog_id(self.old)}, the current line's "
                 "own id: a breaking catalog change is a new catalog id"
             )
-        # A client that renders neither id gets no UI, as upstream's negotiation has it.
+        # A renderer that renders neither id gets no UI, as upstream's negotiation has it.
         self.not_shown_text = f"{config.name} has changed and can't show this here."
 
     def lines(self) -> list[CatalogLine]:
@@ -78,10 +79,10 @@ class CatalogLines:
     def choose(
         self, advertised: list[str] | None, pressed_catalog_id: str | None = None
     ) -> Turn | None:
-        """The line a turn is painted in; None when the client renders neither id.
+        """The line a turn is painted in; None when the renderer renders neither id.
 
         `pressed_catalog_id` is the id of the surface an action came from, when the kit
-        knows it: the turn is written whole in it, while a line holds it and the client
+        knows it: the turn is written whole in it, while a line holds it and the renderer
         renders it; otherwise the newest advertised line answers it as a fresh surface. A
         text request, or an action on a surface the kit does not know, takes the newest
         advertised line, a change in place allowed.
@@ -110,31 +111,22 @@ def catalog_lines(config: AgentAppConfig) -> CatalogLines:
     return CatalogLines(config)
 
 
-def advertised_catalog_ids(message, version: str) -> list[str] | None:
-    """The catalog ids the client renders, from its `a2uiClientCapabilities`; None when it
-    sent none.
+def advertised_catalog_ids(message) -> list[str] | None:
+    """The catalog ids the renderer renders, from its `a2uiRendererCapabilities`, read by
+    `a2ui-agent-sdk`'s `read_renderer_capabilities` for `"1.0"`; None when it sent none
+    (a2uiverse task-21.16 decision 3).
 
-    A client keys its capabilities by the protocol version — the hub writes each version's
-    set under its key — or writes them flat, as upstream's guide shows (a2uiverse SPEC §14).
-    The ids are read under `version`, the one the request is answered in, first, then under
-    the other version's key, then flat (a2uiverse task-19.4).
+    Capabilities the reader refuses are read as none sent, with a warning naming what the
+    reader said: the turn paints in the app's current catalog (decision 4).
     """
-    capabilities = message_metadata(message).get(A2UI_CLIENT_CAPABILITIES_KEY)
-    if not isinstance(capabilities, dict):
+    try:
+        capabilities = read_renderer_capabilities(message_metadata(message), A2UI_VERSION)
+    except A2uiCatalogError as err:
+        logger.warning("the renderer's capabilities are read as none sent: %s", err)
         return None
-    keys = (version, *(other for other in A2UI_VERSIONS if other != version))
-    capabilities = next(
-        (
-            scoped
-            for scoped in (*(capabilities.get(key) for key in keys), capabilities)
-            if isinstance(scoped, dict) and SUPPORTED_CATALOG_IDS_KEY in scoped
-        ),
-        {},
-    )
-    ids = capabilities.get(SUPPORTED_CATALOG_IDS_KEY)
-    if not isinstance(ids, list):
+    if capabilities is None:
         return None
-    return [catalog_id for catalog_id in ids if isinstance(catalog_id, str)]
+    return list(capabilities[A2UI_VERSION][SUPPORTED_CATALOG_IDS_KEY])
 
 
 # The line the running turn is painted in, read by the model's instruction: one agent, one

@@ -3,8 +3,8 @@
  * Provider, so a test exercises the binder, the schemas and the templates, not a view alone.
  */
 import {render, type RenderResult} from '@testing-library/react';
-import {A2uiSurface, type ReactCatalogComponent} from '@a2ui/react/v0_9';
-import {MessageProcessor, type A2uiClientAction} from '@a2ui/web_core/v0_9';
+import {A2uiSurface, type ReactCatalogComponent} from '@a2ui/react';
+import {MessageProcessor, type ActionPayload} from '@a2ui/web_core/v1_0';
 import {CATALOG} from '../catalog.js';
 import {CATALOG_ID} from '../catalog-id.js';
 import {Provider} from '../provider.js';
@@ -15,20 +15,20 @@ export const SURFACE_ID = 'test';
 
 export function renderTree(
   components: TreeComponent[],
-  options: {data?: Record<string, unknown>; onAction?: (action: A2uiClientAction) => void} = {},
+  options: {data?: Record<string, unknown>; onAction?: (action: ActionPayload) => void} = {},
 ): RenderResult {
   const processor = new MessageProcessor<ReactCatalogComponent>([CATALOG], options.onAction);
   processor.processMessages([
-    {version: 'v0.9', createSurface: {surfaceId: SURFACE_ID, catalogId: CATALOG_ID}},
+    {version: '1.0', createSurface: {surfaceId: SURFACE_ID, catalogId: CATALOG_ID}},
     ...(options.data
       ? [
           {
-            version: 'v0.9',
+            version: '1.0',
             updateDataModel: {surfaceId: SURFACE_ID, path: '/', value: options.data},
           },
         ]
       : []),
-    {version: 'v0.9', updateComponents: {surfaceId: SURFACE_ID, components}},
+    {version: '1.0', updateComponents: {surfaceId: SURFACE_ID, components}},
   ] as never);
   const surface = processor.model.surfacesMap.get(SURFACE_ID);
   if (!surface) throw new Error('surface was not created');

@@ -11,7 +11,7 @@ describe('SegmentedControlApi.schema', () => {
       SegmentedControlApi.schema.safeParse({
         children: ['s0', 's1', 's2'],
         selectedIndex: 1,
-        action: {functionCall: {call: 'consoleLog', args: {message: 'changed'}}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'changed'}}},
         fullWidth: true,
         size: 'small',
         variant: {narrow: 'hideLabels', regular: 'default'},
@@ -33,13 +33,13 @@ describe('SegmentedControlApi.schema', () => {
   it('accepts an event action carrying a bound context', () => {
     expect(
       SegmentedControlApi.schema.safeParse({
-        action: {event: {name: 'change', context: {selectedIndex: {path: '/view'}}}},
+        action: {event: {name: 'change', context: {selectedIndex: {'@path': '/view'}}}},
       }).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for selectedIndex (DynamicNumber)', () => {
-    expect(SegmentedControlApi.schema.safeParse({selectedIndex: {path: '/view'}}).success).toBe(
+    expect(SegmentedControlApi.schema.safeParse({selectedIndex: {'@path': '/view'}}).success).toBe(
       true,
     );
   });

@@ -1,6 +1,6 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "propose-event",
       "value": {
@@ -9,16 +9,16 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "propose-event",
       "value": {
-        "when": "Thursday, 14:00 \u2013 14:30 UTC"
+        "when": "Thursday, 14:00 – 14:30 UTC"
       }
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "propose-event",
       "value": {
@@ -28,25 +28,25 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "propose-event",
       "path": "/",
       "value": {
         "summary": "Design team sync",
-        "when": "Thursday, 14:00 \u2013 14:30 UTC",
+        "when": "Thursday, 14:00 – 14:30 UTC",
         "guests": "Alex Bergman, Mei Silva",
         "notice": "Guests will not be notified automatically; you will need to tell them."
       }
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
           "id": "root",
-          "component": "Surface",
+          "component": "SurfaceContainer",
           "child": "body",
           "container": "high",
           "shape": "extraLarge",
@@ -57,18 +57,18 @@
           "id": "body",
           "component": "Stack",
           "children": [
-            "title-field",
+            "title_field",
             "details",
             "actions"
           ],
           "gap": "md"
         },
         {
-          "id": "title-field",
+          "id": "title_field",
           "component": "TextField",
           "label": "Title",
           "value": {
-            "path": "/summary"
+            "@path": "/summary"
           },
           "placeholder": "Add title",
           "variant": "plain",
@@ -78,21 +78,21 @@
           "id": "details",
           "component": "List",
           "children": [
-            "when-row",
-            "guests-row",
-            "notice-row"
+            "when_row",
+            "guests_row",
+            "notice_row"
           ]
         },
         {
-          "id": "when-row",
+          "id": "when_row",
           "component": "ListItem",
           "headline": "when",
           "leading": [
-            "when-icon"
+            "when_icon"
           ]
         },
         {
-          "id": "when-icon",
+          "id": "when_icon",
           "component": "Icon",
           "name": "schedule"
         },
@@ -100,19 +100,19 @@
           "id": "when",
           "component": "Text",
           "text": {
-            "path": "/when"
+            "@path": "/when"
           }
         },
         {
-          "id": "guests-row",
+          "id": "guests_row",
           "component": "ListItem",
           "headline": "guests",
           "leading": [
-            "guests-icon"
+            "guests_icon"
           ]
         },
         {
-          "id": "guests-icon",
+          "id": "guests_icon",
           "component": "Icon",
           "name": "group"
         },
@@ -120,19 +120,19 @@
           "id": "guests",
           "component": "Text",
           "text": {
-            "path": "/guests"
+            "@path": "/guests"
           }
         },
         {
-          "id": "notice-row",
+          "id": "notice_row",
           "component": "ListItem",
           "headline": "notice",
           "leading": [
-            "notice-icon"
+            "notice_icon"
           ]
         },
         {
-          "id": "notice-icon",
+          "id": "notice_icon",
           "component": "Icon",
           "name": "info"
         },
@@ -140,7 +140,7 @@
           "id": "notice",
           "component": "Text",
           "text": {
-            "path": "/notice"
+            "@path": "/notice"
           },
           "variant": "bodySmall",
           "color": "onSurfaceVariant"

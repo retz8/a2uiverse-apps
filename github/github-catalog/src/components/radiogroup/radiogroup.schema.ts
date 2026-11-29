@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer `RadioGroup` (the root of the compound family, 6.49),
@@ -25,9 +25,10 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * - `required` -> fixed authoring-time config (`z.boolean()`), matching the sibling
  *   `FormControl.required`: whether a selection must be made before the containing form can be
  *   submitted.
- * - `aria-labelledby` -> literal idref `z.string()`: the external-label escape hatch, used only when
- *   the group is labeled by something other than its own `RadioGroup.Label` (the label<->group
- *   association is otherwise automatic via `<fieldset>`/`<legend>` + context).
+ * - `ariaLabelledBy` (Primer's `aria-labelledby`) -> literal idref `z.string()`: the external-label
+ *   escape hatch, used only when the group is labeled by something other than its own
+ *   `RadioGroup.Label` (the label<->group association is otherwise automatic via
+ *   `<fieldset>`/`<legend>` + context).
  *
  * Dropped/deferred: `id` (framework-owned envelope field consumed as the component's identity, so it
  * can never reach the props object, per `catalog.parity.test.ts`); `data-component` (Primer identity
@@ -44,7 +45,7 @@ export const RadioGroupApi = {
       action: CommonSchemas.Action.optional(),
       disabled: CommonSchemas.DynamicBoolean.optional(),
       required: z.boolean().optional(),
-      'aria-labelledby': z.string().optional(),
+      ariaLabelledBy: z.string().optional(),
     })
     .strict(),
 } as const;

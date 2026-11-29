@@ -12,7 +12,7 @@ describe('UnderlineNavItemApi.schema', () => {
         text: 'Issues',
         action: {event: {name: 'select', context: {tab: 'issues'}}},
         href: '#/issues',
-        'aria-current': 'page',
+        ariaCurrent: 'page',
         leadingVisual: 'glyph',
         counter: '12',
       }).success,
@@ -23,7 +23,7 @@ describe('UnderlineNavItemApi.schema', () => {
     expect(
       UnderlineNavItemApi.schema.safeParse({
         text: 'Run local',
-        action: {functionCall: {call: 'consoleLog', args: {message: 'hi'}, returnType: 'void'}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}, returnType: 'void'}},
       }).success,
     ).toBe(true);
   });
@@ -34,7 +34,7 @@ describe('UnderlineNavItemApi.schema', () => {
 
   it('rejects an out-of-enum aria-current', () => {
     expect(
-      UnderlineNavItemApi.schema.safeParse({text: 'Code', 'aria-current': 'active'}).success,
+      UnderlineNavItemApi.schema.safeParse({text: 'Code', ariaCurrent: 'active'}).success,
     ).toBe(false);
   });
 
@@ -43,12 +43,12 @@ describe('UnderlineNavItemApi.schema', () => {
   });
 
   it('accepts a path-bound text (DynamicString)', () => {
-    expect(UnderlineNavItemApi.schema.safeParse({text: {path: '/label'}}).success).toBe(true);
+    expect(UnderlineNavItemApi.schema.safeParse({text: {'@path': '/label'}}).success).toBe(true);
   });
 
   it('accepts a path-bound counter (DynamicString)', () => {
     expect(
-      UnderlineNavItemApi.schema.safeParse({text: 'Issues', counter: {path: '/count'}}).success,
+      UnderlineNavItemApi.schema.safeParse({text: 'Issues', counter: {'@path': '/count'}}).success,
     ).toBe(true);
   });
 });

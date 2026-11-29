@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of one `SelectPanel.Item` — a single selectable row in a
@@ -36,7 +36,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  * `.strict()` forbids any prop outside this surface.
  */
 export const SelectPanelItemApi = {
-  name: 'SelectPanel.Item',
+  name: 'SelectPanelItem',
   schema: z
     .object({
       text: CommonSchemas.DynamicString,

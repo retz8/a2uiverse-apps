@@ -18,7 +18,7 @@ describe('ButtonApi.schema', () => {
     expect(
       ButtonApi.schema.safeParse({
         child: 'l',
-        action: {functionCall: {call: 'consoleLog', args: {message: 'hi'}}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}}},
       }).success,
     ).toBe(true);
   });
@@ -77,7 +77,7 @@ describe('ButtonApi.schema', () => {
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
     expect(
-      ButtonApi.schema.safeParse({child: 'l', action, disabled: {path: '/canSubmit'}}).success,
+      ButtonApi.schema.safeParse({child: 'l', action, disabled: {'@path': '/canSubmit'}}).success,
     ).toBe(true);
   });
 

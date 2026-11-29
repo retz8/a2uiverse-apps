@@ -32,6 +32,6 @@ describe('HeadingApi.schema', () => {
   });
 
   it('accepts a data-binding for text (DynamicString)', () => {
-    expect(HeadingApi.schema.safeParse({text: {path: '/title'}}).success).toBe(true);
+    expect(HeadingApi.schema.safeParse({text: {'@path': '/title'}}).success).toBe(true);
   });
 });

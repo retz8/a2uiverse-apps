@@ -22,7 +22,7 @@ from a2a.server.events import EventQueue
 from a2a.types import Message, Role, TaskStatusUpdateEvent
 
 from a2ui_agent_kit.sign_in import SignedInAccount, SignIn, bind_account, unbind_account
-from a2ui_agent_kit.versions import FIXTURE_VERSION, a2ui_messages
+from a2ui_agent_kit.versions import A2UI_VERSION, a2ui_messages
 from a2ui_agent_kit.wire import data_part, text_part
 
 
@@ -30,7 +30,7 @@ def _incoming_message(action: dict) -> Message:
     return Message(
         message_id="test-msg",
         role=Role.ROLE_USER,
-        parts=[data_part({"version": FIXTURE_VERSION, "action": action})],
+        parts=[data_part({"version": A2UI_VERSION, "action": action})],
     )
 
 
@@ -50,7 +50,6 @@ async def _run(executor: AgentExecutor, message: Message) -> list[dict]:
     context.current_task = None
     context.task_id = "test-task"
     context.context_id = "test-context"
-    context.requested_extensions = set()
 
     queue = MagicMock(spec=EventQueue)
     queue.enqueue_event = AsyncMock()
@@ -168,7 +167,7 @@ class SignedInAgent:
 
     async def send_action(self, name: str, token: str | None, context: dict | None = None):
         action = {"name": name, "surfaceId": "s", "context": context or {}}
-        data = {"data": {"version": FIXTURE_VERSION, "action": action}}
+        data = {"data": {"version": A2UI_VERSION, "action": action}}
         return await self.send(data, {"Authorization": f"Bearer {token}"} if token else {})
 
     async def send_text(self, text: str, token: str | None):

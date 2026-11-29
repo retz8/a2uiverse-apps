@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 import {useRef} from 'react';
 import {PageHeader as PrimerPageHeader} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {PageHeaderNavigationApi} from './pageheader-navigation.schema.js';
 import {renderChildList} from '../../shared/child-list.js';
 import type {Responsive} from '../../shared/pageheader-root.js';
@@ -58,8 +58,8 @@ export const PageHeaderNavigationComponent = createComponentImplementation(
   ({props, buildChild}) => (
     <PageHeaderNavigationView
       as={props.as}
-      ariaLabel={props['aria-label']}
-      ariaLabelledby={props['aria-labelledby']}
+      ariaLabel={props.ariaLabel}
+      ariaLabelledby={props.ariaLabelledBy}
       hidden={props.hidden}
     >
       {renderChildList(props.children, buildChild)}

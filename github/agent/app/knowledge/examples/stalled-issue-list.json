@@ -3,15 +3,15 @@
   "intent": "Which issues on a2ui-project/a2ui look like they're stalled waiting on someone?",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "createSurface": {
         "surfaceId": "stalled-issues-list",
-        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
         "sendDataModel": true
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateComponents": {
         "surfaceId": "stalled-issues-list",
         "components": [
@@ -29,31 +29,31 @@
           {
             "id": "ph",
             "component": "PageHeader",
-            "aria-label": "Stalled issues header",
+            "ariaLabel": "Stalled issues header",
             "children": [
-              "ph-ta",
-              "ph-desc"
+              "ph_ta",
+              "ph_desc"
             ]
           },
           {
-            "id": "ph-ta",
-            "component": "PageHeader.TitleArea",
+            "id": "ph_ta",
+            "component": "PageHeaderTitleArea",
             "variant": "medium",
             "children": [
-              "ph-lv",
-              "ph-title",
-              "ph-tv"
+              "ph_lv",
+              "ph_title",
+              "ph_tv"
             ]
           },
           {
-            "id": "ph-lv",
-            "component": "PageHeader.LeadingVisual",
+            "id": "ph_lv",
+            "component": "PageHeaderLeadingVisual",
             "children": [
-              "ph-icon"
+              "ph_icon"
             ]
           },
           {
-            "id": "ph-icon",
+            "id": "ph_icon",
             "component": "Icon",
             "name": "clock",
             "fill": "attention",
@@ -62,35 +62,35 @@
             }
           },
           {
-            "id": "ph-title",
-            "component": "PageHeader.Title",
+            "id": "ph_title",
+            "component": "PageHeaderTitle",
             "text": "Stalled Issues",
             "as": "h1"
           },
           {
-            "id": "ph-tv",
-            "component": "PageHeader.TrailingVisual",
+            "id": "ph_tv",
+            "component": "PageHeaderTrailingVisual",
             "children": [
-              "ph-counter"
+              "ph_counter"
             ]
           },
           {
-            "id": "ph-counter",
+            "id": "ph_counter",
             "component": "CounterLabel",
             "count": {
-              "path": "/stalledCount"
+              "@path": "/stalledCount"
             },
             "variant": "primary"
           },
           {
-            "id": "ph-desc",
-            "component": "PageHeader.Description",
+            "id": "ph_desc",
+            "component": "PageHeaderDescription",
             "children": [
-              "ph-desc-text"
+              "ph_desc_text"
             ]
           },
           {
-            "id": "ph-desc-text",
+            "id": "ph_desc_text",
             "component": "Text",
             "text": "Open issues currently flagged as waiting for author response or feedback.",
             "size": "small"
@@ -101,122 +101,122 @@
             "role": "listbox",
             "showDividers": true,
             "children": {
-              "componentId": "issue-row",
+              "componentId": "issue_row",
               "path": "/issues"
             }
           },
           {
-            "id": "issue-row",
-            "component": "ActionList.Item",
+            "id": "issue_row",
+            "component": "ActionListItem",
             "children": [
-              "row-lv",
-              "row-content-wrapper"
+              "row_lv",
+              "row_content_wrapper"
             ],
             "action": {
               "event": {
                 "name": "open-issue",
                 "context": {
                   "repository": {
-                    "path": "repository"
+                    "@path": "repository"
                   },
                   "number": {
-                    "path": "number"
+                    "@path": "number"
                   }
                 }
               }
             }
           },
           {
-            "id": "row-lv",
-            "component": "ActionList.LeadingVisual",
+            "id": "row_lv",
+            "component": "ActionListLeadingVisual",
             "children": [
-              "row-icon"
+              "row_icon"
             ]
           },
           {
-            "id": "row-icon",
+            "id": "row_icon",
             "component": "Icon",
             "name": "issue-opened",
             "fill": "open"
           },
           {
-            "id": "row-content-wrapper",
+            "id": "row_content_wrapper",
             "component": "Stack",
             "direction": "vertical",
             "gap": "none",
             "children": [
-              "row-top-line",
-              "row-bottom-line"
+              "row_top_line",
+              "row_bottom_line"
             ]
           },
           {
-            "id": "row-top-line",
+            "id": "row_top_line",
             "component": "Stack",
             "direction": "horizontal",
             "gap": "condensed",
             "align": "center",
             "children": [
-              "row-title",
-              "row-labels"
+              "row_title",
+              "row_labels"
             ]
           },
           {
-            "id": "row-title",
+            "id": "row_title",
             "component": "Text",
             "text": {
-              "path": "title"
+              "@path": "title"
             },
             "weight": "semibold"
           },
           {
-            "id": "row-labels",
+            "id": "row_labels",
             "component": "LabelGroup",
             "children": {
-              "componentId": "label-token",
+              "componentId": "label_token",
               "path": "labels"
             }
           },
           {
-            "id": "label-token",
+            "id": "label_token",
             "component": "IssueLabelToken",
             "text": {
-              "path": "name"
+              "@path": "name"
             },
             "fillColor": {
-              "path": "color"
+              "@path": "color"
             }
           },
           {
-            "id": "row-bottom-line",
+            "id": "row_bottom_line",
             "component": "Stack",
             "direction": "horizontal",
             "gap": "condensed",
             "align": "center",
             "children": [
-              "row-meta",
-              "row-bullet",
-              "row-time"
+              "row_meta",
+              "row_bullet",
+              "row_time"
             ]
           },
           {
-            "id": "row-meta",
+            "id": "row_meta",
             "component": "Text",
             "text": {
-              "path": "meta"
+              "@path": "meta"
             },
             "size": "small"
           },
           {
-            "id": "row-bullet",
+            "id": "row_bullet",
             "component": "Text",
             "text": "•",
             "size": "small"
           },
           {
-            "id": "row-time",
+            "id": "row_time",
             "component": "RelativeTime",
             "datetime": {
-              "path": "updatedAt"
+              "@path": "updatedAt"
             },
             "format": "relative"
           }
@@ -224,7 +224,7 @@
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "stalled-issues-list",
         "path": "/",

@@ -50,7 +50,7 @@ WORKFLOW_DESCRIPTION = (
     "only properties whose schema is a dynamic type. Enum- or literal-typed properties can "
     "NEVER be data-bound: always write a literal value chosen from the tool result. "
     "Render a collection as a list template — children bound by componentId + path, item "
-    "fields data-bound with RELATIVE paths ({\"path\": \"name\"}, never {\"path\": \"/name\"}) — "
+    "fields data-bound with RELATIVE paths ({\"@path\": \"name\"}, never {\"@path\": \"/name\"}) — "
     "not as individually authored rows. A template's rows are still individually "
     "actionable: put the action on the row component and data-bind its event context by "
     "relative path, which gives every row the same action carrying its own target. "

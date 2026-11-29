@@ -1,10 +1,10 @@
 {
   "name": "reorder-the-catalogue",
   "intent": "Sort them cheapest first (the list surface already exists)",
-  "$comment": "The smallest possible turn: one updateDataModel writing the same cameras back to /items in a new order. No createSurface and no updateComponents \u2014 the components are already right, only the order changed.",
+  "$comment": "The smallest possible turn: one updateDataModel writing the same cameras back to /items in a new order. No createSurface and no updateComponents — the components are already right, only the order changed.",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "list",
         "path": "/items",
@@ -13,7 +13,7 @@
             "id": "example-one",
             "name": "Example One",
             "price": 1000,
-            "rating": 4.0
+            "rating": 4
           },
           {
             "id": "example-two",

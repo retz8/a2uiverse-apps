@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {HeadingApi} from './heading.schema.js';
 
 type Size = 'large' | 'medium' | 'small';

@@ -3,15 +3,15 @@
   "intent": "Show me my labels so I can file the receipts.",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "createSurface": {
         "surfaceId": "labels",
-        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v0.9.1/catalog.json",
+        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v1.0/catalog.json",
         "sendDataModel": true
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "labels",
         "path": "/",
@@ -34,13 +34,13 @@
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateComponents": {
         "surfaceId": "labels",
         "components": [
           {
             "id": "root",
-            "component": "Surface",
+            "component": "SurfaceContainer",
             "child": "body",
             "container": "low",
             "shape": "large",
@@ -51,7 +51,7 @@
             "component": "Stack",
             "children": [
               "header",
-              "label-list"
+              "label_list"
             ],
             "gap": "xs"
           },
@@ -79,19 +79,19 @@
             "color": "onSurfaceVariant"
           },
           {
-            "id": "label-list",
+            "id": "label_list",
             "component": "Stack",
             "children": {
               "path": "/labels",
-              "componentId": "label-row"
+              "componentId": "label_row"
             },
             "gap": "none"
           },
           {
-            "id": "label-row",
+            "id": "label_row",
             "component": "NavigationItem",
             "label": {
-              "path": "name"
+              "@path": "name"
             },
             "icon": "label",
             "action": {
@@ -99,7 +99,7 @@
                 "name": "label-toggle",
                 "context": {
                   "labelId": {
-                    "path": "id"
+                    "@path": "id"
                   },
                   "add": true
                 }

@@ -51,7 +51,7 @@ describe('basic kind, the ecosystem opt-in', () => {
   it('writes the expected tree and generated files', () => {
     const {result, read} = run({ecosystemReady: true});
     expect(result.catalogId).toBe(
-      `${REPO_URL}/blob/main/acme-mail/acme-mail-catalog/catalogs/v0.9.1/catalog.json`,
+      `${REPO_URL}/blob/main/acme-mail/acme-mail-catalog/catalogs/v1.0/catalog.json`,
     );
     expect(result.files).toMatchSnapshot('files');
     expect(read('agent/pyproject.toml')).toMatchSnapshot('pyproject.toml');
@@ -78,7 +78,7 @@ describe('token substitution', () => {
       expect(read(file), file).not.toMatch(/__[A-Z][A-Z0-9_]*__/);
     }
     const id = result.catalogId;
-    expect(JSON.parse(read('acme-mail-catalog/catalogs/v0.9.1/catalog.json'))).toMatchObject({
+    expect(JSON.parse(read('acme-mail-catalog/catalogs/v1.0/catalog.json'))).toMatchObject({
       $id: id,
       catalogId: id,
     });

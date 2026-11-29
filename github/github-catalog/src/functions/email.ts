@@ -1,5 +1,9 @@
 import {z} from 'zod';
-import {createFunctionImplementation, EmailImplementation} from '@a2ui/web_core/v0_9';
+import {
+  createFunctionImplementation,
+  EmailV1Point0Implementation,
+  type ValidationResult,
+} from '@a2ui/web_core/v1_0';
 import {CoercedRequiredString} from '../shared/coerced-args.js';
 
 /**
@@ -9,11 +13,11 @@ import {CoercedRequiredString} from '../shared/coerced-args.js';
 export const email = createFunctionImplementation(
   {
     name: 'email',
-    returnType: 'boolean',
+    returnType: 'validationResult',
     schema: z.object({
       value: CoercedRequiredString,
     }),
   },
   (args, context, abortSignal) =>
-    EmailImplementation.execute(args, context, abortSignal) as boolean,
+    EmailV1Point0Implementation.execute(args, context, abortSignal) as ValidationResult,
 );

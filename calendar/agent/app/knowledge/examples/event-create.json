@@ -3,15 +3,15 @@
   "intent": "Put half an hour with the design team on Thursday afternoon.",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "createSurface": {
         "surfaceId": "propose-event",
-        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json",
+        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json",
         "sendDataModel": true
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "propose-event",
         "path": "/",
@@ -23,13 +23,13 @@
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateComponents": {
         "surfaceId": "propose-event",
         "components": [
           {
             "id": "root",
-            "component": "Surface",
+            "component": "SurfaceContainer",
             "child": "body",
             "container": "high",
             "shape": "extraLarge",
@@ -40,18 +40,18 @@
             "id": "body",
             "component": "Stack",
             "children": [
-              "title-field",
+              "title_field",
               "details",
               "actions"
             ],
             "gap": "md"
           },
           {
-            "id": "title-field",
+            "id": "title_field",
             "component": "TextField",
             "label": "Title",
             "value": {
-              "path": "/summary"
+              "@path": "/summary"
             },
             "placeholder": "Add title",
             "variant": "plain",
@@ -61,20 +61,20 @@
             "id": "details",
             "component": "List",
             "children": [
-              "when-row",
-              "guests-row"
+              "when_row",
+              "guests_row"
             ]
           },
           {
-            "id": "when-row",
+            "id": "when_row",
             "component": "ListItem",
             "headline": "when",
             "leading": [
-              "when-icon"
+              "when_icon"
             ]
           },
           {
-            "id": "when-icon",
+            "id": "when_icon",
             "component": "Icon",
             "name": "schedule"
           },
@@ -82,19 +82,19 @@
             "id": "when",
             "component": "Text",
             "text": {
-              "path": "/when"
+              "@path": "/when"
             }
           },
           {
-            "id": "guests-row",
+            "id": "guests_row",
             "component": "ListItem",
             "headline": "guests",
             "leading": [
-              "guests-icon"
+              "guests_icon"
             ]
           },
           {
-            "id": "guests-icon",
+            "id": "guests_icon",
             "component": "Icon",
             "name": "group"
           },
@@ -102,7 +102,7 @@
             "id": "guests",
             "component": "Text",
             "text": {
-              "path": "/guests"
+              "@path": "/guests"
             }
           },
           {

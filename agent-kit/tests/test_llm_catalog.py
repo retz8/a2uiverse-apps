@@ -22,14 +22,14 @@ def ctx(any_config) -> CatalogContext:
 def _good_surface(ctx: CatalogContext) -> list[dict]:
     return [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "createSurface": {
                 "surfaceId": "s1",
                 "catalogId": ctx.supported_catalog_ids()[0],
             },
         },
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [
@@ -50,14 +50,14 @@ def _templated_surface(ctx: CatalogContext) -> list[dict]:
     """A list-template surface with correct relative item bindings and data."""
     return [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "createSurface": {
                 "surfaceId": "s1",
                 "catalogId": ctx.supported_catalog_ids()[0],
             },
         },
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [
@@ -73,12 +73,12 @@ def _templated_surface(ctx: CatalogContext) -> list[dict]:
                         "children": {"componentId": "row", "path": "/pulls"},
                     },
                     {"id": "row", "component": "Column", "children": ["title"]},
-                    {"id": "title", "component": "Text", "text": {"path": "title"}},
+                    {"id": "title", "component": "Text", "text": {"@path": "title"}},
                 ],
             },
         },
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateDataModel": {
                 "surfaceId": "s1",
                 "path": "/",
@@ -133,7 +133,7 @@ def test_catalog_context_factory_is_cached_per_config(any_config):
 def test_validate_payload_accepts_a_known_good_text_update(ctx):
     payload = [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [{"id": "label", "component": "Text", "text": "ok"}],
@@ -143,14 +143,16 @@ def test_validate_payload_accepts_a_known_good_text_update(ctx):
     ctx.validate_payload(payload)  # must not raise
 
 
-def test_validate_payload_rejects_an_undeclared_property(ctx):
+def test_validate_payload_rejects_a_value_its_property_does_not_take(ctx):
+    # v1.0's catalogs leave a component open to keys they do not declare, as upstream's v1
+    # basic catalog does; a declared property still takes only what its schema allows.
     payload = [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [
-                    {"id": "label", "component": "Text", "text": "x", "bogus": 1}
+                    {"id": "label", "component": "Text", "text": "x", "variant": "sideways"}
                 ],
             },
         }
@@ -166,16 +168,16 @@ def test_validate_surface_accepts_a_complete_surface(ctx):
     ctx.validate_surface(_good_surface(ctx))  # must not raise
 
 
-def test_validate_surface_rejects_an_undeclared_property(ctx):
+def test_validate_surface_rejects_a_value_its_property_does_not_take(ctx):
     payload = _good_surface(ctx)
-    payload[1]["updateComponents"]["components"][0]["bogus"] = 1
+    payload[1]["updateComponents"]["components"][0]["align"] = "sideways"
     with pytest.raises(ValueError):
         ctx.validate_surface(payload)
 
 
 def test_validate_surface_rejects_a_missing_root(ctx):
     payload = _good_surface(ctx)
-    payload[1]["updateComponents"]["components"][0]["id"] = "not-root"
+    payload[1]["updateComponents"]["components"][0]["id"] = "not_root"
     with pytest.raises(ValueError):
         ctx.validate_surface(payload)
 
@@ -195,11 +197,11 @@ def test_validate_surface_accepts_a_template_with_relative_bindings(ctx):
 
 def test_validate_surface_rejects_a_binding_on_a_literal_prop(ctx):
     # Icon.name is enum-typed — the pre-pass rejects a binding there with a targeted
-    # message (regression for the live run that streamed {"path": "/iconName"}).
+    # message (regression for the live run that streamed {"@path": "/iconName"}).
     payload = _good_surface(ctx)
     payload[1]["updateComponents"]["components"][0]["children"] = ["greeting", "ic"]
     payload[1]["updateComponents"]["components"].append(
-        {"id": "ic", "component": "Icon", "name": {"path": "/iconName"}}
+        {"id": "ic", "component": "Icon", "name": {"@path": "/iconName"}}
     )
     with pytest.raises(ValueError, match="data-bound"):
         ctx.validate_surface(payload)
@@ -211,11 +213,11 @@ def test_binding_on_literal_prop_is_rejected_even_when_later_overwritten(ctx):
     payload = _good_surface(ctx)
     payload[1]["updateComponents"]["components"][0]["children"] = ["greeting", "ic"]
     payload[1]["updateComponents"]["components"].append(
-        {"id": "ic", "component": "Icon", "name": {"path": "/iconName"}}
+        {"id": "ic", "component": "Icon", "name": {"@path": "/iconName"}}
     )
     payload.append(
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "s1",
                 "components": [{"id": "ic", "component": "Icon", "name": "mail"}],
@@ -236,7 +238,7 @@ def test_enum_binding_gets_a_targeted_message_with_allowed_values(ctx):
             "id": "st",
             "component": "Text",
             "text": "Open",
-            "variant": {"path": "/pr/state"},
+            "variant": {"@path": "/pr/state"},
         }
     )
     with pytest.raises(ValueError, match="never be data-bound") as excinfo:
@@ -253,7 +255,7 @@ def test_enum_binding_in_a_template_gets_the_unroll_or_fold_hint(ctx):
     payload = _templated_surface(ctx)
     payload[1]["updateComponents"]["components"][2]["children"] = ["title", "ic"]
     payload[1]["updateComponents"]["components"].append(
-        {"id": "ic", "component": "Icon", "name": {"path": "rowIcon"}}
+        {"id": "ic", "component": "Icon", "name": {"@path": "rowIcon"}}
     )
     with pytest.raises(ValueError, match="never be data-bound") as excinfo:
         ctx.validate_surface(payload)
@@ -270,13 +272,13 @@ def test_dynamic_props_still_accept_bindings_alongside_literal_enums(ctx):
         {
             "id": "st",
             "component": "Text",
-            "text": {"path": "/stateText"},
+            "text": {"@path": "/stateText"},
             "variant": "caption",
         }
     )
     payload.append(
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateDataModel": {
                 "surfaceId": "s1",
                 "path": "/",
@@ -289,14 +291,14 @@ def test_dynamic_props_still_accept_bindings_alongside_literal_enums(ctx):
 
 def test_validate_surface_rejects_an_absolute_item_path_with_relative_hint(ctx):
     payload = _templated_surface(ctx)
-    payload[1]["updateComponents"]["components"][3]["text"] = {"path": "/title"}
+    payload[1]["updateComponents"]["components"][3]["text"] = {"@path": "/title"}
     with pytest.raises(ValueError, match="RELATIVE"):
         ctx.validate_surface(payload)
 
 
 def test_validate_surface_rejects_an_unresolvable_binding(ctx):
     payload = _templated_surface(ctx)
-    payload[1]["updateComponents"]["components"][3]["text"] = {"path": "missing"}
+    payload[1]["updateComponents"]["components"][3]["text"] = {"@path": "missing"}
     with pytest.raises(ValueError, match="does not resolve"):
         ctx.validate_surface(payload)
 
@@ -324,7 +326,7 @@ class TestValidateUpdate:
     def test_a_data_only_update_is_valid(self, basic_config):
         payload = [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateDataModel": {"surfaceId": "list", "path": "/items", "value": [{"a": 1}]},
             }
         ]
@@ -333,14 +335,14 @@ class TestValidateUpdate:
     def test_a_repaint_without_a_create_is_valid(self, basic_config):
         payload = [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateDataModel": {"surfaceId": "list", "path": "/", "value": {"n": "X"}},
             },
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "surfaceId": "list",
-                    "components": [{"id": "root", "component": "Text", "text": {"path": "/n"}}],
+                    "components": [{"id": "root", "component": "Text", "text": {"@path": "/n"}}],
                 },
             },
         ]
@@ -349,7 +351,7 @@ class TestValidateUpdate:
     def test_the_same_payload_is_rejected_as_a_whole_surface(self, basic_config):
         payload = [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateDataModel": {"surfaceId": "list", "path": "/items", "value": []},
             }
         ]
@@ -359,14 +361,14 @@ class TestValidateUpdate:
     def test_a_repaint_with_an_unresolvable_binding_is_still_rejected(self, basic_config):
         payload = [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateDataModel": {"surfaceId": "list", "path": "/", "value": {"n": "X"}},
             },
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "surfaceId": "list",
-                    "components": [{"id": "root", "component": "Text", "text": {"path": "/missing"}}],
+                    "components": [{"id": "root", "component": "Text", "text": {"@path": "/missing"}}],
                 },
             },
         ]
@@ -376,7 +378,7 @@ class TestValidateUpdate:
     def test_an_unknown_component_is_still_rejected(self, basic_config):
         payload = [
             {
-                "version": "v0.9",
+                "version": "1.0",
                 "updateComponents": {
                     "surfaceId": "list",
                     "components": [{"id": "root", "component": "NotAComponent"}],

@@ -35,10 +35,10 @@
             {
               "createSurface": {
                 "sendDataModel": true,
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json",
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -47,10 +47,11 @@
           "offsetMs": 4676,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
-                "surfaceId": "status-proposal"
+                "surfaceId": "status-proposal",
+                "value": null
               }
             }
           ],
@@ -60,7 +61,7 @@
           "offsetMs": 5039,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -81,7 +82,7 @@
           "offsetMs": 5173,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -123,7 +124,7 @@
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -136,10 +137,10 @@
                 "components": [
                   {
                     "title": {
-                      "path": "/id"
+                      "@path": "/id"
                     },
                     "context": {
-                      "path": "/team"
+                      "@path": "/team"
                     },
                     "component": "ViewHeader",
                     "id": "header"
@@ -154,7 +155,7 @@
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -170,7 +171,7 @@
                     "component": "Stack",
                     "children": [
                       "question",
-                      "issue-title",
+                      "issue_title",
                       "change",
                       "actions"
                     ],
@@ -180,7 +181,7 @@
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -200,7 +201,7 @@
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -215,14 +216,14 @@
                     "component": "Text",
                     "weight": "medium",
                     "text": {
-                      "path": "/title"
+                      "@path": "/title"
                     },
-                    "id": "issue-title"
+                    "id": "issue_title"
                   }
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -236,8 +237,8 @@
                   {
                     "component": "Property",
                     "children": [
-                      "from-icon",
-                      "from-name"
+                      "from_icon",
+                      "from_name"
                     ],
                     "id": "change",
                     "label": "Status"
@@ -245,7 +246,7 @@
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -259,11 +260,11 @@
                   {
                     "component": "Property",
                     "children": [
-                      "from-icon",
-                      "from-name",
+                      "from_icon",
+                      "from_name",
                       "arrow",
-                      "to-icon",
-                      "to-name"
+                      "to_icon",
+                      "to_name"
                     ],
                     "id": "change",
                     "label": "Status"
@@ -271,7 +272,7 @@
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -284,25 +285,25 @@
                 "components": [
                   {
                     "type": {
-                      "path": "/fromType"
+                      "@path": "/fromType"
                     },
                     "component": "StatusIcon",
                     "status": {
-                      "path": "/from"
+                      "@path": "/from"
                     },
-                    "id": "from-icon"
+                    "id": "from_icon"
                   },
                   {
                     "component": "Text",
                     "text": {
-                      "path": "/from"
+                      "@path": "/from"
                     },
-                    "id": "from-name"
+                    "id": "from_name"
                   }
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -320,18 +321,18 @@
                   },
                   {
                     "type": {
-                      "path": "/toType"
+                      "@path": "/toType"
                     },
                     "component": "StatusIcon",
                     "status": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
-                    "id": "to-icon"
+                    "id": "to_icon"
                   }
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -345,9 +346,9 @@
                   {
                     "component": "Text",
                     "text": {
-                      "path": "/to"
+                      "@path": "/to"
                     },
-                    "id": "to-name"
+                    "id": "to_name"
                   },
                   {
                     "gap": "s",
@@ -362,7 +363,7 @@
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -388,7 +389,7 @@
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -406,10 +407,10 @@
                       "event": {
                         "context": {
                           "state": {
-                            "path": "/to"
+                            "@path": "/to"
                           },
                           "issueId": {
-                            "path": "/id"
+                            "@path": "/id"
                           }
                         },
                         "name": "confirm-change"
@@ -425,7 +426,7 @@
                       "event": {
                         "context": {
                           "issueId": {
-                            "path": "/id"
+                            "@path": "/id"
                           }
                         },
                         "name": "decline-change"
@@ -437,7 +438,7 @@
                 ],
                 "surfaceId": "status-proposal"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -481,5 +482,8 @@
         }
       ]
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

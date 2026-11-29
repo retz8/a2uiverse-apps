@@ -7,13 +7,14 @@ the kit's own passes sit around it. Reading a component's declared properties fo
 
 - `custom` (a hand-written catalog, e.g. Primer): declared properties sit at each
   schema's top level.
-- `basic` (the themed basic catalog): properties are composed through `allOf` branches,
-  which must be flattened to be read.
+- `basic` (the themed basic catalog): a checkable component's properties are composed
+  through `allOf` branches, which must be flattened to be read.
 """
 
 from __future__ import annotations
 
 import functools
+import json
 from pathlib import Path
 from typing import Iterator
 
@@ -22,7 +23,7 @@ from a2ui.processor import CatalogConfig
 from a2ui.utils import validate_payload
 
 from a2ui_agent_kit.config import AgentAppConfig, CatalogLine
-from a2ui_agent_kit.versions import CATALOG_VERSION
+from a2ui_agent_kit.versions import A2UI_VERSION
 
 _MISSING = object()
 
@@ -31,11 +32,10 @@ def _flatten_props(schema: dict) -> dict[str, dict]:
     """Collects a component's declared properties through `allOf` composition.
 
     A custom catalog declares `properties` at the top level; the basic catalog
-    composes each component out of `allOf` branches (ComponentCommon,
-    CatalogComponentCommon, then its own). Reading only the top level finds nothing
-    there, which silently disables the enum/literal pre-pass below — the model would
-    then get the raw schema error instead of the message naming the valid move. Both
-    shapes are walked.
+    composes each checkable component out of `allOf` branches (`Checkable`, then its
+    own). Reading only the top level finds nothing there, which silently disables the
+    enum/literal pre-pass below — the model would then get the raw schema error instead
+    of the message naming the valid move. Both shapes are walked.
     """
     props: dict[str, dict] = dict(schema.get("properties") or {})
     for branch in schema.get("allOf") or []:
@@ -60,11 +60,11 @@ def _is_dynamic_schema(prop_schema: dict) -> bool:
 def _check_no_bindings_on_literal_props(
     components: list[dict], prop_schemas: dict[str, dict[str, dict]]
 ) -> None:
-    """Rejects a `{path}` binding on any prop whose schema is not a Dynamic* type.
+    """Rejects an `{@path}` binding on any prop whose schema is not a Dynamic* type.
 
     Enum/literal props (StateLabel.status, Icon.fill/name, ...) can never carry a
     binding — the protocol has no DynamicEnum — and the generic schema error the
-    catalog validator raises ("{'path': ...} is not of type 'string'") tells the
+    catalog validator raises ("{'@path': ...} is not of type 'string'") tells the
     retrying model that it is wrong but not what the valid move is. This pre-pass
     names the move. Unknown components and undeclared props stay with pass 1.
     """
@@ -96,18 +96,15 @@ def _check_no_bindings_on_literal_props(
 
 
 def _is_binding(value: object) -> bool:
-    """A `{path: ...}` data-binding reference (a template children decl is not one)."""
-    return (
-        isinstance(value, dict)
-        and isinstance(value.get("path"), str)
-        and "componentId" not in value
-    )
+    """An `{"@path": ...}` data-binding reference. A template children decl, `{componentId,
+    path}`, is not one."""
+    return isinstance(value, dict) and isinstance(value.get("@path"), str)
 
 
 def _iter_binding_paths(value: object) -> Iterator[str]:
     """Yields every binding path nested anywhere inside a prop value."""
     if _is_binding(value):
-        yield value["path"]
+        yield value["@path"]
     elif isinstance(value, dict):
         for v in value.values():
             yield from _iter_binding_paths(v)
@@ -220,11 +217,23 @@ class CatalogContext:
         return path
 
     def get_catalog(self) -> CatalogApi:
-        """The app's checked-in catalog, loaded once."""
+        """The app's checked-in catalog, loaded once, at the version its document declares.
+
+        A document declaring anything other than `protocolVersion: "1.0"` raises, naming its
+        path and the version; one declaring none is refused by `a2ui-agent-sdk`, in its own
+        words (a2uiverse task-21.16 decision 11).
+        """
         if self._catalog is None:
-            self._catalog = CatalogConfig.from_path(
-                str(self.catalog_json_path()), protocol_version=CATALOG_VERSION
-            ).catalog
+            path = self.catalog_json_path()
+            catalog = CatalogConfig.from_path(str(path)).catalog
+            if catalog.protocol_version != A2UI_VERSION:
+                declared = json.loads(path.read_text(encoding="utf-8")).get("protocolVersion")
+                raise ValueError(
+                    f"the catalog document at {path} declares protocolVersion {declared!r}; "
+                    f"the kit speaks A2UI {A2UI_VERSION} alone, so a catalog document "
+                    f'declares "protocolVersion": "{A2UI_VERSION}"'
+                )
+            self._catalog = catalog
         return self._catalog
 
     def supported_catalog_ids(self) -> list[str]:
@@ -286,13 +295,13 @@ class CatalogContext:
         """Validates a *complete* A2UI surface against the app's catalog, on the live
         agent's own terms.
 
-        0. Binding-on-literal-prop pre-pass: a `{path}` binding on a non-Dynamic prop
+        0. Binding-on-literal-prop pre-pass: an `{@path}` binding on a non-Dynamic prop
            (StateLabel.status, Icon.fill/name, ...) is rejected with a targeted message
            naming the fix — before the conformance pass's generic type error can bury it.
         1. Completeness: the payload declares a createSurface and carries components, one
            of them with id='root'.
         2. Conformance and topology, the SDK's: every component matches its catalog
-           schema (no undeclared properties, known component types, correct types), and
+           schema (known component types, each declared property's type), and
            every component is reachable from the root (no dangling references, no
            orphans, no cycles).
         3. Binding resolvability: every binding on the final tree resolves against the

@@ -12,7 +12,7 @@ test('a list of rows, joined by the tree connector when asked', () => {
         children: {componentId: 'row', path: '/jobs'},
       },
       {id: 'row', component: 'ListItem', child: 'name'},
-      {id: 'name', component: 'Text', text: {path: 'name'}},
+      {id: 'name', component: 'Text', text: {'@path': 'name'}},
     ],
     {data: {jobs: [{name: 'build'}, {name: 'test'}, {name: 'deploy'}]}},
   );

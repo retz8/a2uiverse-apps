@@ -36,7 +36,7 @@ describe('PageLayoutSidebarApi.schema', () => {
 
   it('accepts a data-binding for currentWidth (DynamicNumber)', () => {
     expect(
-      PageLayoutSidebarApi.schema.safeParse({currentWidth: {path: '/sidebarWidth'}}).success,
+      PageLayoutSidebarApi.schema.safeParse({currentWidth: {'@path': '/sidebarWidth'}}).success,
     ).toBe(true);
   });
 

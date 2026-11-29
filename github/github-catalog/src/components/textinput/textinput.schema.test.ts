@@ -63,23 +63,23 @@ describe('TextInputApi.schema', () => {
   });
 
   it('accepts a data-binding for value (DynamicString)', () => {
-    expect(TextInputApi.schema.safeParse({value: {path: '/query'}}).success).toBe(true);
+    expect(TextInputApi.schema.safeParse({value: {'@path': '/query'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for placeholder (DynamicString)', () => {
-    expect(TextInputApi.schema.safeParse({value: 'hi', placeholder: {path: '/hint'}}).success).toBe(
-      true,
-    );
+    expect(
+      TextInputApi.schema.safeParse({value: 'hi', placeholder: {'@path': '/hint'}}).success,
+    ).toBe(true);
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
-    expect(TextInputApi.schema.safeParse({value: 'hi', disabled: {path: '/locked'}}).success).toBe(
-      true,
-    );
+    expect(
+      TextInputApi.schema.safeParse({value: 'hi', disabled: {'@path': '/locked'}}).success,
+    ).toBe(true);
   });
 
   it('accepts a data-binding for loading (DynamicBoolean)', () => {
-    expect(TextInputApi.schema.safeParse({value: 'hi', loading: {path: '/busy'}}).success).toBe(
+    expect(TextInputApi.schema.safeParse({value: 'hi', loading: {'@path': '/busy'}}).success).toBe(
       true,
     );
   });

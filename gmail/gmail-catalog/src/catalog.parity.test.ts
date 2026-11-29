@@ -1,8 +1,8 @@
-/** The catalog's two faces stay in lockstep: catalogs/v0.9.1/catalog.json ↔ the zod schemas. */
+/** The catalog's two faces stay in lockstep: catalogs/v1.0/catalog.json ↔ the zod schemas. */
 import {readFileSync} from 'node:fs';
 import {describe, expect, it, test} from 'vitest';
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 import {CATALOG, COMPONENT_APIS} from './catalog';
 import {CATALOG_ID} from './catalog-id';
 
@@ -10,7 +10,7 @@ type JsonProp = {enum?: string[]; $ref?: string; type?: string};
 type JsonComponent = {properties: Record<string, JsonProp>; required: string[]};
 
 // Path from the package root (vitest's cwd); import.meta.url is http-scheme under jsdom.
-const schema = JSON.parse(readFileSync('catalogs/v0.9.1/catalog.json', 'utf8')) as {
+const schema = JSON.parse(readFileSync('catalogs/v1.0/catalog.json', 'utf8')) as {
   $id: string;
   catalogId: string;
   components: Record<string, JsonComponent>;

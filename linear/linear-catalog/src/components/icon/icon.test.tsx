@@ -24,5 +24,5 @@ test('an icon is decorative unless labelled', () => {
 
 test('an icon name is fixed configuration, never bound', () => {
   expect(IconApi.schema.safeParse({name: 'branch'}).success).toBe(true);
-  expect(IconApi.schema.safeParse({name: {path: '/icon'}}).success).toBe(false);
+  expect(IconApi.schema.safeParse({name: {'@path': '/icon'}}).success).toBe(false);
 });

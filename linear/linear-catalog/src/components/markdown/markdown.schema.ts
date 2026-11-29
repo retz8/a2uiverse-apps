@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /** Text written in Markdown — a description, a comment — rendered without HTML, links or images. */
 export const MarkdownApi = {

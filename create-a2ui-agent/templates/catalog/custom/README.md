@@ -1,10 +1,10 @@
 # __PACKAGE_NAME__
 
-An A2UI catalog for __DISPLAY_NAME__, built on __DISPLAY_NAME__'s own design system. It targets A2UI **v0.9** and **v0.9.1** on top of `@a2ui/react`.
+An A2UI catalog for __DISPLAY_NAME__, built on __DISPLAY_NAME__'s own design system. It targets A2UI **v1.0** on top of `@a2ui/react`.
 
 ## Two halves of one contract
 
-- **`catalogs/v0.9.1/catalog.json`**: the catalog document. It describes every component and function to the model. The agent reads it to build its prompt and to validate what it paints.
+- **`catalogs/v1.0/catalog.json`**: the catalog document. It describes every component and function to the model. The agent reads it to build its prompt and to validate what it paints.
 - **`src/`**: the React implementation. For each component, a zod schema and a render, assembled into `CATALOG`.
 
 The scaffold ships one component, `Text`, drawn as plain HTML so the package works before the design system is wired in.
@@ -39,12 +39,12 @@ Two tests keep the halves in step: **parity** checks that `catalog.json` declare
 ## Layout
 
 ```
-catalogs/v0.9.1/catalog.json   the catalog document
+catalogs/v1.0/catalog.json     the catalog document
 src/
   catalog.ts                   assembles CATALOG
   catalog.registry.ts          the list of components and functions the tests walk
   components/<name>/           <name>.schema.ts (zod), <name>.tsx (render), index.ts
-  functions/                   one file per client-side function
+  functions/                   one file per renderer-side function
   provider.tsx + theme.css     the Provider and its stylesheet
 ```
 

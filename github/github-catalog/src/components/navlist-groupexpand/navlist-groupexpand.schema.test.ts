@@ -25,7 +25,7 @@ describe('NavListGroupExpandApi.schema', () => {
           trailingAction: {
             icon: 'pin',
             label: 'Pin docs',
-            action: {functionCall: {call: 'consoleLog', args: {message: 'pin docs'}}},
+            action: {functionCall: {'@call': 'consoleLog', args: {message: 'pin docs'}}},
             loading: false,
           },
         },
@@ -71,14 +71,15 @@ describe('NavListGroupExpandApi.schema', () => {
 
   it('accepts a data-binding for label (DynamicString)', () => {
     expect(
-      NavListGroupExpandApi.schema.safeParse({items: [{text: 'api'}], label: {path: '/label'}})
+      NavListGroupExpandApi.schema.safeParse({items: [{text: 'api'}], label: {'@path': '/label'}})
         .success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for an item text (DynamicString)', () => {
     expect(
-      NavListGroupExpandApi.schema.safeParse({items: [{text: {path: '/t'}}], label: 'x'}).success,
+      NavListGroupExpandApi.schema.safeParse({items: [{text: {'@path': '/t'}}], label: 'x'})
+        .success,
     ).toBe(true);
   });
 });

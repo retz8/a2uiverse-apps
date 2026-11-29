@@ -23,7 +23,6 @@ from a2ui_agent_kit.bindings import (
     interface_order,
 )
 from a2ui_agent_kit.sign_in import ApiKeySignIn, SignedInAccount, SignIn
-from a2ui_agent_kit.versions import A2UI_VERSIONS, version_set
 
 # Overridable per app via `AgentAppConfig.model`, and at runtime via MODEL_NAME. Not
 # the lite tier — it could not reliably emit a well-formed surface at this payload size.
@@ -131,11 +130,6 @@ class AgentAppConfig:
     # The old catalog id painted in beside the current one, while the hub advertises it.
     old_catalog_line: CatalogLine | None = None
 
-    # The A2UI versions the app speaks: `v0.9`, `v0.9.1`, or both. They decide the card's
-    # entries, the version each request is answered in and the actions it takes; held in the
-    # kit's order, oldest first, whatever order the app wrote them in (a2uiverse task-19.4).
-    a2ui_versions: Sequence[str] = A2UI_VERSIONS
-
     # The six paths the agent answers on, in the order its card lists them (a2uiverse
     # task-20.9 decision 6): JSON-RPC, HTTP+JSON and gRPC on A2A 1.0, then on A2A 0.3.
     interfaces: Sequence[Interface | tuple[str, str]] = DEFAULT_INTERFACES
@@ -149,10 +143,9 @@ class AgentAppConfig:
     account_skills: AccountSkills | None = None
 
     def __post_init__(self) -> None:
-        # Each of these stops the app before it serves: a version the kit does not speak, or
-        # none; a path list that is not the six paths once each; a key header gRPC cannot
-        # carry; an account's skills with no account to serve them to.
-        object.__setattr__(self, "a2ui_versions", version_set(self.a2ui_versions))
+        # Each of these stops the app before it serves: a path list that is not the six paths
+        # once each; a key header gRPC cannot carry; an account's skills with no account to
+        # serve them to.
         object.__setattr__(self, "interfaces", interface_order(self.interfaces))
         if isinstance(self.sign_in, ApiKeySignIn) and grpc_metadata_key(self.sign_in.header) is None:
             raise ValueError(

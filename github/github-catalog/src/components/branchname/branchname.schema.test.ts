@@ -28,10 +28,12 @@ describe('BranchNameApi.schema', () => {
   });
 
   it('accepts a data-binding for text (DynamicString)', () => {
-    expect(BranchNameApi.schema.safeParse({text: {path: '/branch'}}).success).toBe(true);
+    expect(BranchNameApi.schema.safeParse({text: {'@path': '/branch'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for href (DynamicString)', () => {
-    expect(BranchNameApi.schema.safeParse({text: 'main', href: {path: '/url'}}).success).toBe(true);
+    expect(BranchNameApi.schema.safeParse({text: 'main', href: {'@path': '/url'}}).success).toBe(
+      true,
+    );
   });
 });

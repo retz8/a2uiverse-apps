@@ -1,7 +1,7 @@
 import {type ComponentType, type ElementType, type ReactNode, useEffect, useState} from 'react';
 import {SelectPanel as PrimerSelectPanel} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
-import type {ComponentContext} from '@a2ui/web_core/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
+import type {ComponentContext} from '@a2ui/web_core/v1_0';
 import {SelectPanelApi} from './selectpanel.schema.js';
 import {iconComponent} from '../../shared/icon-component.js';
 import {childComponentId} from '../../shared/child-list.js';
@@ -256,7 +256,7 @@ function itemVisual(
  * Reads each `SelectPanel.Item` child's resolved props off the surface model and maps it to one
  * Primer `ItemInput`. The item leaf never renders standalone (`SelectPanel.Item` is a data-carrier),
  * so its props are resolved here against a data context scoped to the child's position (so a
- * dynamic-template item's relative `{path:'./name'}` resolves per row).
+ * dynamic-template item's relative `{'@path':'./name'}` resolves per row).
  */
 function resolveItems(
   children: unknown,
@@ -281,8 +281,8 @@ function resolveItems(
 
     const selectedRaw = props.selected;
     const selectedPath =
-      selectedRaw && typeof selectedRaw === 'object' && 'path' in (selectedRaw as object)
-        ? dc.nested((selectedRaw as {path: string}).path).path
+      selectedRaw && typeof selectedRaw === 'object' && '@path' in (selectedRaw as object)
+        ? dc.nested((selectedRaw as {'@path': string})['@path']).path
         : undefined;
 
     const input: SelectPanelItemInput = {

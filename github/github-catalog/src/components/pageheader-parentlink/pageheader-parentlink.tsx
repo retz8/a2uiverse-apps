@@ -1,5 +1,5 @@
 import {PageHeader as PrimerPageHeader} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {PageHeaderParentLinkApi} from './pageheader-parentlink.schema.js';
 
 /** A resolved `hidden`: either a scalar boolean or Primer's `{narrow, regular, wide}` map. */
@@ -34,7 +34,7 @@ export const PageHeaderParentLinkComponent = createComponentImplementation(
     <PageHeaderParentLinkView
       text={props.text}
       href={props.href}
-      ariaLabel={props['aria-label']}
+      ariaLabel={props.ariaLabel}
       hidden={props.hidden}
     />
   ),

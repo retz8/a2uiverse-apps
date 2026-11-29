@@ -32,10 +32,10 @@
           "offsetMs": 39166,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "my-open-prs",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -46,7 +46,7 @@
           "offsetMs": 39790,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -81,15 +81,15 @@
           "offsetMs": 40095,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "loading_ph-ta"
+                      "loading_ph_ta"
                     ]
                   },
                   {
@@ -104,7 +104,7 @@
                     ]
                   },
                   {
-                    "id": "loading_ph-ta",
+                    "id": "loading_ph_ta",
                     "component": "Row",
                     "children": []
                   },
@@ -124,25 +124,25 @@
           "offsetMs": 40323,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "loading_ph-lv",
-                      "loading_ph-title",
-                      "loading_ph-tv"
+                      "loading_ph_lv",
+                      "loading_ph_title",
+                      "loading_ph_tv"
                     ]
                   },
                   {
@@ -157,17 +157,17 @@
                     ]
                   },
                   {
-                    "id": "loading_ph-lv",
+                    "id": "loading_ph_lv",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-title",
+                    "id": "loading_ph_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-tv",
+                    "id": "loading_ph_tv",
                     "component": "Row",
                     "children": []
                   },
@@ -187,29 +187,29 @@
           "offsetMs": 40498,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual"
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual"
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "loading_ph-title",
-                      "loading_ph-tv"
+                      "ph_lv",
+                      "loading_ph_title",
+                      "loading_ph_tv"
                     ]
                   },
                   {
@@ -224,12 +224,12 @@
                     ]
                   },
                   {
-                    "id": "loading_ph-title",
+                    "id": "loading_ph_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-tv",
+                    "id": "loading_ph_tv",
                     "component": "Row",
                     "children": []
                   },
@@ -249,32 +249,32 @@
           "offsetMs": 40679,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "loading_ph-icon"
+                      "loading_ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "loading_ph-title",
-                      "loading_ph-tv"
+                      "ph_lv",
+                      "loading_ph_title",
+                      "loading_ph_tv"
                     ]
                   },
                   {
@@ -289,17 +289,17 @@
                     ]
                   },
                   {
-                    "id": "loading_ph-icon",
+                    "id": "loading_ph_icon",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-title",
+                    "id": "loading_ph_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-tv",
+                    "id": "loading_ph_tv",
                     "component": "Row",
                     "children": []
                   },
@@ -319,19 +319,19 @@
           "offsetMs": 40993,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -340,20 +340,20 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "loading_ph-title",
-                      "loading_ph-tv"
+                      "ph_lv",
+                      "loading_ph_title",
+                      "loading_ph_tv"
                     ]
                   },
                   {
@@ -368,12 +368,12 @@
                     ]
                   },
                   {
-                    "id": "loading_ph-title",
+                    "id": "loading_ph_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-tv",
+                    "id": "loading_ph_tv",
                     "component": "Row",
                     "children": []
                   },
@@ -393,19 +393,19 @@
           "offsetMs": 41266,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -414,25 +414,25 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "loading_ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "loading_ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
@@ -448,7 +448,7 @@
                     ]
                   },
                   {
-                    "id": "loading_ph-tv",
+                    "id": "loading_ph_tv",
                     "component": "Row",
                     "children": []
                   },
@@ -468,19 +468,19 @@
           "offsetMs": 41592,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -489,33 +489,33 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "loading_ph-count"
+                      "loading_ph_count"
                     ]
                   },
                   {
@@ -530,7 +530,7 @@
                     ]
                   },
                   {
-                    "id": "loading_ph-count",
+                    "id": "loading_ph_count",
                     "component": "Row",
                     "children": []
                   },
@@ -550,25 +550,25 @@
           "offsetMs": 41887,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -577,33 +577,33 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
@@ -633,7 +633,7 @@
           "offsetMs": 42066,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -642,26 +642,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "loading_pr-item",
+                      "componentId": "loading_pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -670,33 +670,33 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
@@ -711,7 +711,7 @@
                     ]
                   },
                   {
-                    "id": "loading_pr-item",
+                    "id": "loading_pr_item",
                     "component": "Row",
                     "children": []
                   }
@@ -726,7 +726,7 @@
           "offsetMs": 42613,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -735,26 +735,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -763,51 +763,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "loading_item-lv",
-                      "loading_item-content"
+                      "loading_item_lv",
+                      "loading_item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -825,12 +825,12 @@
                     ]
                   },
                   {
-                    "id": "loading_item-lv",
+                    "id": "loading_item_lv",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_item-content",
+                    "id": "loading_item_content",
                     "component": "Row",
                     "children": []
                   }
@@ -845,12 +845,12 @@
           "offsetMs": 42792,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual"
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual"
                   },
                   {
                     "id": "list",
@@ -858,26 +858,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -886,51 +886,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "loading_item-content"
+                      "item_lv",
+                      "loading_item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -948,7 +948,7 @@
                     ]
                   },
                   {
-                    "id": "loading_item-content",
+                    "id": "loading_item_content",
                     "component": "Row",
                     "children": []
                   }
@@ -963,14 +963,14 @@
           "offsetMs": 42964,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "loading_item-icon"
+                      "loading_item_icon"
                     ]
                   },
                   {
@@ -979,26 +979,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1007,51 +1007,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "loading_item-content"
+                      "item_lv",
+                      "loading_item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1069,12 +1069,12 @@
                     ]
                   },
                   {
-                    "id": "loading_item-icon",
+                    "id": "loading_item_icon",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_item-content",
+                    "id": "loading_item_content",
                     "component": "Row",
                     "children": []
                   }
@@ -1089,20 +1089,20 @@
           "offsetMs": 43301,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
@@ -1111,26 +1111,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1139,51 +1139,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "loading_item-content"
+                      "item_lv",
+                      "loading_item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1201,7 +1201,7 @@
                     ]
                   },
                   {
-                    "id": "loading_item-content",
+                    "id": "loading_item_content",
                     "component": "Row",
                     "children": []
                   }
@@ -1216,30 +1216,30 @@
           "offsetMs": 43625,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "loading_item-title",
-                      "loading_item-meta"
+                      "loading_item_title",
+                      "loading_item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
@@ -1248,26 +1248,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1276,51 +1276,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1338,12 +1338,12 @@
                     ]
                   },
                   {
-                    "id": "loading_item-title",
+                    "id": "loading_item_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_item-meta",
+                    "id": "loading_item_meta",
                     "component": "Row",
                     "children": []
                   }
@@ -1358,37 +1358,37 @@
           "offsetMs": 43921,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "loading_item-meta"
+                      "item_title",
+                      "loading_item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -1398,26 +1398,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1426,51 +1426,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1488,7 +1488,7 @@
                     ]
                   },
                   {
-                    "id": "loading_item-meta",
+                    "id": "loading_item_meta",
                     "component": "Row",
                     "children": []
                   }
@@ -1503,42 +1503,42 @@
           "offsetMs": 44063,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal"
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -1548,26 +1548,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1576,51 +1576,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1648,34 +1648,34 @@
           "offsetMs": 44250,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
@@ -1683,10 +1683,10 @@
                     "wrap": "wrap"
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -1696,26 +1696,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1724,51 +1724,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1796,53 +1796,53 @@
           "offsetMs": 44471,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "loading_meta-ref",
-                      "loading_meta-branch",
-                      "loading_meta-review",
-                      "loading_meta-sep",
-                      "loading_meta-updated-label",
-                      "loading_meta-time"
+                      "loading_meta_ref",
+                      "loading_meta_branch",
+                      "loading_meta_review",
+                      "loading_meta_sep",
+                      "loading_meta_updated_label",
+                      "loading_meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -1852,26 +1852,26 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1880,51 +1880,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1942,32 +1942,32 @@
                     ]
                   },
                   {
-                    "id": "loading_meta-ref",
+                    "id": "loading_meta_ref",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-branch",
+                    "id": "loading_meta_branch",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-review",
+                    "id": "loading_meta_review",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-sep",
+                    "id": "loading_meta_sep",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-updated-label",
+                    "id": "loading_meta_updated_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-time",
+                    "id": "loading_meta_time",
                     "component": "Row",
                     "children": []
                   }
@@ -1982,53 +1982,53 @@
           "offsetMs": 44560,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "loading_meta-branch",
-                      "loading_meta-review",
-                      "loading_meta-sep",
-                      "loading_meta-updated-label",
-                      "loading_meta-time"
+                      "meta_ref",
+                      "loading_meta_branch",
+                      "loading_meta_review",
+                      "loading_meta_sep",
+                      "loading_meta_updated_label",
+                      "loading_meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -2038,34 +2038,34 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small"
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -2074,51 +2074,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -2136,27 +2136,27 @@
                     ]
                   },
                   {
-                    "id": "loading_meta-branch",
+                    "id": "loading_meta_branch",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-review",
+                    "id": "loading_meta_review",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-sep",
+                    "id": "loading_meta_sep",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-updated-label",
+                    "id": "loading_meta_updated_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-time",
+                    "id": "loading_meta_time",
                     "component": "Row",
                     "children": []
                   }
@@ -2171,53 +2171,53 @@
           "offsetMs": 44707,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "loading_meta-branch",
-                      "loading_meta-review",
-                      "loading_meta-sep",
-                      "loading_meta-updated-label",
-                      "loading_meta-time"
+                      "meta_ref",
+                      "loading_meta_branch",
+                      "loading_meta_review",
+                      "loading_meta_sep",
+                      "loading_meta_updated_label",
+                      "loading_meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -2227,15 +2227,15 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
@@ -2243,19 +2243,19 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -2264,51 +2264,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -2326,27 +2326,27 @@
                     ]
                   },
                   {
-                    "id": "loading_meta-branch",
+                    "id": "loading_meta_branch",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-review",
+                    "id": "loading_meta_review",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-sep",
+                    "id": "loading_meta_sep",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-updated-label",
+                    "id": "loading_meta_updated_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-time",
+                    "id": "loading_meta_time",
                     "component": "Row",
                     "children": []
                   }
@@ -2361,53 +2361,53 @@
           "offsetMs": 44866,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "loading_meta-review",
-                      "loading_meta-sep",
-                      "loading_meta-updated-label",
-                      "loading_meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "loading_meta_review",
+                      "loading_meta_sep",
+                      "loading_meta_updated_label",
+                      "loading_meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -2417,22 +2417,22 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     }
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
@@ -2440,19 +2440,19 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -2461,51 +2461,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -2523,22 +2523,22 @@
                     ]
                   },
                   {
-                    "id": "loading_meta-review",
+                    "id": "loading_meta_review",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-sep",
+                    "id": "loading_meta_sep",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-updated-label",
+                    "id": "loading_meta_updated_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-time",
+                    "id": "loading_meta_time",
                     "component": "Row",
                     "children": []
                   }
@@ -2553,53 +2553,53 @@
           "offsetMs": 45021,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "loading_meta-review",
-                      "loading_meta-sep",
-                      "loading_meta-updated-label",
-                      "loading_meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "loading_meta_review",
+                      "loading_meta_sep",
+                      "loading_meta_updated_label",
+                      "loading_meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -2609,23 +2609,23 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
@@ -2633,19 +2633,19 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -2654,51 +2654,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -2716,22 +2716,22 @@
                     ]
                   },
                   {
-                    "id": "loading_meta-review",
+                    "id": "loading_meta_review",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-sep",
+                    "id": "loading_meta_sep",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-updated-label",
+                    "id": "loading_meta_updated_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-time",
+                    "id": "loading_meta_time",
                     "component": "Row",
                     "children": []
                   }
@@ -2746,53 +2746,53 @@
           "offsetMs": 45207,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "loading_meta-sep",
-                      "loading_meta-updated-label",
-                      "loading_meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "loading_meta_sep",
+                      "loading_meta_updated_label",
+                      "loading_meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -2802,50 +2802,50 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     }
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -2854,51 +2854,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -2916,17 +2916,17 @@
                     ]
                   },
                   {
-                    "id": "loading_meta-sep",
+                    "id": "loading_meta_sep",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-updated-label",
+                    "id": "loading_meta_updated_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-time",
+                    "id": "loading_meta_time",
                     "component": "Row",
                     "children": []
                   }
@@ -2941,53 +2941,53 @@
           "offsetMs": 45308,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "loading_meta-sep",
-                      "loading_meta-updated-label",
-                      "loading_meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "loading_meta_sep",
+                      "loading_meta_updated_label",
+                      "loading_meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -2997,32 +2997,32 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     },
                     "size": "small",
                     "variant": "secondary"
@@ -3030,19 +3030,19 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -3051,51 +3051,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -3113,17 +3113,17 @@
                     ]
                   },
                   {
-                    "id": "loading_meta-sep",
+                    "id": "loading_meta_sep",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-updated-label",
+                    "id": "loading_meta_updated_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-time",
+                    "id": "loading_meta_time",
                     "component": "Row",
                     "children": []
                   }
@@ -3138,53 +3138,53 @@
           "offsetMs": 45662,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "meta-sep",
-                      "loading_meta-updated-label",
-                      "loading_meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "meta_sep",
+                      "loading_meta_updated_label",
+                      "loading_meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -3194,58 +3194,58 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     },
                     "size": "small",
                     "variant": "secondary"
                   },
                   {
-                    "id": "meta-sep",
+                    "id": "meta_sep",
                     "component": "Text",
-                    "text": "\u2022",
+                    "text": "•",
                     "size": "small"
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -3254,51 +3254,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -3316,12 +3316,12 @@
                     ]
                   },
                   {
-                    "id": "loading_meta-updated-label",
+                    "id": "loading_meta_updated_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_meta-time",
+                    "id": "loading_meta_time",
                     "component": "Row",
                     "children": []
                   }
@@ -3336,53 +3336,53 @@
           "offsetMs": 46015,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "meta-sep",
-                      "meta-updated-label",
-                      "loading_meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "meta_sep",
+                      "meta_updated_label",
+                      "loading_meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -3392,44 +3392,44 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     },
                     "size": "small",
                     "variant": "secondary"
                   },
                   {
-                    "id": "meta-sep",
+                    "id": "meta_sep",
                     "component": "Text",
-                    "text": "\u2022",
+                    "text": "•",
                     "size": "small"
                   },
                   {
-                    "id": "meta-updated-label",
+                    "id": "meta_updated_label",
                     "component": "Text",
                     "text": "Updated:",
                     "size": "small"
@@ -3437,19 +3437,19 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -3458,51 +3458,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -3520,7 +3520,7 @@
                     ]
                   },
                   {
-                    "id": "loading_meta-time",
+                    "id": "loading_meta_time",
                     "component": "Row",
                     "children": []
                   }
@@ -3535,53 +3535,53 @@
           "offsetMs": 46118,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "meta-sep",
-                      "meta-updated-label",
-                      "meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "meta_sep",
+                      "meta_updated_label",
+                      "meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -3591,51 +3591,51 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     },
                     "size": "small",
                     "variant": "secondary"
                   },
                   {
-                    "id": "meta-sep",
+                    "id": "meta_sep",
                     "component": "Text",
-                    "text": "\u2022",
+                    "text": "•",
                     "size": "small"
                   },
                   {
-                    "id": "meta-time",
+                    "id": "meta_time",
                     "component": "RelativeTime",
                     "datetime": {
-                      "path": "updatedAt"
+                      "@path": "updatedAt"
                     }
                   },
                   {
-                    "id": "meta-updated-label",
+                    "id": "meta_updated_label",
                     "component": "Text",
                     "text": "Updated:",
                     "size": "small"
@@ -3643,19 +3643,19 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -3664,51 +3664,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -3736,53 +3736,53 @@
           "offsetMs": 46282,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "meta-sep",
-                      "meta-updated-label",
-                      "meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "meta_sep",
+                      "meta_updated_label",
+                      "meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -3792,54 +3792,54 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     },
                     "size": "small",
                     "variant": "secondary"
                   },
                   {
-                    "id": "meta-sep",
+                    "id": "meta_sep",
                     "component": "Text",
-                    "text": "\u2022",
+                    "text": "•",
                     "size": "small"
                   },
                   {
-                    "id": "meta-time",
+                    "id": "meta_time",
                     "component": "RelativeTime",
                     "datetime": {
-                      "path": "updatedAt"
+                      "@path": "updatedAt"
                     },
                     "format": "datetime",
                     "month": "short",
                     "day": "numeric"
                   },
                   {
-                    "id": "meta-updated-label",
+                    "id": "meta_updated_label",
                     "component": "Text",
                     "text": "Updated:",
                     "size": "small"
@@ -3847,19 +3847,19 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -3868,51 +3868,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -3940,53 +3940,53 @@
           "offsetMs": 46616,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
                     "children": [
-                      "item-title",
-                      "item-meta"
+                      "item_title",
+                      "item_meta"
                     ]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "item-icon"
+                      "item_icon"
                     ]
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "meta-sep",
-                      "meta-updated-label",
-                      "meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "meta_sep",
+                      "meta_updated_label",
+                      "meta_time"
                     ]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -3996,47 +3996,47 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     },
                     "size": "small",
                     "variant": "secondary"
                   },
                   {
-                    "id": "meta-sep",
+                    "id": "meta_sep",
                     "component": "Text",
-                    "text": "\u2022",
+                    "text": "•",
                     "size": "small"
                   },
                   {
-                    "id": "meta-time",
+                    "id": "meta_time",
                     "component": "RelativeTime",
                     "datetime": {
-                      "path": "updatedAt"
+                      "@path": "updatedAt"
                     },
                     "format": "datetime",
                     "month": "short",
@@ -4047,7 +4047,7 @@
                     "second": "2-digit"
                   },
                   {
-                    "id": "meta-updated-label",
+                    "id": "meta_updated_label",
                     "component": "Text",
                     "text": "Updated:",
                     "size": "small"
@@ -4055,19 +4055,19 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
+                    "ariaLabel": "Open Pull Requests Header",
                     "children": [
-                      "ph-ta"
+                      "ph_ta"
                     ]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -4076,51 +4076,51 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
                     "children": [
-                      "ph-icon"
+                      "ph_icon"
                     ]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
                     "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
+                      "ph_lv",
+                      "ph_title",
+                      "ph_tv"
                     ]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
                     "children": [
-                      "ph-count"
+                      "ph_count"
                     ]
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
+                    "id": "pr_item",
+                    "component": "ActionListItem",
                     "children": [
-                      "item-lv",
-                      "item-content"
+                      "item_lv",
+                      "item_content"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -4148,7 +4148,7 @@
           "offsetMs": 47020,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4170,7 +4170,7 @@
           "offsetMs": 47212,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4194,7 +4194,7 @@
           "offsetMs": 47376,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4220,7 +4220,7 @@
           "offsetMs": 47559,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4248,7 +4248,7 @@
           "offsetMs": 47709,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4278,7 +4278,7 @@
           "offsetMs": 47869,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4309,7 +4309,7 @@
           "offsetMs": 48017,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4342,7 +4342,7 @@
           "offsetMs": 48182,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4377,7 +4377,7 @@
           "offsetMs": 48290,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4415,7 +4415,7 @@
           "offsetMs": 48455,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4454,7 +4454,7 @@
           "offsetMs": 48610,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4494,7 +4494,7 @@
           "offsetMs": 48768,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4536,7 +4536,7 @@
           "offsetMs": 49075,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4582,7 +4582,7 @@
           "offsetMs": 49152,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4629,7 +4629,7 @@
           "offsetMs": 49321,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4677,7 +4677,7 @@
           "offsetMs": 49393,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4727,7 +4727,7 @@
           "offsetMs": 49489,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4778,7 +4778,7 @@
           "offsetMs": 49650,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4833,7 +4833,7 @@
           "offsetMs": 49807,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4889,7 +4889,7 @@
           "offsetMs": 49964,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -4946,7 +4946,7 @@
           "offsetMs": 50140,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -5004,7 +5004,7 @@
           "offsetMs": 50291,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -5064,7 +5064,7 @@
           "offsetMs": 50455,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -5125,7 +5125,7 @@
           "offsetMs": 50622,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -5189,7 +5189,7 @@
           "offsetMs": 50780,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -5255,7 +5255,7 @@
           "offsetMs": 50937,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -5322,7 +5322,7 @@
           "offsetMs": 51123,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -5391,7 +5391,7 @@
           "offsetMs": 51280,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "value": {
@@ -5461,7 +5461,7 @@
           "offsetMs": 51449,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "my-open-prs",
                 "path": "/",
@@ -5532,5 +5532,8 @@
       "outcome": "completed",
       "durationMs": 51612
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

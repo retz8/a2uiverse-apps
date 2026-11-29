@@ -17,14 +17,14 @@ describe('RadioGroupValidationApi.schema', () => {
 
   it('accepts a bound (path) variant', () => {
     expect(
-      RadioGroupValidationApi.schema.safeParse({text: 'Message', variant: {path: '/status'}})
+      RadioGroupValidationApi.schema.safeParse({text: 'Message', variant: {'@path': '/status'}})
         .success,
     ).toBe(true);
   });
 
   it('accepts a bound (path) text', () => {
     expect(
-      RadioGroupValidationApi.schema.safeParse({text: {path: '/msg'}, variant: 'error'}).success,
+      RadioGroupValidationApi.schema.safeParse({text: {'@path': '/msg'}, variant: 'error'}).success,
     ).toBe(true);
   });
 

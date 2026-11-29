@@ -16,18 +16,18 @@ import {CATALOG, CATALOG_ID, Provider} from 'shop-b-catalog';
 
 ## Theme
 
-The Provider sets its design tokens and a small stylesheet on its own wrapper element, never on the page, so the theme stays inside the wrapper. The palette is neutral except for the accent, teal here and warm brown in [`shop-a-catalog`](../../shop-a/shop-a-catalog/), so the two stores can be told apart side by side. The accent sits on the primary colour and on the secondary ones a default button draws in: its text the accent, its hover a tint of it. The stylesheet holds only what no token reaches: a caption at its row's size and upright, and an `h3` with the browser's own space above and below it. Everything else keeps the basic catalog's defaults.
+The Provider sets its design tokens and a small stylesheet on its own wrapper element, never on the page, so the theme stays inside the wrapper. The palette is neutral except for the accent, teal here and warm brown in [`shop-a-catalog`](../../shop-a/shop-a-catalog/), so the two stores can be told apart side by side. The accent sits on the primary colour and on the secondary ones a default button draws in: its text the accent, its hover a tint of it. The stylesheet holds only what no token reaches: a caption at its row's size and upright, and a heading, written with Markdown's `#` marks, with the browser's own space above and below it. Everything else keeps the basic catalog's defaults.
 
 Light or dark follows the OS.
 
 ## Files
 
-| File                           | What it is                                                                   |
-| ------------------------------ | ---------------------------------------------------------------------------- |
-| `catalogs/v0.9.1/catalog.json` | the upstream basic catalog, with only its ids, title and description changed |
-| `src/catalog.ts`               | the runtime catalog: the basic components and functions                      |
-| `src/provider.tsx`             | the tokens, light and dark                                                   |
-| `src/theme.css`                | the stylesheet, scoped to the Provider's wrapper: what no token reaches      |
+| File                         | What it is                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| `catalogs/v1.0/catalog.json` | the upstream v1 basic catalog, with only its ids, title and description changed |
+| `src/catalog.ts`             | the runtime catalog: the basic components and functions                         |
+| `src/provider.tsx`           | the tokens, light and dark                                                      |
+| `src/theme.css`              | the stylesheet, scoped to the Provider's wrapper: what no token reaches         |
 
 ## Build and test
 
@@ -39,7 +39,7 @@ pnpm --filter shop-b-catalog check
 
 `check` packs the built package with Stellify in memory and runs the gate A2UIVerse runs when it installs the app; it writes nothing.
 
-**Keeping up with upstream.** `catalog.json` is a copy of upstream's basic catalog. A test compares it with the basic catalog of the pinned `@a2ui/web_core`, so bumping that version past an upstream change turns the build red. To fix it, copy the file again from upstream and restore the four changed fields (`$id`, `catalogId`, `title`, `description`).
+**Keeping up with upstream.** `catalog.json` is a copy of the v1 basic catalog document the pinned `@a2ui/web_core` ships. A test compares its `components`, `functions` and `$defs` with that document whole, so bumping that version past an upstream change turns the build red. To fix it, copy the three blocks again; the document's own fields (`$id`, `catalogId`, `title`, `description`, `protocolVersion`) stay as they are.
 
 ## Connecting to A2UIVerse
 

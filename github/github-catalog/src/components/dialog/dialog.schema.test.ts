@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import {DialogApi} from './dialog.schema.js';
 
-const fnAction = {functionCall: {call: 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
+const fnAction = {functionCall: {'@call': 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
 const eventAction = {event: {name: 'dialog-close', context: {}}};
 
 describe('DialogApi.schema', () => {
@@ -24,7 +24,7 @@ describe('DialogApi.schema', () => {
           {
             content: 'Delete',
             buttonType: 'danger',
-            disabled: {path: '/deleted'},
+            disabled: {'@path': '/deleted'},
             action: eventAction,
           },
           {content: 'Dismiss', buttonType: 'normal', action: fnAction},
@@ -41,8 +41,8 @@ describe('DialogApi.schema', () => {
   it('accepts bound (path) title and subtitle', () => {
     expect(
       DialogApi.schema.safeParse({
-        title: {path: '/dialog/title'},
-        subtitle: {path: '/dialog/subtitle'},
+        title: {'@path': '/dialog/title'},
+        subtitle: {'@path': '/dialog/subtitle'},
         closeAction: fnAction,
       }).success,
     ).toBe(true);
@@ -76,7 +76,7 @@ describe('DialogApi.schema', () => {
   });
 
   it('accepts a bound open path (two-way controlled visibility)', () => {
-    expect(DialogApi.schema.safeParse({title: 'T', open: {path: '/dialogOpen'}}).success).toBe(
+    expect(DialogApi.schema.safeParse({title: 'T', open: {'@path': '/dialogOpen'}}).success).toBe(
       true,
     );
   });

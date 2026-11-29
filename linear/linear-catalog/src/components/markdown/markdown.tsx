@@ -1,5 +1,5 @@
 import {useMemo} from 'react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {renderMarkdown} from '../../markdown.js';
 import {MarkdownApi} from './markdown.schema.js';
 

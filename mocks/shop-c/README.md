@@ -6,7 +6,7 @@ Halide Supply is a mock store beside [Shop A](../shop-a/) and [Shop B](../shop-b
 
 1. Its stock is [`mocks/dataset/products.json`](../dataset/products.json), which the other two stores read too: the same five cameras, with Halide Supply's own prices, ratings and trade prices.
 2. The [agent](agent/) is built on the Go A2A SDK, [`a2a-go`](https://github.com/a2aproject/a2a-go), rather than on the kit. It answers A2A 1.0 on gRPC, HTTP+JSON and JSON-RPC, signs members in by device code on its own sign-in page, serves each signed-in member a card of their own, and signs its cards.
-3. It has no catalog package. It paints in A2UI's basic catalog, which A2UIVerse holds for every app, so nothing is packed and nothing written for A2UIVerse alone is sent.
+3. It has no catalog package. It paints in the basic catalog of A2UI v1.0, which A2UIVerse holds for every app, so nothing is packed and nothing written for A2UIVerse alone is sent.
 
 ## Quick start
 

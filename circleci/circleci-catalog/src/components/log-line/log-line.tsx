@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {LogLineApi} from './log-line.schema.js';
 
 /** One line of output, as printed; its number is drawn by the log block's gutter. */

@@ -6,7 +6,7 @@ from itertools import count
 from pathlib import Path
 
 from a2ui_agent_kit.responses import fallback, load_fixture, stamp_surface
-from a2ui_agent_kit.versions import FIXTURE_VERSION
+from a2ui_agent_kit.versions import A2UI_VERSION
 
 _FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures" / "deterministic"
 _EVENT_FIXTURES = {
@@ -51,18 +51,18 @@ def _change_response(action: dict, surface_id: str) -> list[dict]:
     )
     return [
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "updateDataModel": {"surfaceId": surface_id, "path": "/view", "value": index},
         },
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "updateComponents": {
                 "surfaceId": surface_id,
                 "components": [
                     {
                         "id": "status",
                         "component": "Text",
-                        "text": f"✅ Now showing: {name} — server received index {index}",
+                        "text": f"✅ Now showing: {name}",
                     }
                 ],
             },
@@ -71,10 +71,10 @@ def _change_response(action: dict, surface_id: str) -> list[dict]:
 
 
 def _select_assigned_response(action: dict, surface_id: str) -> list[dict]:
-    """ActionList.Item `select`: echo the item's optimistic `context.assigned` write, then confirm.
+    """ActionListItem `select`: echo the item's optimistic `context.assigned` write, then confirm.
 
     The `select` event name is shared with the Radio/Select `select.json` fixture, but the
-    ActionList.Item variant echoes the received selection dynamically (like `change` echoes
+    ActionListItem variant echoes the received selection dynamically (like `change` echoes
     `selectedIndex`), so it is built here rather than from a static fixture. Dispatch is keyed on
     the presence of `context.assigned`, which only the ActionList item event carries; the Radio
     `select` (context `{value}`) still falls through to `select.json`.
@@ -82,11 +82,11 @@ def _select_assigned_response(action: dict, surface_id: str) -> list[dict]:
     assigned = action.get("context", {}).get("assigned", False)
     return [
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "updateDataModel": {"surfaceId": surface_id, "path": "/assigned", "value": assigned},
         },
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "updateComponents": {
                 "surfaceId": surface_id,
                 "components": [
@@ -102,7 +102,7 @@ def _select_assigned_response(action: dict, surface_id: str) -> list[dict]:
 
 
 def _label_select_response(action: dict, surface_id: str) -> list[dict]:
-    """SelectPanel.Item `label-select`: echo the item's optimistic `context.selected` write, then
+    """SelectPanelItem `label-select`: echo the item's optimistic `context.selected` write, then
     swap the always-rendered trigger label.
 
     Built dynamically (like `change` / the ActionList `select`) so the response reflects the actual
@@ -113,15 +113,15 @@ def _label_select_response(action: dict, surface_id: str) -> list[dict]:
     selected = action.get("context", {}).get("selected", False)
     return [
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "updateDataModel": {"surfaceId": surface_id, "path": "/sel/bug", "value": selected},
         },
         {
-            "version": FIXTURE_VERSION,
+            "version": A2UI_VERSION,
             "updateComponents": {
                 "surfaceId": surface_id,
                 "components": [
-                    {"id": "anchor-label", "component": "Text", "text": "✅ bug applied"}
+                    {"id": "anchor_label", "component": "Text", "text": "✅ bug applied"}
                 ],
             },
         },
@@ -146,17 +146,17 @@ def build_response(action: dict) -> list[dict]:
         # RadioGroup `select` (empty context): the group's runtime "which radio" value cannot be
         # captured statically, so the event honestly signals only "selection changed". Acknowledge
         # and lock the group (write /locked=true, swap the status Text). Keyed on empty context,
-        # which distinguishes it from the Radio (`{value}`), ActionList.Item (`{assigned}`), and
-        # UnderlineNav.Item (`{tab}`) `select` variants — all of which carry a non-empty context.
+        # which distinguishes it from the Radio (`{value}`), ActionListItem (`{assigned}`), and
+        # UnderlineNavItem (`{tab}`) `select` variants — all of which carry a non-empty context.
         return _stamp_surface(_load_fixture("radiogroup-select.json"), surface_id)
     if name == "select" and "assigned" in action.get("context", {}):
         return _select_assigned_response(action, surface_id)
     if name == "label-select":
         return _label_select_response(action, surface_id)
     if name == "select" and "tab" in action.get("context", {}):
-        # UnderlineNav.Item `select` (context `{tab}`): confirm the selection and refresh the
+        # UnderlineNavItem `select` (context `{tab}`): confirm the selection and refresh the
         # selected tab's count. Shares the `select` event name with the Radio (context `{value}`)
-        # and ActionList.Item (context `{assigned}`) variants; keyed on `tab`, which only this event
+        # and ActionListItem (context `{assigned}`) variants; keyed on `tab`, which only this event
         # carries. The response is fully canned (targets `tab-pulls`), so it loads a static fixture.
         return _stamp_surface(_load_fixture("underline-nav-select.json"), surface_id)
     fixture = _EVENT_FIXTURES.get(name)

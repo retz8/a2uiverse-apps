@@ -1,6 +1,6 @@
 import {type ReactNode} from 'react';
 import {FormControl as PrimerFormControl} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {FormControlApi} from './formcontrol.schema.js';
 import {renderSlottedChildList, type SlotMap} from '../../shared/slotted-child-list.js';
 

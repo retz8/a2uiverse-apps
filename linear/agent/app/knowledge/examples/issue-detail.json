@@ -3,15 +3,15 @@
   "intent": "Open ENG-212",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "createSurface": {
         "surfaceId": "issue-detail",
-        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json",
+        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json",
         "sendDataModel": true
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "issue-detail",
         "path": "/",
@@ -48,7 +48,7 @@
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateComponents": {
         "surfaceId": "issue-detail",
         "components": [
@@ -71,10 +71,10 @@
             "id": "header",
             "component": "ViewHeader",
             "context": {
-              "path": "/team"
+              "@path": "/team"
             },
             "title": {
-              "path": "/id"
+              "@path": "/id"
             }
           },
           {
@@ -95,7 +95,7 @@
             "id": "title",
             "component": "Text",
             "text": {
-              "path": "/title"
+              "@path": "/title"
             },
             "variant": "title"
           },
@@ -104,97 +104,97 @@
             "component": "Stack",
             "gap": "xs",
             "children": [
-              "status-prop",
-              "priority-prop",
-              "assignee-prop",
-              "labels-prop"
+              "status_prop",
+              "priority_prop",
+              "assignee_prop",
+              "labels_prop"
             ]
           },
           {
-            "id": "status-prop",
+            "id": "status_prop",
             "component": "Property",
             "label": "Status",
             "children": [
-              "status-icon",
-              "status-name"
+              "status_icon",
+              "status_name"
             ]
           },
           {
-            "id": "status-icon",
+            "id": "status_icon",
             "component": "StatusIcon",
             "status": {
-              "path": "/status"
+              "@path": "/status"
             },
             "type": {
-              "path": "/statusType"
+              "@path": "/statusType"
             }
           },
           {
-            "id": "status-name",
+            "id": "status_name",
             "component": "Text",
             "text": {
-              "path": "/status"
+              "@path": "/status"
             }
           },
           {
-            "id": "priority-prop",
+            "id": "priority_prop",
             "component": "Property",
             "label": "Priority",
             "children": [
-              "priority-icon",
-              "priority-name"
+              "priority_icon",
+              "priority_name"
             ]
           },
           {
-            "id": "priority-icon",
+            "id": "priority_icon",
             "component": "PriorityIcon",
             "priority": {
-              "path": "/priority"
+              "@path": "/priority"
             }
           },
           {
-            "id": "priority-name",
+            "id": "priority_name",
             "component": "Text",
             "text": {
-              "path": "/priority"
+              "@path": "/priority"
             }
           },
           {
-            "id": "assignee-prop",
+            "id": "assignee_prop",
             "component": "Property",
             "label": "Assignee",
             "children": [
-              "assignee-avatar",
-              "assignee-name"
+              "assignee_avatar",
+              "assignee_name"
             ]
           },
           {
-            "id": "assignee-avatar",
+            "id": "assignee_avatar",
             "component": "Avatar",
             "name": {
-              "path": "/assignee"
+              "@path": "/assignee"
             }
           },
           {
-            "id": "assignee-name",
+            "id": "assignee_name",
             "component": "Text",
             "text": {
-              "path": "/assignee"
+              "@path": "/assignee"
             }
           },
           {
-            "id": "labels-prop",
+            "id": "labels_prop",
             "component": "Property",
             "label": "Labels",
             "children": [
-              "labels-chip"
+              "labels_chip"
             ]
           },
           {
-            "id": "labels-chip",
+            "id": "labels_chip",
             "component": "Chip",
             "label": {
-              "path": "/labels"
+              "@path": "/labels"
             }
           },
           {
@@ -205,7 +205,7 @@
             "id": "description",
             "component": "Markdown",
             "text": {
-              "path": "/description"
+              "@path": "/description"
             }
           },
           {
@@ -213,49 +213,49 @@
             "component": "Section",
             "title": "Links",
             "children": [
-              "pr-list",
+              "pr_list",
               "branch"
             ]
           },
           {
-            "id": "pr-list",
+            "id": "pr_list",
             "component": "Stack",
             "gap": "xs",
             "children": {
               "path": "/pullRequests",
-              "componentId": "pr-row"
+              "componentId": "pr_row"
             }
           },
           {
-            "id": "pr-row",
+            "id": "pr_row",
             "component": "Stack",
             "direction": "horizontal",
             "gap": "s",
             "align": "center",
             "children": [
-              "pr-icon",
-              "pr-title",
-              "pr-number"
+              "pr_icon",
+              "pr_title",
+              "pr_number"
             ]
           },
           {
-            "id": "pr-icon",
+            "id": "pr_icon",
             "component": "Icon",
             "name": "pull-request"
           },
           {
-            "id": "pr-title",
+            "id": "pr_title",
             "component": "Text",
             "text": {
-              "path": "title"
+              "@path": "title"
             },
             "weight": "medium"
           },
           {
-            "id": "pr-number",
+            "id": "pr_number",
             "component": "Text",
             "text": {
-              "path": "number"
+              "@path": "number"
             },
             "variant": "caption"
           },
@@ -266,20 +266,20 @@
             "gap": "s",
             "align": "center",
             "children": [
-              "branch-icon",
-              "branch-name"
+              "branch_icon",
+              "branch_name"
             ]
           },
           {
-            "id": "branch-icon",
+            "id": "branch_icon",
             "component": "Icon",
             "name": "branch"
           },
           {
-            "id": "branch-name",
+            "id": "branch_name",
             "component": "Text",
             "text": {
-              "path": "/branch"
+              "@path": "/branch"
             },
             "variant": "caption"
           },
@@ -297,50 +297,50 @@
             "component": "Stack",
             "gap": "xs",
             "children": [
-              "comment-meta",
-              "comment-body"
+              "comment_meta",
+              "comment_body"
             ]
           },
           {
-            "id": "comment-meta",
+            "id": "comment_meta",
             "component": "Stack",
             "direction": "horizontal",
             "gap": "s",
             "align": "center",
             "children": [
-              "comment-avatar",
-              "comment-author",
-              "comment-when"
+              "comment_avatar",
+              "comment_author",
+              "comment_when"
             ]
           },
           {
-            "id": "comment-avatar",
+            "id": "comment_avatar",
             "component": "Avatar",
             "name": {
-              "path": "author"
+              "@path": "author"
             }
           },
           {
-            "id": "comment-author",
+            "id": "comment_author",
             "component": "Text",
             "text": {
-              "path": "author"
+              "@path": "author"
             },
             "weight": "medium"
           },
           {
-            "id": "comment-when",
+            "id": "comment_when",
             "component": "Text",
             "text": {
-              "path": "when"
+              "@path": "when"
             },
             "variant": "caption"
           },
           {
-            "id": "comment-body",
+            "id": "comment_body",
             "component": "Markdown",
             "text": {
-              "path": "body"
+              "@path": "body"
             }
           }
         ]

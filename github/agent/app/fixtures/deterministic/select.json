@@ -1,13 +1,20 @@
 [
   {
-    "version": "v0.9",
-    "updateDataModel": {"path": "/selected", "value": true}
+    "version": "1.0",
+    "updateDataModel": {
+      "path": "/selected",
+      "value": true
+    }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
-        {"id": "status", "component": "Text", "text": "✅ Selected — server received \"option-1\""}
+        {
+          "id": "status",
+          "component": "Text",
+          "text": "✅ Selected"
+        }
       ]
     }
   }

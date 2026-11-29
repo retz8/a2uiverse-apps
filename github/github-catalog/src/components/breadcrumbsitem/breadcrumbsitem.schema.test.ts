@@ -38,18 +38,19 @@ describe('BreadcrumbsItemApi.schema', () => {
   });
 
   it('accepts a data-binding for label (DynamicString)', () => {
-    expect(BreadcrumbsItemApi.schema.safeParse({label: {path: './name'}}).success).toBe(true);
+    expect(BreadcrumbsItemApi.schema.safeParse({label: {'@path': './name'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for href (DynamicString)', () => {
     expect(
-      BreadcrumbsItemApi.schema.safeParse({label: 'Home', href: {path: './url'}}).success,
+      BreadcrumbsItemApi.schema.safeParse({label: 'Home', href: {'@path': './url'}}).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for selected (DynamicBoolean)', () => {
     expect(
-      BreadcrumbsItemApi.schema.safeParse({label: 'Home', selected: {path: './current'}}).success,
+      BreadcrumbsItemApi.schema.safeParse({label: 'Home', selected: {'@path': './current'}})
+        .success,
     ).toBe(true);
   });
 });

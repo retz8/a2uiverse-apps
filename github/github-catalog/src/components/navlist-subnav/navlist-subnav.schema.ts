@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer NavList.SubNav, props-only. The nested navigation items
@@ -11,7 +11,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  *   is dropped).
  */
 export const NavListSubNavApi = {
-  name: 'NavList.SubNav',
+  name: 'NavListSubNav',
   schema: z
     .object({
       children: CommonSchemas.ChildList.optional(),

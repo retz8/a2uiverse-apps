@@ -22,7 +22,7 @@ describe('ActionListHeadingApi.schema', () => {
   });
 
   it('accepts a data-binding for text (DynamicString)', () => {
-    expect(ActionListHeadingApi.schema.safeParse({text: {path: '/title'}}).success).toBe(true);
+    expect(ActionListHeadingApi.schema.safeParse({text: {'@path': '/title'}}).success).toBe(true);
   });
 
   it('rejects unknown props (strict)', () => {

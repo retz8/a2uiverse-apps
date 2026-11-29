@@ -10,10 +10,10 @@ _ctx = catalog_context(CONFIG)
 def test_catalog_path_points_at_sibling_adapter():
     path = _ctx.catalog_json_path()
     assert isinstance(path, Path) and path.is_file()
-    assert path.parts[-3:] == ("catalogs", "v0.9.1", "catalog.json")
+    assert path.parts[-3:] == ("catalogs", "v1.0", "catalog.json")
 
 
 def test_catalog_id_and_supported_ids_agree():
     cid = _ctx.get_catalog().catalog_id
-    assert cid.endswith("github-catalog/catalogs/v0.9.1/catalog.json")
+    assert cid.endswith("github-catalog/catalogs/v1.0/catalog.json")
     assert _ctx.supported_catalog_ids() == [cid]

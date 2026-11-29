@@ -31,6 +31,6 @@ describe('NavListDescriptionApi.schema', () => {
   });
 
   it('accepts a data-binding for text (DynamicString)', () => {
-    expect(NavListDescriptionApi.schema.safeParse({text: {path: '/desc'}}).success).toBe(true);
+    expect(NavListDescriptionApi.schema.safeParse({text: {'@path': '/desc'}}).success).toBe(true);
   });
 });

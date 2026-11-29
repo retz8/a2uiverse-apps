@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import {ActionBar as PrimerActionBar} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {ActionBarApi} from './actionbar.schema.js';
 import {renderChildList} from '../../shared/child-list.js';
 

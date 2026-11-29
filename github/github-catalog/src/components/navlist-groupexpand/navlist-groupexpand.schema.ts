@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 import {ICON_NAMES} from '../icon/icon.schema.js';
 
 /**
@@ -50,7 +50,7 @@ const groupItemSchema = z
  *   `items[].data-expand-focus-target` are dropped).
  */
 export const NavListGroupExpandApi = {
-  name: 'NavList.GroupExpand',
+  name: 'NavListGroupExpand',
   schema: z
     .object({
       items: z.array(groupItemSchema),

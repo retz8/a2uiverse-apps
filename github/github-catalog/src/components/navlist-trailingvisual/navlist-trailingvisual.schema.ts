@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer NavList.TrailingVisual, props-only. A visual element, such
@@ -11,7 +11,7 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  *   spread is dropped).
  */
 export const NavListTrailingVisualApi = {
-  name: 'NavList.TrailingVisual',
+  name: 'NavListTrailingVisual',
   schema: z
     .object({
       children: CommonSchemas.ChildList.optional(),

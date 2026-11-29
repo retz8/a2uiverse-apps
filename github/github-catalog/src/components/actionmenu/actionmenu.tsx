@@ -1,7 +1,7 @@
 import {Fragment, forwardRef, type ComponentType, type ReactNode} from 'react';
 import {ActionMenu as PrimerActionMenu} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
-import type {ComponentContext} from '@a2ui/web_core/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
+import type {ComponentContext} from '@a2ui/web_core/v1_0';
 import {ActionMenuApi} from './actionmenu.schema.js';
 import {childComponentId} from '../../shared/child-list.js';
 
@@ -20,8 +20,8 @@ type SlotComponent = {__SLOT__?: symbol};
  * marker: `ActionMenu.Button` (MenuButton) and `ActionMenu.Anchor`.
  */
 const TRIGGER_SLOTS: Record<string, SlotComponent> = {
-  'ActionMenu.Button': PrimerActionMenu.Button as unknown as SlotComponent,
-  'ActionMenu.Anchor': PrimerActionMenu.Anchor as unknown as SlotComponent,
+  ActionMenuButton: PrimerActionMenu.Button as unknown as SlotComponent,
+  ActionMenuAnchor: PrimerActionMenu.Anchor as unknown as SlotComponent,
 };
 
 /**

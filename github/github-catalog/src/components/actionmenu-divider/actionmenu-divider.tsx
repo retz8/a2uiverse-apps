@@ -1,5 +1,5 @@
 import {ActionMenu as PrimerActionMenu} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {ActionMenuDividerApi} from './actionmenu-divider.schema.js';
 
 /** Resolved props: none — Divider is a self-contained separator. */

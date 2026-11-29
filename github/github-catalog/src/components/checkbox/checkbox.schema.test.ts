@@ -35,18 +35,18 @@ describe('CheckboxApi.schema', () => {
   });
 
   it('accepts a data-binding for checked (DynamicBoolean)', () => {
-    expect(CheckboxApi.schema.safeParse({checked: {path: '/notify'}}).success).toBe(true);
+    expect(CheckboxApi.schema.safeParse({checked: {'@path': '/notify'}}).success).toBe(true);
   });
 
   it('accepts a data-binding for indeterminate (DynamicBoolean)', () => {
     expect(
-      CheckboxApi.schema.safeParse({checked: false, indeterminate: {path: '/partial'}}).success,
+      CheckboxApi.schema.safeParse({checked: false, indeterminate: {'@path': '/partial'}}).success,
     ).toBe(true);
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
     expect(
-      CheckboxApi.schema.safeParse({checked: false, disabled: {path: '/locked'}}).success,
+      CheckboxApi.schema.safeParse({checked: false, disabled: {'@path': '/locked'}}).success,
     ).toBe(true);
   });
 });

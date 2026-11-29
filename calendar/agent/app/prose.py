@@ -99,13 +99,13 @@ WORKFLOW_DESCRIPTION = (
     "and they cost several times the components. A template's rows are still individually "
     "actionable: put the action on the row component and DATA-BIND ITS EVENT CONTEXT by "
     'relative path — {"action": {"event": {"name": "open-event", "context": {"eventId": '
-    '{"path": "id"}}}}} — which gives every row the same action carrying its own target. '
+    '{"@path": "id"}}}}} — which gives every row the same action carrying its own target. '
     "Inside a template an enum-typed property cannot vary per row: fold that state into a "
     "bound text field, or, where the differing property is the row's icon, emit ONE TEMPLATE "
     "PER ROW SHAPE — each with its own literal icon over its own slice of the data. Unrolling "
     "a whole collection is a last resort for rows that genuinely differ in structure, never a "
     "way to vary one property. Bind item fields inside a template with RELATIVE paths — "
-    '{"path": "summary"}, never {"path": "/summary"}; a leading slash resolves from the '
+    '{"@path": "summary"}, never {"@path": "/summary"}; a leading slash resolves from the '
     "surface root, not the item."
 )
 
@@ -132,7 +132,7 @@ SHELL_DESCRIPTION = (
     "treated as one. A declared question must carry at least one action — something the user "
     "can answer with — or it is rejected and retried. Compose it as a Card like any other "
     "surface; it stays in its slot, and you emit no overlay of your own. "
-    "A proposal is as wide as what it holds: put its Surface inside a vertical Stack with "
+    "A proposal is as wide as what it holds: put its SurfaceContainer inside a vertical Stack with "
     'align "start", so it is not stretched across the slot. '
     "One kind of turn deliberately paints nothing: there is nothing to show that is not "
     "already on screen. That covers an invitation answer whose "

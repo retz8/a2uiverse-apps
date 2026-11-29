@@ -18,7 +18,7 @@ import {CATALOG, CATALOG_ID, Provider} from '__PACKAGE_NAME__';
 
 The Provider sets its design tokens and a small stylesheet on its own wrapper element, never on the page, so the theme stays inside the wrapper. Light or dark follows the OS.
 
-TODO: the scaffold starts from a neutral palette. Put __DISPLAY_NAME__'s own tokens in `src/provider.tsx`, the accent on the primary colour and on the secondary ones a default button draws in. Add a rule to `src/theme.css` only where no token reaches; it holds a caption at its row's size and upright, and an `h3` with the browser's own space above and below it.
+TODO: the scaffold starts from a neutral palette. Put __DISPLAY_NAME__'s own tokens in `src/provider.tsx`, the accent on the primary colour and on the secondary ones a default button draws in. Add a rule to `src/theme.css` only where no token reaches; it holds a caption at its row's size and upright, and a heading, written with Markdown's `#` marks, with the browser's own space above and below it.
 
 When the basic components can't show something __DISPLAY_NAME__ needs, such as a status coloured per row, add a component of your own beside them.
 
@@ -26,7 +26,7 @@ When the basic components can't show something __DISPLAY_NAME__ needs, such as a
 
 | File                           | What it is                                                                   |
 | ------------------------------ | ---------------------------------------------------------------------------- |
-| `catalogs/v0.9.1/catalog.json` | the upstream basic catalog, with only its ids, title and description changed |
+| `catalogs/v1.0/catalog.json`   | the upstream v1 basic catalog, with only its ids, title and description changed |
 | `src/catalog.ts`               | the runtime catalog: the basic components and functions                      |
 | `src/provider.tsx`             | the tokens, light and dark                                                   |
 | `src/theme.css`                | the stylesheet, scoped to the Provider's wrapper: what no token reaches      |
@@ -43,7 +43,7 @@ pnpm check
 
 `check` packs the built package with Stellify in memory and runs the gate A2UIVerse runs when it installs the app; it writes nothing.
 
-**Keeping up with upstream.** `catalog.json` is a copy of upstream's basic catalog. A test compares it with the basic catalog of the pinned `@a2ui/web_core`, so bumping that version past an upstream change turns the build red. To fix it, copy the file again from upstream and restore the four changed fields (`$id`, `catalogId`, `title`, `description`).
+**Keeping up with upstream.** `catalog.json` is a copy of the v1 basic catalog document the pinned `@a2ui/web_core` ships. A test compares its `components`, `functions` and `$defs` with that document whole, so bumping that version past an upstream change turns the build red. To fix it, copy the three blocks again; the document's own fields (`$id`, `catalogId`, `title`, `description`, `protocolVersion`) stay as they are.
 
 ## Connecting to A2UIVerse
 

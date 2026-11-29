@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CommonSchemas} from '@a2ui/web_core/v0_9';
+import {CommonSchemas} from '@a2ui/web_core/v1_0';
 
 /**
  * Runtime (zod) representation of Primer UnderlineNav.Item, props-only (component name
@@ -13,8 +13,8 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  *   `NavList.Item` (href-only), the item documents `onSelect`, so it carries an optional `Action`
  *   alongside its optional `href` — the family's sole agent site.
  * - `href` is the tab's navigation target (`DynamicString`, optional).
- * - `aria-current` marks the current page/location (the string tokens; `boolean` `true`/`false`
- *   collapse to `'true'`/`'false'` — the NavList.Item precedent).
+ * - `ariaCurrent` (Primer's `aria-current`) marks the current page/location (the string tokens;
+ *   `boolean` `true`/`false` collapse to `'true'`/`'false'` — the NavList.Item precedent).
  * - `leadingVisual` is an element-typed slot carried as a `ComponentId` child (the `Icon` leaf).
  * - `counter` is a display value -> `DynamicString` even when usually numeric (the Button `count`
  *   precedent).
@@ -22,15 +22,13 @@ import {CommonSchemas} from '@a2ui/web_core/v0_9';
  *   the rest of the host-element spread are dropped).
  */
 export const UnderlineNavItemApi = {
-  name: 'UnderlineNav.Item',
+  name: 'UnderlineNavItem',
   schema: z
     .object({
       text: CommonSchemas.DynamicString,
       action: CommonSchemas.Action.optional(),
       href: CommonSchemas.DynamicString.optional(),
-      'aria-current': z
-        .enum(['page', 'step', 'location', 'date', 'time', 'true', 'false'])
-        .optional(),
+      ariaCurrent: z.enum(['page', 'step', 'location', 'date', 'time', 'true', 'false']).optional(),
       leadingVisual: CommonSchemas.ComponentId.optional(),
       counter: CommonSchemas.DynamicString.optional(),
     })

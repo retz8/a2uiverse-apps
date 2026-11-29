@@ -1,6 +1,6 @@
 import {useMemo, type ReactNode} from 'react';
 import {AvatarStack as PrimerAvatarStack} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {AvatarStackApi} from './avatarstack.schema.js';
 import {AvatarStackItemContext} from '../../shared/avatar-stack-context.js';
 

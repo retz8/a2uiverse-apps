@@ -1,6 +1,6 @@
 import type {ChangeEvent} from 'react';
 import {Checkbox as PrimerCheckbox} from '@primer/react';
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {useFormControlInputProps} from '../../shared/form-control-forwarding.js';
 import {CheckboxApi} from './checkbox.schema.js';
 

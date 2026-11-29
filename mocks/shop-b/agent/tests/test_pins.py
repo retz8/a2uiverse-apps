@@ -57,6 +57,6 @@ def test_every_tree_roots_at_the_id_the_renderer_expects(tree):
 def test_the_catalogue_binds_its_rows_by_template_with_relative_paths():
     by_id = {c["id"]: c for c in surfaces.list_tree()}
     assert by_id["rows"]["children"] == {"path": "/items", "componentId": "row"}
-    assert by_id["row-name"]["text"] == {"path": "name"}
+    assert by_id["row_name"]["text"] == {"@path": "name"}
     # Every row carries the same action pointed at its own camera.
-    assert by_id["row"]["action"]["event"]["context"] == {"cameraId": {"path": "id"}}
+    assert by_id["row"]["action"]["event"]["context"] == {"cameraId": {"@path": "id"}}

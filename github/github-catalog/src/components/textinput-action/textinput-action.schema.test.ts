@@ -28,7 +28,7 @@ describe('TextInputActionApi.schema', () => {
   it('accepts a functionCall action', () => {
     expect(
       TextInputActionApi.schema.safeParse({
-        action: {functionCall: {call: 'consoleLog', args: {message: 'hi'}}},
+        action: {functionCall: {'@call': 'consoleLog', args: {message: 'hi'}}},
       }).success,
     ).toBe(true);
   });
@@ -48,8 +48,8 @@ describe('TextInputActionApi.schema', () => {
   });
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
-    expect(TextInputActionApi.schema.safeParse({action, disabled: {path: '/locked'}}).success).toBe(
-      true,
-    );
+    expect(
+      TextInputActionApi.schema.safeParse({action, disabled: {'@path': '/locked'}}).success,
+    ).toBe(true);
   });
 });

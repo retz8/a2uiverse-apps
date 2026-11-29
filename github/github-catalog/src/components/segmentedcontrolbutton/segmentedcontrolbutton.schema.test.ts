@@ -19,12 +19,14 @@ describe('SegmentedControlButtonApi.schema', () => {
   });
 
   it('accepts a path-bound label (DynamicString)', () => {
-    expect(SegmentedControlButtonApi.schema.safeParse({label: {path: '/name'}}).success).toBe(true);
+    expect(SegmentedControlButtonApi.schema.safeParse({label: {'@path': '/name'}}).success).toBe(
+      true,
+    );
   });
 
   it('accepts a path-bound disabled (DynamicBoolean)', () => {
     expect(
-      SegmentedControlButtonApi.schema.safeParse({label: 'Raw', disabled: {path: '/locked'}})
+      SegmentedControlButtonApi.schema.safeParse({label: 'Raw', disabled: {'@path': '/locked'}})
         .success,
     ).toBe(true);
   });

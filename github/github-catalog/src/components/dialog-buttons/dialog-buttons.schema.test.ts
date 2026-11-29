@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import {DialogButtonsApi} from './dialog-buttons.schema.js';
 
-const fnAction = {functionCall: {call: 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
+const fnAction = {functionCall: {'@call': 'consoleLog', args: {message: 'm'}, returnType: 'void'}};
 const eventAction = {event: {name: 'save-changes', context: {}}};
 
 describe('DialogButtonsApi.schema', () => {
@@ -24,8 +24,8 @@ describe('DialogButtonsApi.schema', () => {
             content: 'Go',
             action: fnAction,
             autoFocus: true,
-            disabled: {path: '/busy'},
-            loading: {path: '/busy'},
+            disabled: {'@path': '/busy'},
+            loading: {'@path': '/busy'},
           },
         ],
       }).success,

@@ -19,7 +19,7 @@ _GUIDANCE = CONFIG.brand_guidance_path.read_text(encoding="utf-8")
 _COMPONENTS = json.loads(CONFIG.catalog_path.read_text(encoding="utf-8"))["components"]
 
 # The two components a surface's title is sized on.
-_TITLES = ("Heading", "PageHeader.TitleArea")
+_TITLES = ("Heading", "PageHeaderTitleArea")
 
 
 def _bullets(text: str) -> list[str]:

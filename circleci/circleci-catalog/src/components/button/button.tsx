@@ -1,4 +1,4 @@
-import {createComponentImplementation} from '@a2ui/react/v0_9';
+import {createComponentImplementation} from '@a2ui/react';
 import {ButtonApi} from './button.schema.js';
 
 type ButtonViewProps = {
