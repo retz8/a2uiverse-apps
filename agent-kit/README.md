@@ -233,9 +233,9 @@ CONFIG = AgentAppConfig(..., catalog_path=NEW_CATALOG_JSON, old_catalog_line=OLD
 With an old line:
 
 - The card names both ids, newest first. The kit won't start if both are the same id.
-- A turn is painted in the newest id the client renders, or the newest when the client sends no capabilities.
-- An action is answered in the id of the surface it came from. If the client no longer renders that id, the answer is a new surface in the newest one; in deterministic mode, the line's answers stand as written. The kit knows a surface's id only from the `createSurface` it sent since it last started: an action on an older surface takes the newest line.
-- A client that renders neither id gets no UI, only "<App name> has changed and can't show this here."
+- A turn is painted in the newest id the renderer renders, or the newest when the renderer sends no capabilities.
+- An action is answered in the id of the surface it came from. If the renderer no longer renders that id, the answer is a new surface in the newest one; in deterministic mode, the line's answers stand as written. The kit knows a surface's id only from the `createSurface` it sent since it last started: an action on an older surface takes the newest line.
+- A renderer that renders neither id gets no UI, only "<App name> has changed and can't show this here."
 
 ## Previewing for the marketplace
 

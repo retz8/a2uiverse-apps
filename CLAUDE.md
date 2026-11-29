@@ -11,7 +11,7 @@
 
 This file (`CLAUDE.md`) holds only the **operational rules** not covered elsewhere.
 
-`a2uiverse-apps` holds the **vendor apps** of A2UIVerse — all of them external apps; there are no internal agents. Each app is an A2A agent backed by its vendor's **official public MCP server**, painting its own UI with A2UI, installed into A2UIVerse from its agent's card with its catalog packed by Stellify, A2UIVerse's pack tool. A vendor catalog is its own component vocabulary in its vendor's design language, as GitHub's is Primer — very similar to the product without imitating it: no exact colors unless the vendor discloses them publicly, no product icons, no logos (`../a2uiverse/SPEC.md` §9.2). Shop A, Shop B and the scaffolder's `basic` template carry the themed basic catalog: the A2UI basic catalog under its `--a2ui-*` tokens, appending product components only for what the basic vocabulary cannot express. Every agent built on the kit runs in one of three modes, `deterministic`, `stub`, `live`, answering JSON-RPC and HTTP+JSON on its port and gRPC on its gRPC port, 100 above it. This repo is a **downstream consumer** of the A2UI and A2A protocols — not the protocol repo. The protocol, schemas, and standard catalogs live in the sibling fork at `../A2UI/`, which tracks `a2ui-project/a2ui` via its `upstream` remote. Read the spec from the `upstream/main` ref (see §2), not the fork's working tree.
+`a2uiverse-apps` holds the **vendor apps** of A2UIVerse — all of them external apps; there are no internal agents. Each app is an A2A agent backed by its vendor's **official public MCP server**, painting its own UI with A2UI, installed into A2UIVerse from its agent's card with its catalog packed by Stellify, A2UIVerse's pack tool. A vendor catalog is its own component vocabulary in its vendor's design language, as GitHub's is Primer — very similar to the product without imitating it: no exact colors unless the vendor discloses them publicly, no product icons, no logos (`../a2uiverse/SPEC.md` §9.2). Shop A, Shop B and the scaffolder's `basic` template carry the themed basic catalog: the A2UI basic catalog under its `--a2ui-*` tokens, appending product components only for what the basic vocabulary cannot express. Every agent built on the kit runs in one of three modes, `deterministic`, `stub`, `live`, answering JSON-RPC and HTTP+JSON on its port and gRPC on its gRPC port, 100 above it. This repo is a **downstream consumer** of the A2UI and A2A protocols — not the protocol repo. The protocol, schemas, and standard catalogs live in the sibling fork at `../A2UI/`, which tracks `a2ui-project/a2ui` via its `upstream` remote. Read the spec at commit `7a776e7a4` (see §2), not the fork's working tree.
 
 ### The one rule
 
@@ -47,7 +47,7 @@ Mocks are kept rather than deleted once the work that motivated them lands: they
 Key capabilities:
 
 - **Streaming UI:** Progressive rendering of components and values on the fly to minimize latency.
-- **Two-Way Data Binding:** Seamless state synchronization between client and agent.
+- **Two-Way Data Binding:** Seamless state synchronization between renderer and agent.
 - **Local Function Evaluation:** Execution of validation/logic functions registered in Component Catalogs.
 
 ---
@@ -56,14 +56,14 @@ Key capabilities:
 
 This project targets a single protocol version at a time.
 
-- **Authority Rule:** Default to version **v0.9.1** as the primary authority, unless the user specifies otherwise.
-- **Refresh the spec:** Include the phrase **"sync spec"** in your prompt. A `UserPromptSubmit` hook (`.claude/hooks/sync-spec-hook.sh`, wired in `.claude/settings.json`) runs a non-destructive `git fetch upstream` that updates the `upstream/main` ref without touching the fork's working tree or branch.
-- Do not hardcode schema contents; read them from the `upstream/main` ref dynamically.
-- **How to read the spec.** From the `upstream/main` ref of `../A2UI`, never its working tree, which is usually on a feature branch:
-  - list a tree: `git -C ../A2UI ls-tree -r --name-only upstream/main specification/ catalogs/`
-  - read a file in full: `git -C ../A2UI show upstream/main:specification/v0_9_1/json/server_to_client.json`
-  - search: `git -C ../A2UI grep <pattern> upstream/main -- specification/ catalogs/`
-- **Critical sources of truth**, each read in full for the targeted version. Under `specification/<version>/`: the JSON schemas (`json/server_to_client.json` for stream envelopes, `client_to_server.json` for action events, `common_types.json` for the dynamic binding primitives and the other `$defs`); the protocol semantics (`docs/a2ui_protocol.md`); the SDK architecture (`docs/sdks_spec.md`: the core SDK, the inference SDK, the framework adapters); custom functions (`docs/a2ui_custom_functions.md`); the conformance suite (`test/`) the sdk's validator is measured against. Under the repo's `catalogs/<name>/<version>/`, the version folder `v0_9`, `v0_9_1` or `v1`: the catalogs (`catalog.json`; the basic catalog is the structural reference when authoring one) and the basic catalog implementation guide (`catalogs/basic/<version>/basic_catalog_implementation_guide.md`).
+- **Authority Rule:** Default to version **v1.0** as the primary authority, read at commit `7a776e7a4` of `../A2UI`, the commit the pinned releases (`@a2ui/web_core` and `@a2ui/react` 0.16.1, `a2ui-agent-sdk` 0.12.1, `a2ui-core` 0.7.1) were released from, unless the user specifies otherwise. When a pin moves to a later release, the commit named here moves with it.
+- **Refresh the spec:** Include the phrase **"sync spec"** in your prompt. A `UserPromptSubmit` hook (`.claude/hooks/sync-spec-hook.sh`, wired in `.claude/settings.json`) runs a non-destructive `git fetch upstream` that updates the `upstream/main` ref without touching the fork's working tree or branch. `upstream/main` is what the upstream check reads for releases and changes after the pinned ones, never the authority.
+- Do not hardcode schema contents; read them at `7a776e7a4` dynamically.
+- **How to read the spec.** At commit `7a776e7a4` of `../A2UI`, never its working tree, which is usually on a feature branch:
+  - list a tree: `git -C ../A2UI ls-tree -r --name-only 7a776e7a4 specification/v1_0 catalogs/basic/v1`
+  - read a file in full: `git -C ../A2UI show 7a776e7a4:specification/v1_0/json/agent_to_renderer.json`
+  - search: `git -C ../A2UI grep <pattern> 7a776e7a4 -- specification/v1_0 catalogs/basic/v1`
+- **Critical sources of truth**, each read in full. Under `specification/v1_0/`: the JSON schemas (`json/agent_to_renderer.json` for the messages an agent sends, with its list forms `agent_to_renderer_list.json` and `agent_to_renderer_list_wrapper.json`; `json/renderer_to_agent.json` for the messages a renderer sends, with `renderer_to_agent_list.json` and `renderer_to_agent_list_wrapper.json`; `json/common_types.json` for the dynamic binding primitives and the other `$defs`; `json/renderer_capabilities.json` for the capabilities a renderer sends, `json/renderer_data_model.json` for the data models it sends, `json/agent_capabilities.json` for what an agent advertises, and `json/catalog_definition.json` for a catalog document); the protocol semantics (`docs/a2ui_protocol.md`); the SDK architecture (`docs/sdks_spec.md`: the core SDK, the inference SDK, the framework adapters); custom functions (`docs/a2ui_custom_functions.md`); the changes from v0.9 (`docs/evolution_guide.md`); the A2A extension (`extensions/a2a/docs/a2ui_extension_specification.md`). Under `catalogs/basic/v1/`: the basic catalog (`catalog.json`, the structural reference when authoring a catalog) and its implementation guide (`basic_catalog_implementation_guide.md`).
 
 ---
 

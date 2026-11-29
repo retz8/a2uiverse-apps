@@ -44,7 +44,7 @@ src/
   catalog.ts                   assembles CATALOG
   catalog.registry.ts          the list of components and functions the tests walk
   components/<name>/           <name>.schema.ts (zod), <name>.tsx (render), index.ts
-  functions/                   one file per client-side function
+  functions/                   one file per renderer-side function
   provider.tsx + theme.css     the Provider and its stylesheet
 ```
 

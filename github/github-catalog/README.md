@@ -6,7 +6,7 @@ It is a custom catalog, as Gmail's, Calendar's, CircleCI's and Linear's are; onl
 
 ## What's in it
 
-**146 components and 19 client-side functions.** The components cover text and labels, buttons and toolbars, form controls, lists and menus, containers, navigation, page layouts and overlays, each with its compound children (`ActionListItem`, `PageHeaderTitle`, …). The functions are local effects, validations, formatting and boolean logic that run without a round trip to the agent.
+**146 components and 19 renderer-side functions.** The components cover text and labels, buttons and toolbars, form controls, lists and menus, containers, navigation, page layouts and overlays, each with its compound children (`ActionListItem`, `PageHeaderTitle`, …). The functions are local effects, validations, formatting and boolean logic that run without a round trip to the agent.
 
 A2UI v1.0 names components and properties as identifiers, so a Primer compound child loses its dot (`ActionList.Item` is `ActionListItem`) and a Primer `aria-*` prop is camelCase (`aria-label` is `ariaLabel`). The icon-only controls require `accessibility`, a property of their own, written under that bare key.
 
@@ -52,7 +52,7 @@ src/
   catalog.ts                   assembles CATALOG
   catalog.registry.ts          the list of components and functions the tests walk
   components/<name>/           <name>.schema.ts (zod) and <name>.tsx (Primer render), with tests
-  functions/                   one file per client-side function, with tests
+  functions/                   one file per renderer-side function, with tests
   shared/                      helpers shared across components
   primer-children.css          Primer's rules between a parent and its children, restated for children that are components of their own
   primer-narrow.css            Primer's narrow page layout, keyed to the fragment's width

@@ -2,7 +2,7 @@
 
 Apps for [A2UIVerse](https://github.com/retz8/a2uiverse): agents for GitHub, Gmail, Google Calendar, CircleCI and Linear that answer your questions with UI instead of text, each drawn in its product's own look. Beside them sit the kit they're built on, a scaffolder for new apps, and three mock stores.
 
-**App = MCP server + Agentic BFF + A2UI catalog.** The vendor runs the MCP server, where your data lives. The **agent** is an [A2A](https://github.com/a2aproject/A2A) agent that takes a question, calls the MCP server, and answers with UI it generates in [A2UI](https://a2ui.org). The **catalog** is the A2UI components that UI is built from, in the product's look: the schema the agent writes against, and the React implementation a client draws it with.
+**App = MCP server + Agentic BFF + A2UI catalog.** The vendor runs the MCP server, where your data lives. The **agent** is an [A2A](https://github.com/a2aproject/A2A) agent that takes a question, calls the MCP server, and answers with UI it generates in [A2UI](https://a2ui.org). The **catalog** is the A2UI components that UI is built from, in the product's look: the schema the agent writes against, and the React implementation a renderer draws it with.
 
 ## Run an app
 
@@ -46,16 +46,18 @@ The three **mock stores** exist for testing A2UIVerse. All three read one datase
 
 ### What each agent is built with
 
-| App                          | Built on                 | A2A SDK         | A2A it answers                               | First path           | A2UI versions | Catalog                               | Sign-in                | Data behind it               |
-| ---------------------------- | ------------------------ | --------------- | -------------------------------------------- | -------------------- | ------------- | ------------------------------------- | ---------------------- | ---------------------------- |
-| [GitHub](github/)            | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | gRPC at A2A 1.0      | `1.0`         | custom                                | OAuth by redirect      | GitHub's MCP server          |
-| [Gmail](gmail/)              | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | HTTP+JSON at A2A 1.0 | `1.0`         | custom                                | OAuth by redirect      | Google's Gmail MCP server    |
-| [Google Calendar](calendar/) | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | JSON-RPC at A2A 0.3  | `1.0`         | custom                                | OAuth by redirect      | Google's Calendar MCP server |
-| [CircleCI](circleci/)        | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | JSON-RPC at A2A 1.0  | `1.0`         | custom                                | OAuth by redirect      | CircleCI's MCP server        |
-| [Linear](linear/)            | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | HTTP+JSON at A2A 0.3 | `1.0`         | custom                                | OAuth by redirect      | Linear's MCP server          |
-| [Shop A](mocks/shop-a/)      | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | JSON-RPC at A2A 1.0  | `1.0`         | basic, themed                         | none                   | the mock stores' dataset     |
-| [Shop B](mocks/shop-b/)      | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | gRPC at A2A 0.3      | `1.0`         | basic, themed                         | an API key in a header | the mock stores' dataset     |
-| [Shop C](mocks/shop-c/)      | by hand, in Go           | `a2a-go` v2.8.0 | 1.0 alone, on gRPC, HTTP+JSON and JSON-RPC   | gRPC at A2A 1.0      | `1.0`         | basic, the public one, nothing packed | OAuth by device code   | the mock stores' dataset     |
+Every app speaks A2UI v1.0 alone, Shop C, written by hand, among them.
+
+| App                          | Built on                 | A2A SDK         | A2A it answers                               | First path           | Catalog                               | Sign-in                | Data behind it               |
+| ---------------------------- | ------------------------ | --------------- | -------------------------------------------- | -------------------- | ------------------------------------- | ---------------------- | ---------------------------- |
+| [GitHub](github/)            | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | gRPC at A2A 1.0      | custom                                | OAuth by redirect      | GitHub's MCP server          |
+| [Gmail](gmail/)              | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | HTTP+JSON at A2A 1.0 | custom                                | OAuth by redirect      | Google's Gmail MCP server    |
+| [Google Calendar](calendar/) | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | JSON-RPC at A2A 0.3  | custom                                | OAuth by redirect      | Google's Calendar MCP server |
+| [CircleCI](circleci/)        | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | JSON-RPC at A2A 1.0  | custom                                | OAuth by redirect      | CircleCI's MCP server        |
+| [Linear](linear/)            | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | HTTP+JSON at A2A 0.3 | custom                                | OAuth by redirect      | Linear's MCP server          |
+| [Shop A](mocks/shop-a/)      | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | JSON-RPC at A2A 1.0  | basic, themed                         | none                   | the mock stores' dataset     |
+| [Shop B](mocks/shop-b/)      | the agent kit, in Python | `a2a-sdk` 1.x   | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | gRPC at A2A 0.3      | basic, themed                         | an API key in a header | the mock stores' dataset     |
+| [Shop C](mocks/shop-c/)      | by hand, in Go           | `a2a-go` v2.8.0 | 1.0 alone, on gRPC, HTTP+JSON and JSON-RPC   | gRPC at A2A 1.0      | basic, the public one, nothing packed | OAuth by device code   | the mock stores' dataset     |
 
 A custom catalog is the app's own components; a basic one is A2UI's basic catalog. The First path is the binding and the A2A version an agent's card lists first, the one a client takes.
 
