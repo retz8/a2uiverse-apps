@@ -32,10 +32,10 @@
           "offsetMs": 14652,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "labels",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -46,7 +46,7 @@
           "offsetMs": 15163,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "labels",
                 "value": {
@@ -75,7 +75,7 @@
           "offsetMs": 15311,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "labels",
                 "value": {
@@ -106,7 +106,7 @@
           "offsetMs": 15495,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "labels",
                 "path": "/",
@@ -138,12 +138,12 @@
           "offsetMs": 15858,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "loading_body",
                     "container": "low",
                     "shape": "large",
@@ -165,7 +165,7 @@
           "offsetMs": 16046,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -179,7 +179,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -206,7 +206,7 @@
           "offsetMs": 16388,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -230,7 +230,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -262,7 +262,7 @@
           "offsetMs": 16572,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -286,7 +286,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -294,8 +294,8 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
-                    "child": "loading_label-list"
+                    "component": "SurfaceContainer",
+                    "child": "loading_label_list"
                   },
                   {
                     "id": "loading_heading",
@@ -308,7 +308,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_label-list",
+                    "id": "loading_label_list",
                     "component": "Row",
                     "children": []
                   }
@@ -323,7 +323,7 @@
           "offsetMs": 16745,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -347,7 +347,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -355,8 +355,8 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
-                    "child": "loading_label-list",
+                    "component": "SurfaceContainer",
+                    "child": "loading_label_list",
                     "container": "lowest",
                     "shape": "large",
                     "padding": "none"
@@ -372,7 +372,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_label-list",
+                    "id": "loading_label_list",
                     "component": "Row",
                     "children": []
                   }
@@ -387,7 +387,7 @@
           "offsetMs": 16925,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -416,7 +416,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -424,8 +424,8 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
-                    "child": "loading_label-list",
+                    "component": "SurfaceContainer",
+                    "child": "loading_label_list",
                     "container": "lowest",
                     "shape": "large",
                     "padding": "none"
@@ -436,7 +436,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_label-list",
+                    "id": "loading_label_list",
                     "component": "Row",
                     "children": []
                   }
@@ -451,7 +451,7 @@
           "offsetMs": 17071,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -481,7 +481,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -489,8 +489,8 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
-                    "child": "loading_label-list",
+                    "component": "SurfaceContainer",
+                    "child": "loading_label_list",
                     "container": "lowest",
                     "shape": "large",
                     "padding": "none"
@@ -501,7 +501,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_label-list",
+                    "id": "loading_label_list",
                     "component": "Row",
                     "children": []
                   }
@@ -516,7 +516,7 @@
           "offsetMs": 17405,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -546,7 +546,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -554,8 +554,8 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
-                    "child": "loading_label-list",
+                    "component": "SurfaceContainer",
+                    "child": "loading_label_list",
                     "container": "lowest",
                     "shape": "large",
                     "padding": "none"
@@ -568,7 +568,7 @@
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "loading_label-list",
+                    "id": "loading_label_list",
                     "component": "Row",
                     "children": []
                   }
@@ -583,7 +583,7 @@
           "offsetMs": 17752,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -612,17 +612,17 @@
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "label-list",
+                    "id": "label_list",
                     "component": "Stack",
                     "children": {
                       "path": "/labels",
-                      "componentId": "loading_label-row"
+                      "componentId": "loading_label_row"
                     },
                     "gap": "none"
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -630,8 +630,8 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
-                    "child": "label-list",
+                    "component": "SurfaceContainer",
+                    "child": "label_list",
                     "container": "lowest",
                     "shape": "large",
                     "padding": "none"
@@ -644,7 +644,7 @@
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "loading_label-row",
+                    "id": "loading_label_row",
                     "component": "Row",
                     "children": []
                   }
@@ -659,7 +659,7 @@
           "offsetMs": 18450,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -688,30 +688,30 @@
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "label-list",
+                    "id": "label_list",
                     "component": "Stack",
                     "children": {
                       "path": "/labels",
-                      "componentId": "label-row"
+                      "componentId": "label_row"
                     },
                     "gap": "none"
                   },
                   {
-                    "id": "label-row",
+                    "id": "label_row",
                     "component": "NavigationItem",
                     "label": {
-                      "path": "name"
+                      "@path": "name"
                     },
                     "icon": "label",
                     "count": {
-                      "path": "count"
+                      "@path": "count"
                     },
                     "action": {
                       "event": {
                         "name": "open-label",
                         "context": {
                           "labelId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
@@ -719,7 +719,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -727,8 +727,8 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
-                    "child": "label-list",
+                    "component": "SurfaceContainer",
+                    "child": "label_list",
                     "container": "lowest",
                     "shape": "large",
                     "padding": "none"
@@ -751,5 +751,8 @@
       "outcome": "completed",
       "durationMs": 18808
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

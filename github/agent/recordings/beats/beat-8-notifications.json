@@ -32,10 +32,10 @@
           "offsetMs": 23416,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "prs-needing-attention",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -46,7 +46,7 @@
           "offsetMs": 23665,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -56,13 +56,13 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "loading_header-stack",
+                      "loading_header_stack",
                       "loading_description",
                       "loading_list"
                     ]
                   },
                   {
-                    "id": "loading_header-stack",
+                    "id": "loading_header_stack",
                     "component": "Row",
                     "children": []
                   },
@@ -87,18 +87,18 @@
           "offsetMs": 23849,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "loading_header-left",
-                      "loading_header-badge"
+                      "loading_header_left",
+                      "loading_header_badge"
                     ]
                   },
                   {
@@ -108,18 +108,18 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "loading_description",
                       "loading_list"
                     ]
                   },
                   {
-                    "id": "loading_header-left",
+                    "id": "loading_header_left",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_header-badge",
+                    "id": "loading_header_badge",
                     "component": "Row",
                     "children": []
                   },
@@ -144,30 +144,30 @@
           "offsetMs": 24046,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "loading_header-icon",
+                      "loading_header_icon",
                       "loading_title",
-                      "loading_count-label"
+                      "loading_count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "loading_header-badge"
+                      "header_left",
+                      "loading_header_badge"
                     ]
                   },
                   {
@@ -177,13 +177,13 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "loading_description",
                       "loading_list"
                     ]
                   },
                   {
-                    "id": "loading_header-icon",
+                    "id": "loading_header_icon",
                     "component": "Row",
                     "children": []
                   },
@@ -193,12 +193,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_count-label",
+                    "id": "loading_count_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_header-badge",
+                    "id": "loading_header_badge",
                     "component": "Row",
                     "children": []
                   },
@@ -223,11 +223,11 @@
           "offsetMs": 24181,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -236,26 +236,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "loading_title",
-                      "loading_count-label"
+                      "loading_count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "loading_header-badge"
+                      "header_left",
+                      "loading_header_badge"
                     ]
                   },
                   {
@@ -265,7 +265,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "loading_description",
                       "loading_list"
                     ]
@@ -276,12 +276,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_count-label",
+                    "id": "loading_count_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_header-badge",
+                    "id": "loading_header_badge",
                     "component": "Row",
                     "children": []
                   },
@@ -306,11 +306,11 @@
           "offsetMs": 24249,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -319,26 +319,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "loading_count-label"
+                      "loading_count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "loading_header-badge"
+                      "header_left",
+                      "loading_header_badge"
                     ]
                   },
                   {
@@ -348,7 +348,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "loading_description",
                       "loading_list"
                     ]
@@ -358,12 +358,12 @@
                     "component": "Heading"
                   },
                   {
-                    "id": "loading_count-label",
+                    "id": "loading_count_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_header-badge",
+                    "id": "loading_header_badge",
                     "component": "Row",
                     "children": []
                   },
@@ -388,11 +388,11 @@
           "offsetMs": 24378,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -401,26 +401,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "loading_count-label"
+                      "loading_count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "loading_header-badge"
+                      "header_left",
+                      "loading_header_badge"
                     ]
                   },
                   {
@@ -430,7 +430,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "loading_description",
                       "loading_list"
                     ]
@@ -443,12 +443,12 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_count-label",
+                    "id": "loading_count_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_header-badge",
+                    "id": "loading_header_badge",
                     "component": "Row",
                     "children": []
                   },
@@ -473,19 +473,19 @@
           "offsetMs": 24442,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -494,26 +494,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "loading_header-badge"
+                      "header_left",
+                      "loading_header_badge"
                     ]
                   },
                   {
@@ -523,7 +523,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "loading_description",
                       "loading_list"
                     ]
@@ -536,7 +536,7 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_header-badge",
+                    "id": "loading_header_badge",
                     "component": "Row",
                     "children": []
                   },
@@ -561,24 +561,24 @@
           "offsetMs": 24511,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -587,26 +587,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -616,7 +616,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "loading_description",
                       "loading_list"
                     ]
@@ -649,25 +649,25 @@
           "offsetMs": 24567,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -676,26 +676,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -705,7 +705,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "loading_description",
                       "loading_list"
                     ]
@@ -738,14 +738,14 @@
           "offsetMs": 24689,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -756,13 +756,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -771,26 +771,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -800,7 +800,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "loading_list"
                     ]
@@ -828,14 +828,14 @@
           "offsetMs": 24766,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -846,13 +846,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -861,26 +861,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -896,7 +896,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
@@ -919,14 +919,14 @@
           "offsetMs": 24837,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -937,13 +937,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -952,26 +952,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -980,7 +980,7 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "loading_pr-row",
+                      "componentId": "loading_pr_row",
                       "path": "/prs"
                     }
                   },
@@ -991,7 +991,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
@@ -1004,7 +1004,7 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_pr-row",
+                    "id": "loading_pr_row",
                     "component": "Row",
                     "children": []
                   }
@@ -1019,14 +1019,14 @@
           "offsetMs": 25186,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -1037,13 +1037,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -1052,26 +1052,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -1080,28 +1080,28 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
+                    "id": "pr_row",
+                    "component": "ActionListItem",
                     "children": [
-                      "loading_row-lv",
-                      "loading_row-title",
-                      "loading_row-desc",
-                      "loading_row-tv"
+                      "loading_row_lv",
+                      "loading_row_title",
+                      "loading_row_desc",
+                      "loading_row_tv"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1114,7 +1114,7 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
@@ -1127,22 +1127,22 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_row-lv",
+                    "id": "loading_row_lv",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-title",
+                    "id": "loading_row_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-desc",
+                    "id": "loading_row_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-tv",
+                    "id": "loading_row_tv",
                     "component": "Row",
                     "children": []
                   }
@@ -1157,14 +1157,14 @@
           "offsetMs": 25376,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -1175,13 +1175,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -1190,26 +1190,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -1218,28 +1218,28 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
+                    "id": "pr_row",
+                    "component": "ActionListItem",
                     "children": [
-                      "row-lv",
-                      "loading_row-title",
-                      "loading_row-desc",
-                      "loading_row-tv"
+                      "row_lv",
+                      "loading_row_title",
+                      "loading_row_desc",
+                      "loading_row_tv"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1252,16 +1252,16 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
                   },
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "loading_row-icon"
+                      "loading_row_icon"
                     ]
                   },
                   {
@@ -1272,22 +1272,22 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_row-title",
+                    "id": "loading_row_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-desc",
+                    "id": "loading_row_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-tv",
+                    "id": "loading_row_tv",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-icon",
+                    "id": "loading_row_icon",
                     "component": "Row",
                     "children": []
                   }
@@ -1302,14 +1302,14 @@
           "offsetMs": 25444,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -1320,13 +1320,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -1335,26 +1335,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -1363,28 +1363,28 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
+                    "id": "pr_row",
+                    "component": "ActionListItem",
                     "children": [
-                      "row-lv",
-                      "loading_row-title",
-                      "loading_row-desc",
-                      "loading_row-tv"
+                      "row_lv",
+                      "loading_row_title",
+                      "loading_row_desc",
+                      "loading_row_tv"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1397,22 +1397,22 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
                   },
                   {
-                    "id": "row-icon",
+                    "id": "row_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "row-icon"
+                      "row_icon"
                     ]
                   },
                   {
@@ -1423,17 +1423,17 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_row-title",
+                    "id": "loading_row_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-desc",
+                    "id": "loading_row_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-tv",
+                    "id": "loading_row_tv",
                     "component": "Row",
                     "children": []
                   }
@@ -1448,14 +1448,14 @@
           "offsetMs": 25516,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -1466,13 +1466,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -1481,26 +1481,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -1509,28 +1509,28 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
+                    "id": "pr_row",
+                    "component": "ActionListItem",
                     "children": [
-                      "row-lv",
-                      "loading_row-title",
-                      "loading_row-desc",
-                      "loading_row-tv"
+                      "row_lv",
+                      "loading_row_title",
+                      "loading_row_desc",
+                      "loading_row_tv"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1543,13 +1543,13 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
                   },
                   {
-                    "id": "row-icon",
+                    "id": "row_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1558,10 +1558,10 @@
                     }
                   },
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "row-icon"
+                      "row_icon"
                     ]
                   },
                   {
@@ -1572,17 +1572,17 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_row-title",
+                    "id": "loading_row_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-desc",
+                    "id": "loading_row_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-tv",
+                    "id": "loading_row_tv",
                     "component": "Row",
                     "children": []
                   }
@@ -1597,14 +1597,14 @@
           "offsetMs": 25641,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -1615,13 +1615,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -1630,26 +1630,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -1658,28 +1658,28 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
+                    "id": "pr_row",
+                    "component": "ActionListItem",
                     "children": [
-                      "row-lv",
-                      "row-title",
-                      "loading_row-desc",
-                      "loading_row-tv"
+                      "row_lv",
+                      "row_title",
+                      "loading_row_desc",
+                      "loading_row_tv"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1692,13 +1692,13 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
                   },
                   {
-                    "id": "row-icon",
+                    "id": "row_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1707,17 +1707,17 @@
                     }
                   },
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "row-icon"
+                      "row_icon"
                     ]
                   },
                   {
-                    "id": "row-title",
+                    "id": "row_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -1729,12 +1729,12 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_row-desc",
+                    "id": "loading_row_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_row-tv",
+                    "id": "loading_row_tv",
                     "component": "Row",
                     "children": []
                   }
@@ -1749,14 +1749,14 @@
           "offsetMs": 25712,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -1767,13 +1767,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -1782,26 +1782,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -1810,28 +1810,28 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
+                    "id": "pr_row",
+                    "component": "ActionListItem",
                     "children": [
-                      "row-lv",
-                      "row-title",
-                      "row-desc",
-                      "loading_row-tv"
+                      "row_lv",
+                      "row_title",
+                      "row_desc",
+                      "loading_row_tv"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1844,17 +1844,17 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
                   },
                   {
-                    "id": "row-desc",
-                    "component": "ActionList.Description"
+                    "id": "row_desc",
+                    "component": "ActionListDescription"
                   },
                   {
-                    "id": "row-icon",
+                    "id": "row_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1863,17 +1863,17 @@
                     }
                   },
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "row-icon"
+                      "row_icon"
                     ]
                   },
                   {
-                    "id": "row-title",
+                    "id": "row_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -1885,7 +1885,7 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_row-tv",
+                    "id": "loading_row_tv",
                     "component": "Row",
                     "children": []
                   }
@@ -1900,14 +1900,14 @@
           "offsetMs": 25792,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -1918,13 +1918,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -1933,26 +1933,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -1961,28 +1961,28 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
+                    "id": "pr_row",
+                    "component": "ActionListItem",
                     "children": [
-                      "row-lv",
-                      "row-title",
-                      "row-desc",
-                      "loading_row-tv"
+                      "row_lv",
+                      "row_title",
+                      "row_desc",
+                      "loading_row_tv"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -1995,21 +1995,21 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
                   },
                   {
-                    "id": "row-desc",
-                    "component": "ActionList.Description",
+                    "id": "row_desc",
+                    "component": "ActionListDescription",
                     "text": {
-                      "path": "meta"
+                      "@path": "meta"
                     },
                     "variant": "block"
                   },
                   {
-                    "id": "row-icon",
+                    "id": "row_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -2018,17 +2018,17 @@
                     }
                   },
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "row-icon"
+                      "row_icon"
                     ]
                   },
                   {
-                    "id": "row-title",
+                    "id": "row_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
@@ -2040,7 +2040,7 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_row-tv",
+                    "id": "loading_row_tv",
                     "component": "Row",
                     "children": []
                   }
@@ -2055,14 +2055,14 @@
           "offsetMs": 25933,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -2073,13 +2073,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -2088,26 +2088,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -2116,28 +2116,28 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
+                    "id": "pr_row",
+                    "component": "ActionListItem",
                     "children": [
-                      "row-lv",
-                      "row-title",
-                      "row-desc",
-                      "row-tv"
+                      "row_lv",
+                      "row_title",
+                      "row_desc",
+                      "row_tv"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -2150,21 +2150,21 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
                   },
                   {
-                    "id": "row-desc",
-                    "component": "ActionList.Description",
+                    "id": "row_desc",
+                    "component": "ActionListDescription",
                     "text": {
-                      "path": "meta"
+                      "@path": "meta"
                     },
                     "variant": "block"
                   },
                   {
-                    "id": "row-icon",
+                    "id": "row_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -2173,25 +2173,25 @@
                     }
                   },
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "row-icon"
+                      "row_icon"
                     ]
                   },
                   {
-                    "id": "row-title",
+                    "id": "row_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
                   {
-                    "id": "row-tv",
-                    "component": "ActionList.TrailingVisual",
+                    "id": "row_tv",
+                    "component": "ActionListTrailingVisual",
                     "children": [
-                      "loading_row-time"
+                      "loading_row_time"
                     ]
                   },
                   {
@@ -2202,7 +2202,7 @@
                     "variant": "small"
                   },
                   {
-                    "id": "loading_row-time",
+                    "id": "loading_row_time",
                     "component": "Row",
                     "children": []
                   }
@@ -2217,14 +2217,14 @@
           "offsetMs": 26065,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/totalCount"
+                      "@path": "/totalCount"
                     },
                     "variant": "primary"
                   },
@@ -2235,13 +2235,13 @@
                     "size": "small"
                   },
                   {
-                    "id": "header-badge",
+                    "id": "header_badge",
                     "component": "Label",
                     "text": "Review Requested",
                     "variant": "attention"
                   },
                   {
-                    "id": "header-icon",
+                    "id": "header_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "attention",
@@ -2250,26 +2250,26 @@
                     }
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "children": [
-                      "header-icon",
+                      "header_icon",
                       "title",
-                      "count-label"
+                      "count_label"
                     ]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
                     "children": [
-                      "header-left",
-                      "header-badge"
+                      "header_left",
+                      "header_badge"
                     ]
                   },
                   {
@@ -2278,28 +2278,28 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
+                    "id": "pr_row",
+                    "component": "ActionListItem",
                     "children": [
-                      "row-lv",
-                      "row-title",
-                      "row-desc",
-                      "row-tv"
+                      "row_lv",
+                      "row_title",
+                      "row_desc",
+                      "row_tv"
                     ],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
@@ -2312,21 +2312,21 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
+                      "header_stack",
                       "description",
                       "list"
                     ]
                   },
                   {
-                    "id": "row-desc",
-                    "component": "ActionList.Description",
+                    "id": "row_desc",
+                    "component": "ActionListDescription",
                     "text": {
-                      "path": "meta"
+                      "@path": "meta"
                     },
                     "variant": "block"
                   },
                   {
-                    "id": "row-icon",
+                    "id": "row_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -2335,33 +2335,33 @@
                     }
                   },
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual",
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual",
                     "children": [
-                      "row-icon"
+                      "row_icon"
                     ]
                   },
                   {
-                    "id": "row-time",
+                    "id": "row_time",
                     "component": "RelativeTime",
                     "datetime": {
-                      "path": "updatedAt"
+                      "@path": "updatedAt"
                     },
                     "format": "relative"
                   },
                   {
-                    "id": "row-title",
+                    "id": "row_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
                   {
-                    "id": "row-tv",
-                    "component": "ActionList.TrailingVisual",
+                    "id": "row_tv",
+                    "component": "ActionListTrailingVisual",
                     "children": [
-                      "row-time"
+                      "row_time"
                     ]
                   },
                   {
@@ -2382,7 +2382,7 @@
           "offsetMs": 26287,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "prs-needing-attention",
                 "value": {
@@ -2397,7 +2397,7 @@
           "offsetMs": 26356,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "prs-needing-attention",
                 "value": {
@@ -2405,7 +2405,7 @@
                     {
                       "number": 11,
                       "title": "superookie crawler",
-                      "meta": "KISA-webpage-development-team/KISA-website-server#11 \u00b7 opened by dkim1112 \u00b7 Crawler for superookie.com website"
+                      "meta": "KISA-webpage-development-team/KISA-website-server#11 · opened by dkim1112 · Crawler for superookie.com website"
                     }
                   ]
                 }
@@ -2418,7 +2418,7 @@
           "offsetMs": 26420,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "prs-needing-attention",
                 "value": {
@@ -2426,7 +2426,7 @@
                     {
                       "number": 11,
                       "title": "superookie crawler",
-                      "meta": "KISA-webpage-development-team/KISA-website-server#11 \u00b7 opened by dkim1112 \u00b7 Crawler for superookie.com website",
+                      "meta": "KISA-webpage-development-team/KISA-website-server#11 · opened by dkim1112 · Crawler for superookie.com website",
                       "updatedAt": "2025-08-10T09:25:10Z"
                     }
                   ]
@@ -2440,7 +2440,7 @@
           "offsetMs": 26511,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "prs-needing-attention",
                 "path": "/",
@@ -2450,7 +2450,7 @@
                     {
                       "number": 11,
                       "title": "superookie crawler",
-                      "meta": "KISA-webpage-development-team/KISA-website-server#11 \u00b7 opened by dkim1112 \u00b7 Crawler for superookie.com website",
+                      "meta": "KISA-webpage-development-team/KISA-website-server#11 · opened by dkim1112 · Crawler for superookie.com website",
                       "updatedAt": "2025-08-10T09:25:10Z",
                       "repository": "KISA-webpage-development-team/KISA-website-server"
                     }
@@ -2465,5 +2465,8 @@
       "outcome": "completed",
       "durationMs": 26724
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

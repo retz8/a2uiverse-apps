@@ -3,15 +3,15 @@
   "intent": "Open a2ui-project/a2ui issue #2124.",
   "messages": [
     {
-      "version": "v0.9",
+      "version": "1.0",
       "createSurface": {
         "surfaceId": "issue-detail-2124",
-        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
         "sendDataModel": true
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateComponents": {
         "surfaceId": "issue-detail-2124",
         "components": [
@@ -26,7 +26,7 @@
           },
           {
             "id": "hd",
-            "component": "PageLayout.Header",
+            "component": "PageLayoutHeader",
             "divider": "line",
             "children": [
               "ph"
@@ -35,30 +35,30 @@
           {
             "id": "ph",
             "component": "PageHeader",
-            "aria-label": "Issue header",
+            "ariaLabel": "Issue header",
             "children": [
-              "ph-ta",
-              "ph-desc"
+              "ph_ta",
+              "ph_desc"
             ]
           },
           {
-            "id": "ph-ta",
-            "component": "PageHeader.TitleArea",
+            "id": "ph_ta",
+            "component": "PageHeaderTitleArea",
             "variant": "large",
             "children": [
-              "ph-lv",
-              "ph-title"
+              "ph_lv",
+              "ph_title"
             ]
           },
           {
-            "id": "ph-lv",
-            "component": "PageHeader.LeadingVisual",
+            "id": "ph_lv",
+            "component": "PageHeaderLeadingVisual",
             "children": [
-              "ph-icon"
+              "ph_icon"
             ]
           },
           {
-            "id": "ph-icon",
+            "id": "ph_icon",
             "component": "Icon",
             "name": "issue-opened",
             "fill": "open",
@@ -67,41 +67,41 @@
             }
           },
           {
-            "id": "ph-title",
-            "component": "PageHeader.Title",
+            "id": "ph_title",
+            "component": "PageHeaderTitle",
             "text": "Swift: Simplify or remove queue hopping logic #2124",
             "as": "h1"
           },
           {
-            "id": "ph-desc",
-            "component": "PageHeader.Description",
+            "id": "ph_desc",
+            "component": "PageHeaderDescription",
             "children": [
-              "ph-state"
+              "ph_state"
             ]
           },
           {
-            "id": "ph-state",
+            "id": "ph_state",
             "component": "StateLabel",
             "status": "issueOpened",
             "text": "Open"
           },
           {
             "id": "ct",
-            "component": "PageLayout.Content",
+            "component": "PageLayoutContent",
             "padding": "normal",
             "children": [
-              "ct-stack"
+              "ct_stack"
             ]
           },
           {
-            "id": "ct-stack",
+            "id": "ct_stack",
             "component": "Stack",
             "direction": "vertical",
             "gap": "normal",
             "children": [
               "tl",
-              "fc-comment",
-              "comment-actions"
+              "fc_comment",
+              "comment_actions"
             ]
           },
           {
@@ -115,101 +115,101 @@
             "id": "body",
             "component": "TimelineItem",
             "children": [
-              "body-av",
-              "body-badge",
-              "body-content"
+              "body_av",
+              "body_badge",
+              "body_content"
             ]
           },
           {
-            "id": "body-av",
+            "id": "body_av",
             "component": "TimelineAvatar",
-            "child": "body-avatar"
+            "child": "body_avatar"
           },
           {
-            "id": "body-avatar",
+            "id": "body_avatar",
             "component": "Avatar",
             "src": "https://avatars.githubusercontent.com/u/4238299?v=4",
             "alt": "pinieb",
             "size": 24
           },
           {
-            "id": "body-badge",
+            "id": "body_badge",
             "component": "TimelineBadge",
-            "child": "body-icon"
+            "child": "body_icon"
           },
           {
-            "id": "body-icon",
+            "id": "body_icon",
             "component": "Icon",
             "name": "comment"
           },
           {
-            "id": "body-content",
+            "id": "body_content",
             "component": "TimelineBody",
             "children": [
-              "body-head",
-              "body-p1",
-              "body-p2-stack"
+              "body_head",
+              "body_p1",
+              "body_p2_stack"
             ]
           },
           {
-            "id": "body-head",
+            "id": "body_head",
             "component": "Stack",
             "direction": "horizontal",
             "gap": "condensed",
             "align": "center",
             "children": [
-              "body-author",
-              "body-verb",
-              "body-time"
+              "body_author",
+              "body_verb",
+              "body_time"
             ]
           },
           {
-            "id": "body-author",
+            "id": "body_author",
             "component": "Text",
             "text": "pinieb",
             "weight": "semibold"
           },
           {
-            "id": "body-verb",
+            "id": "body_verb",
             "component": "Text",
             "text": "opened this issue"
           },
           {
-            "id": "body-time",
+            "id": "body_time",
             "component": "RelativeTime",
             "datetime": "2026-07-29T14:45:57Z",
             "format": "relative"
           },
           {
-            "id": "body-p1",
+            "id": "body_p1",
             "component": "Text",
             "text": "BTW is it necessary to support updates triggered from background queues here and throughout the SDK? It makes the logic throughout the SDK harder to reason about, because writes are only actioned after an async gap.",
             "as": "p"
           },
           {
-            "id": "body-p2-stack",
+            "id": "body_p2_stack",
             "component": "Stack",
             "direction": "horizontal",
             "gap": "condensed",
             "align": "center",
             "wrap": "wrap",
             "children": [
-              "b2-t1",
-              "b2-user",
-              "b2-t2",
-              "b2-pr"
+              "b2_t1",
+              "b2_user",
+              "b2_t2",
+              "b2_pr"
             ]
           },
           {
-            "id": "b2-t1",
+            "id": "b2_t1",
             "component": "Text",
             "text": "Originally posted by"
           },
           {
-            "id": "b2-user",
+            "id": "b2_user",
             "component": "Button",
             "variant": "link",
-            "child": "b2-user-text",
+            "child": "b2_user_text",
             "action": {
               "event": {
                 "name": "open-user",
@@ -220,21 +220,21 @@
             }
           },
           {
-            "id": "b2-user-text",
+            "id": "b2_user_text",
             "component": "Text",
             "text": "@jacobsimionato",
             "weight": "semibold"
           },
           {
-            "id": "b2-t2",
+            "id": "b2_t2",
             "component": "Text",
             "text": "in"
           },
           {
-            "id": "b2-pr",
+            "id": "b2_pr",
             "component": "Button",
             "variant": "link",
-            "child": "b2-pr-text",
+            "child": "b2_pr_text",
             "action": {
               "event": {
                 "name": "open-pull-request",
@@ -246,60 +246,58 @@
             }
           },
           {
-            "id": "b2-pr-text",
+            "id": "b2_pr_text",
             "component": "Text",
             "text": "a2ui-project/a2ui#2058",
             "weight": "semibold"
           },
           {
-            "id": "fc-comment",
+            "id": "fc_comment",
             "component": "FormControl",
             "children": [
-              "comment-label",
-              "comment-textarea"
+              "comment_label",
+              "comment_textarea"
             ]
           },
           {
-            "id": "comment-label",
+            "id": "comment_label",
             "component": "FormControlLabel",
             "text": "Add a comment"
           },
           {
-            "id": "comment-textarea",
+            "id": "comment_textarea",
             "component": "Textarea",
             "value": {
-              "path": "/newCommentBody"
+              "@path": "/newCommentBody"
             },
             "placeholder": "Leave a comment",
             "resize": "vertical",
             "rows": 4
           },
           {
-            "id": "comment-actions",
+            "id": "comment_actions",
             "component": "ButtonGroup",
             "children": [
-              "btn-submit-comment"
+              "btn_submit_comment"
             ]
           },
           {
-            "id": "btn-submit-comment",
+            "id": "btn_submit_comment",
             "component": "Button",
             "variant": "primary",
-            "child": "btn-submit-txt",
+            "child": "btn_submit_txt",
             "disabled": {
-              "call": "not",
+              "@call": "not",
               "args": {
                 "value": {
-                  "call": "required",
+                  "@call": "required",
                   "args": {
                     "value": {
-                      "path": "/newCommentBody"
+                      "@path": "/newCommentBody"
                     }
-                  },
-                  "returnType": "boolean"
+                  }
                 }
-              },
-              "returnType": "boolean"
+              }
             },
             "action": {
               "event": {
@@ -308,20 +306,20 @@
                   "repository": "a2ui-project/a2ui",
                   "issueNumber": 2124,
                   "body": {
-                    "path": "/newCommentBody"
+                    "@path": "/newCommentBody"
                   }
                 }
               }
             }
           },
           {
-            "id": "btn-submit-txt",
+            "id": "btn_submit_txt",
             "component": "Text",
             "text": "Comment"
           },
           {
             "id": "pn",
-            "component": "PageLayout.Pane",
+            "component": "PageLayoutPane",
             "position": "end",
             "width": "small",
             "divider": "line",
@@ -335,73 +333,73 @@
             "direction": "vertical",
             "gap": "normal",
             "children": [
-              "asg-head",
-              "asg-row",
-              "lbl-head",
-              "lbl-group"
+              "asg_head",
+              "asg_row",
+              "lbl_head",
+              "lbl_group"
             ]
           },
           {
-            "id": "asg-head",
+            "id": "asg_head",
             "component": "Heading",
             "text": "Assignees",
             "as": "h3",
             "variant": "small"
           },
           {
-            "id": "asg-row",
+            "id": "asg_row",
             "component": "Stack",
             "direction": "horizontal",
             "gap": "condensed",
             "align": "center",
             "children": [
-              "asg-av",
-              "asg-name"
+              "asg_av",
+              "asg_name"
             ]
           },
           {
-            "id": "asg-av",
+            "id": "asg_av",
             "component": "Avatar",
             "src": "https://avatars.githubusercontent.com/u/4238299?v=4",
             "alt": "pinieb"
           },
           {
-            "id": "asg-name",
+            "id": "asg_name",
             "component": "Text",
             "text": "pinieb",
             "size": "small",
             "weight": "semibold"
           },
           {
-            "id": "lbl-head",
+            "id": "lbl_head",
             "component": "Heading",
             "text": "Labels",
             "as": "h3",
             "variant": "small"
           },
           {
-            "id": "lbl-group",
+            "id": "lbl_group",
             "component": "LabelGroup",
             "children": [
-              "lbl-p2",
-              "lbl-enh",
-              "lbl-renderers"
+              "lbl_p2",
+              "lbl_enh",
+              "lbl_renderers"
             ]
           },
           {
-            "id": "lbl-p2",
+            "id": "lbl_p2",
             "component": "IssueLabelToken",
             "text": "P2",
             "fillColor": "#d40aea"
           },
           {
-            "id": "lbl-enh",
+            "id": "lbl_enh",
             "component": "IssueLabelToken",
             "text": "type: feature/enhancement",
             "fillColor": "#c2e0c6"
           },
           {
-            "id": "lbl-renderers",
+            "id": "lbl_renderers",
             "component": "IssueLabelToken",
             "text": "other renderers",
             "fillColor": "#28048c"
@@ -410,7 +408,7 @@
       }
     },
     {
-      "version": "v0.9",
+      "version": "1.0",
       "updateDataModel": {
         "surfaceId": "issue-detail-2124",
         "path": "/",

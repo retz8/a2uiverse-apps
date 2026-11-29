@@ -1,14 +1,14 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "createSurface": {
       "surfaceId": "run-detail",
-      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v0.9.1/catalog.json",
+      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v1.0/catalog.json",
       "sendDataModel": true
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -19,7 +19,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -32,7 +32,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -46,7 +46,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -62,7 +62,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -86,7 +86,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -118,7 +118,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -153,7 +153,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -191,7 +191,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -232,7 +232,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -275,7 +275,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -319,7 +319,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -371,7 +371,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -427,7 +427,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "value": {
@@ -485,7 +485,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "run-detail",
       "path": "/",
@@ -544,7 +544,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
@@ -557,107 +557,107 @@
           "component": "Stack",
           "gap": "medium",
           "children": [
-            "heading-row",
-            "facts-row",
-            "subject-text",
+            "heading_row",
+            "facts_row",
+            "subject_text",
             "divider",
-            "wf-list"
+            "wf_list"
           ]
         },
         {
-          "id": "heading-row",
+          "id": "heading_row",
           "component": "Stack",
           "direction": "horizontal",
           "align": "center",
           "gap": "small",
           "children": [
             "heading",
-            "run-status"
+            "run_status"
           ]
         },
         {
           "id": "heading",
           "component": "Heading",
           "text": {
-            "path": "/run/branch"
+            "@path": "/run/branch"
           },
           "size": "large"
         },
         {
-          "id": "run-status",
+          "id": "run_status",
           "component": "StatusBadge",
           "status": {
-            "path": "/run/status"
+            "@path": "/run/status"
           }
         },
         {
-          "id": "facts-row",
+          "id": "facts_row",
           "component": "Stack",
           "direction": "horizontal",
           "gap": "medium",
           "children": [
-            "field-branch",
-            "div-1",
-            "field-commit",
-            "div-2",
-            "field-author"
+            "field_branch",
+            "div_1",
+            "field_commit",
+            "div_2",
+            "field_author"
           ]
         },
         {
-          "id": "field-branch",
+          "id": "field_branch",
           "component": "Field",
           "label": "Branch",
-          "child": "text-branch"
+          "child": "text_branch"
         },
         {
-          "id": "text-branch",
+          "id": "text_branch",
           "component": "Text",
           "text": {
-            "path": "/run/branch"
+            "@path": "/run/branch"
           }
         },
         {
-          "id": "div-1",
+          "id": "div_1",
           "component": "Divider",
           "orientation": "vertical"
         },
         {
-          "id": "field-commit",
+          "id": "field_commit",
           "component": "Field",
           "label": "Commit",
-          "child": "text-commit"
+          "child": "text_commit"
         },
         {
-          "id": "text-commit",
+          "id": "text_commit",
           "component": "Text",
           "text": {
-            "path": "/run/commit"
+            "@path": "/run/commit"
           },
           "font": "mono"
         },
         {
-          "id": "div-2",
+          "id": "div_2",
           "component": "Divider",
           "orientation": "vertical"
         },
         {
-          "id": "field-author",
+          "id": "field_author",
           "component": "Field",
           "label": "Author",
-          "child": "text-author"
+          "child": "text_author"
         },
         {
-          "id": "text-author",
+          "id": "text_author",
           "component": "Text",
           "text": {
-            "path": "/run/author"
+            "@path": "/run/author"
           }
         },
         {
-          "id": "subject-text",
+          "id": "subject_text",
           "component": "Text",
           "text": {
-            "path": "/run/subject"
+            "@path": "/run/subject"
           },
           "tone": "muted"
         },
@@ -666,156 +666,156 @@
           "component": "Divider"
         },
         {
-          "id": "wf-list",
+          "id": "wf_list",
           "component": "List",
           "children": {
             "path": "/run/workflows",
-            "componentId": "wf-block"
+            "componentId": "wf_block"
           }
         },
         {
-          "id": "wf-block",
+          "id": "wf_block",
           "component": "ListItem",
-          "child": "wf-body"
+          "child": "wf_body"
         },
         {
-          "id": "wf-body",
+          "id": "wf_body",
           "component": "Stack",
           "gap": "small",
           "children": [
-            "wf-top",
-            "job-list",
-            "wf-actions"
+            "wf_top",
+            "job_list",
+            "wf_actions"
           ]
         },
         {
-          "id": "wf-top",
+          "id": "wf_top",
           "component": "Stack",
           "direction": "horizontal",
           "align": "center",
           "justify": "spaceBetween",
           "children": [
-            "wf-lead",
-            "wf-when"
+            "wf_lead",
+            "wf_when"
           ]
         },
         {
-          "id": "wf-lead",
+          "id": "wf_lead",
           "component": "Stack",
           "direction": "horizontal",
           "align": "center",
           "gap": "small",
           "children": [
-            "wf-name",
-            "wf-status"
+            "wf_name",
+            "wf_status"
           ]
         },
         {
-          "id": "wf-name",
+          "id": "wf_name",
           "component": "Heading",
           "text": {
-            "path": "name"
+            "@path": "name"
           },
           "size": "small"
         },
         {
-          "id": "wf-status",
+          "id": "wf_status",
           "component": "StatusBadge",
           "status": {
-            "path": "status"
+            "@path": "status"
           }
         },
         {
-          "id": "wf-when",
+          "id": "wf_when",
           "component": "Text",
           "text": {
-            "path": "when"
+            "@path": "when"
           },
           "tone": "muted",
           "size": "small"
         },
         {
-          "id": "job-list",
+          "id": "job_list",
           "component": "List",
           "connector": "tree",
           "children": {
             "path": "jobs",
-            "componentId": "job-row"
+            "componentId": "job_row"
           }
         },
         {
-          "id": "job-row",
+          "id": "job_row",
           "component": "ListItem",
-          "child": "job-body",
+          "child": "job_body",
           "action": {
             "event": {
               "name": "open-job",
               "context": {
                 "jobId": {
-                  "path": "id"
+                  "@path": "id"
                 }
               }
             }
           }
         },
         {
-          "id": "job-body",
+          "id": "job_body",
           "component": "Stack",
           "direction": "horizontal",
           "align": "center",
           "justify": "spaceBetween",
           "children": [
-            "job-lead",
-            "job-duration"
+            "job_lead",
+            "job_duration"
           ]
         },
         {
-          "id": "job-lead",
+          "id": "job_lead",
           "component": "Stack",
           "direction": "horizontal",
           "align": "center",
           "gap": "small",
           "children": [
-            "job-status",
-            "job-name"
+            "job_status",
+            "job_name"
           ]
         },
         {
-          "id": "job-status",
+          "id": "job_status",
           "component": "StatusIcon",
           "status": {
-            "path": "status"
+            "@path": "status"
           },
           "size": "small"
         },
         {
-          "id": "job-name",
+          "id": "job_name",
           "component": "Text",
           "text": {
-            "path": "name"
+            "@path": "name"
           }
         },
         {
-          "id": "job-duration",
+          "id": "job_duration",
           "component": "Text",
           "text": {
-            "path": "duration"
+            "@path": "duration"
           },
           "tone": "muted",
           "size": "small"
         },
         {
-          "id": "wf-actions",
+          "id": "wf_actions",
           "component": "Stack",
           "direction": "horizontal",
           "gap": "small",
           "children": [
-            "rerun-failed",
-            "rerun-all"
+            "rerun_failed",
+            "rerun_all"
           ]
         },
         {
-          "id": "rerun-failed",
+          "id": "rerun_failed",
           "component": "Button",
           "label": "Rerun from failed",
           "action": {
@@ -823,7 +823,7 @@
               "name": "rerun-workflow",
               "context": {
                 "workflowId": {
-                  "path": "id"
+                  "@path": "id"
                 },
                 "fromFailed": true
               }
@@ -831,7 +831,7 @@
           }
         },
         {
-          "id": "rerun-all",
+          "id": "rerun_all",
           "component": "Button",
           "label": "Rerun from start",
           "action": {
@@ -839,7 +839,7 @@
               "name": "rerun-workflow",
               "context": {
                 "workflowId": {
-                  "path": "id"
+                  "@path": "id"
                 },
                 "fromFailed": false
               }

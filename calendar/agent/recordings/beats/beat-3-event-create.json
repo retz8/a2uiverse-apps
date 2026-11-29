@@ -33,10 +33,10 @@
           "offsetMs": 7855,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "propose-event",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -47,7 +47,7 @@
           "offsetMs": 8162,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "propose-event",
                 "value": {
@@ -62,11 +62,11 @@
           "offsetMs": 8308,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "propose-event",
                 "value": {
-                  "when": "Thursday, 14:00 \u2013 14:30"
+                  "when": "Thursday, 14:00 – 14:30"
                 }
               }
             }
@@ -77,7 +77,7 @@
           "offsetMs": 8454,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "propose-event",
                 "value": {
@@ -93,13 +93,13 @@
           "offsetMs": 8610,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "propose-event",
                 "path": "/",
                 "value": {
                   "summary": "Design team sync",
-                  "when": "Thursday, 14:00 \u2013 14:30",
+                  "when": "Thursday, 14:00 – 14:30",
                   "guests": "Alex Bergman, Mei Silva",
                   "notice": "Guests will not be notified automatically; you will need to tell them."
                 }
@@ -112,12 +112,12 @@
           "offsetMs": 8944,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "loading_body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -140,21 +140,21 @@
           "offsetMs": 9280,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "loading_title-field",
+                      "loading_title_field",
                       "loading_details",
                       "loading_actions"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -162,7 +162,7 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "loading_title-field",
+                    "id": "loading_title_field",
                     "component": "Row",
                     "children": []
                   },
@@ -187,14 +187,14 @@
           "offsetMs": 9433,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "loading_title-field",
+                      "loading_title_field",
                       "loading_details",
                       "loading_actions"
                     ],
@@ -202,7 +202,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -210,7 +210,7 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "loading_title-field",
+                    "id": "loading_title_field",
                     "component": "Row",
                     "children": []
                   },
@@ -235,14 +235,14 @@
           "offsetMs": 9786,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "loading_details",
                       "loading_actions"
                     ],
@@ -250,7 +250,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -258,11 +258,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain"
@@ -288,14 +288,14 @@
           "offsetMs": 9954,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "loading_details",
                       "loading_actions"
                     ],
@@ -303,7 +303,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -311,11 +311,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -342,14 +342,14 @@
           "offsetMs": 10249,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -359,14 +359,14 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "loading_when-row",
-                      "loading_guests-row",
-                      "loading_notice-row"
+                      "loading_when_row",
+                      "loading_guests_row",
+                      "loading_notice_row"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -374,11 +374,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -390,17 +390,17 @@
                     "children": []
                   },
                   {
-                    "id": "loading_when-row",
+                    "id": "loading_when_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_notice-row",
+                    "id": "loading_notice_row",
                     "component": "Row",
                     "children": []
                   }
@@ -415,14 +415,14 @@
           "offsetMs": 10587,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -432,14 +432,14 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "loading_guests-row",
-                      "loading_notice-row"
+                      "when_row",
+                      "loading_guests_row",
+                      "loading_notice_row"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -447,22 +447,22 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
                     "size": "large"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -471,12 +471,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_notice-row",
+                    "id": "loading_notice_row",
                     "component": "Row",
                     "children": []
                   }
@@ -491,14 +491,14 @@
           "offsetMs": 10764,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -508,14 +508,14 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "loading_guests-row",
-                      "loading_notice-row"
+                      "when_row",
+                      "loading_guests_row",
+                      "loading_notice_row"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -523,27 +523,27 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
                     "size": "large"
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -552,12 +552,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_notice-row",
+                    "id": "loading_notice_row",
                     "component": "Row",
                     "children": []
                   }
@@ -572,14 +572,14 @@
           "offsetMs": 11083,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -589,14 +589,14 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "loading_guests-row",
-                      "loading_notice-row"
+                      "when_row",
+                      "loading_guests_row",
+                      "loading_notice_row"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -604,11 +604,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -618,20 +618,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -640,12 +640,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_notice-row",
+                    "id": "loading_notice_row",
                     "component": "Row",
                     "children": []
                   }
@@ -660,14 +660,14 @@
           "offsetMs": 11433,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -677,22 +677,22 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "loading_notice-row"
+                      "when_row",
+                      "guests_row",
+                      "loading_notice_row"
                     ]
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -700,11 +700,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -714,20 +714,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -736,7 +736,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_notice-row",
+                    "id": "loading_notice_row",
                     "component": "Row",
                     "children": []
                   }
@@ -751,14 +751,14 @@
           "offsetMs": 11612,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -768,27 +768,27 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "loading_notice-row"
+                      "when_row",
+                      "guests_row",
+                      "loading_notice_row"
                     ]
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -796,11 +796,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -810,20 +810,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -832,7 +832,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_notice-row",
+                    "id": "loading_notice_row",
                     "component": "Row",
                     "children": []
                   }
@@ -847,14 +847,14 @@
           "offsetMs": 11908,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -864,34 +864,34 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "loading_notice-row"
+                      "when_row",
+                      "guests_row",
+                      "loading_notice_row"
                     ]
                   },
                   {
                     "id": "guests",
                     "component": "Text",
                     "text": {
-                      "path": "/guests"
+                      "@path": "/guests"
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -899,11 +899,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -913,20 +913,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -935,7 +935,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_notice-row",
+                    "id": "loading_notice_row",
                     "component": "Row",
                     "children": []
                   }
@@ -950,14 +950,14 @@
           "offsetMs": 12258,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -967,42 +967,42 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "notice-row"
+                      "when_row",
+                      "guests_row",
+                      "notice_row"
                     ]
                   },
                   {
                     "id": "guests",
                     "component": "Text",
                     "text": {
-                      "path": "/guests"
+                      "@path": "/guests"
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "notice-row",
+                    "id": "notice_row",
                     "component": "ListItem",
                     "headline": "notice",
                     "leading": [
-                      "notice-icon"
+                      "notice_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1010,11 +1010,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -1024,20 +1024,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -1056,14 +1056,14 @@
           "offsetMs": 12442,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -1073,47 +1073,47 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "notice-row"
+                      "when_row",
+                      "guests_row",
+                      "notice_row"
                     ]
                   },
                   {
                     "id": "guests",
                     "component": "Text",
                     "text": {
-                      "path": "/guests"
+                      "@path": "/guests"
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "notice-icon",
+                    "id": "notice_icon",
                     "component": "Icon",
                     "name": "info"
                   },
                   {
-                    "id": "notice-row",
+                    "id": "notice_row",
                     "component": "ListItem",
                     "headline": "notice",
                     "leading": [
-                      "notice-icon"
+                      "notice_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1121,11 +1121,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -1135,20 +1135,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -1167,14 +1167,14 @@
           "offsetMs": 12963,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "loading_actions"
                     ],
@@ -1184,56 +1184,56 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "notice-row"
+                      "when_row",
+                      "guests_row",
+                      "notice_row"
                     ]
                   },
                   {
                     "id": "guests",
                     "component": "Text",
                     "text": {
-                      "path": "/guests"
+                      "@path": "/guests"
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
                     "id": "notice",
                     "component": "Text",
                     "text": {
-                      "path": "/notice"
+                      "@path": "/notice"
                     },
                     "variant": "bodySmall",
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "notice-icon",
+                    "id": "notice_icon",
                     "component": "Icon",
                     "name": "info"
                   },
                   {
-                    "id": "notice-row",
+                    "id": "notice_row",
                     "component": "ListItem",
                     "headline": "notice",
                     "leading": [
-                      "notice-icon"
+                      "notice_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1241,11 +1241,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -1255,20 +1255,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -1287,7 +1287,7 @@
           "offsetMs": 13136,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1303,7 +1303,7 @@
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "actions"
                     ],
@@ -1313,56 +1313,56 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "notice-row"
+                      "when_row",
+                      "guests_row",
+                      "notice_row"
                     ]
                   },
                   {
                     "id": "guests",
                     "component": "Text",
                     "text": {
-                      "path": "/guests"
+                      "@path": "/guests"
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
                     "id": "notice",
                     "component": "Text",
                     "text": {
-                      "path": "/notice"
+                      "@path": "/notice"
                     },
                     "variant": "bodySmall",
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "notice-icon",
+                    "id": "notice_icon",
                     "component": "Icon",
                     "name": "info"
                   },
                   {
-                    "id": "notice-row",
+                    "id": "notice_row",
                     "component": "ListItem",
                     "headline": "notice",
                     "leading": [
-                      "notice-icon"
+                      "notice_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1370,11 +1370,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -1384,20 +1384,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -1421,7 +1421,7 @@
           "offsetMs": 13317,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1439,7 +1439,7 @@
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "actions"
                     ],
@@ -1449,56 +1449,56 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "notice-row"
+                      "when_row",
+                      "guests_row",
+                      "notice_row"
                     ]
                   },
                   {
                     "id": "guests",
                     "component": "Text",
                     "text": {
-                      "path": "/guests"
+                      "@path": "/guests"
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
                     "id": "notice",
                     "component": "Text",
                     "text": {
-                      "path": "/notice"
+                      "@path": "/notice"
                     },
                     "variant": "bodySmall",
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "notice-icon",
+                    "id": "notice_icon",
                     "component": "Icon",
                     "name": "info"
                   },
                   {
-                    "id": "notice-row",
+                    "id": "notice_row",
                     "component": "ListItem",
                     "headline": "notice",
                     "leading": [
-                      "notice-icon"
+                      "notice_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1506,11 +1506,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -1520,20 +1520,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -1557,7 +1557,7 @@
           "offsetMs": 13823,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1575,7 +1575,7 @@
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "actions"
                     ],
@@ -1599,56 +1599,56 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "notice-row"
+                      "when_row",
+                      "guests_row",
+                      "notice_row"
                     ]
                   },
                   {
                     "id": "guests",
                     "component": "Text",
                     "text": {
-                      "path": "/guests"
+                      "@path": "/guests"
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
                     "id": "notice",
                     "component": "Text",
                     "text": {
-                      "path": "/notice"
+                      "@path": "/notice"
                     },
                     "variant": "bodySmall",
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "notice-icon",
+                    "id": "notice_icon",
                     "component": "Icon",
                     "name": "info"
                   },
                   {
-                    "id": "notice-row",
+                    "id": "notice_row",
                     "component": "ListItem",
                     "headline": "notice",
                     "leading": [
-                      "notice-icon"
+                      "notice_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1656,11 +1656,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -1670,20 +1670,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   },
                   {
@@ -1702,7 +1702,7 @@
           "offsetMs": 13991,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1720,7 +1720,7 @@
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "actions"
                     ],
@@ -1749,56 +1749,56 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "notice-row"
+                      "when_row",
+                      "guests_row",
+                      "notice_row"
                     ]
                   },
                   {
                     "id": "guests",
                     "component": "Text",
                     "text": {
-                      "path": "/guests"
+                      "@path": "/guests"
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
                     "id": "notice",
                     "component": "Text",
                     "text": {
-                      "path": "/notice"
+                      "@path": "/notice"
                     },
                     "variant": "bodySmall",
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "notice-icon",
+                    "id": "notice_icon",
                     "component": "Icon",
                     "name": "info"
                   },
                   {
-                    "id": "notice-row",
+                    "id": "notice_row",
                     "component": "ListItem",
                     "headline": "notice",
                     "leading": [
-                      "notice-icon"
+                      "notice_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1806,11 +1806,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -1820,20 +1820,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   }
                 ],
@@ -1847,7 +1847,7 @@
           "offsetMs": 14369,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1865,7 +1865,7 @@
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-field",
+                      "title_field",
                       "details",
                       "actions"
                     ],
@@ -1903,56 +1903,56 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "when-row",
-                      "guests-row",
-                      "notice-row"
+                      "when_row",
+                      "guests_row",
+                      "notice_row"
                     ]
                   },
                   {
                     "id": "guests",
                     "component": "Text",
                     "text": {
-                      "path": "/guests"
+                      "@path": "/guests"
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
                     "headline": "guests",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
                     "id": "notice",
                     "component": "Text",
                     "text": {
-                      "path": "/notice"
+                      "@path": "/notice"
                     },
                     "variant": "bodySmall",
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "notice-icon",
+                    "id": "notice_icon",
                     "component": "Icon",
                     "name": "info"
                   },
                   {
-                    "id": "notice-row",
+                    "id": "notice_row",
                     "component": "ListItem",
                     "headline": "notice",
                     "leading": [
-                      "notice-icon"
+                      "notice_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1960,11 +1960,11 @@
                     "elevation": "level2"
                   },
                   {
-                    "id": "title-field",
+                    "id": "title_field",
                     "component": "TextField",
                     "label": "Title",
                     "value": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "placeholder": "Add title",
                     "variant": "plain",
@@ -1974,20 +1974,20 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
-                    "id": "when-icon",
+                    "id": "when_icon",
                     "component": "Icon",
                     "name": "schedule"
                   },
                   {
-                    "id": "when-row",
+                    "id": "when_row",
                     "component": "ListItem",
                     "headline": "when",
                     "leading": [
-                      "when-icon"
+                      "when_icon"
                     ]
                   }
                 ],
@@ -2001,5 +2001,8 @@
       "outcome": "completed",
       "durationMs": 14675
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

@@ -1,24 +1,24 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "path": "/closeStatus",
       "value": "✅ Close received — server acknowledged the dismissal"
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "path": "/dialogOpen",
       "value": true
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
-          "id": "dialog-body",
+          "id": "dialog_body",
           "component": "Text",
           "text": "The server has logged this dialog as dismissed."
         }

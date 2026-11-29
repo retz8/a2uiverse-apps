@@ -35,10 +35,10 @@
             {
               "createSurface": {
                 "sendDataModel": true,
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json",
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -47,10 +47,11 @@
           "offsetMs": 4767,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
-                "surfaceId": "issue-detail"
+                "surfaceId": "issue-detail",
+                "value": null
               }
             }
           ],
@@ -60,7 +61,7 @@
           "offsetMs": 5728,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -85,7 +86,7 @@
           "offsetMs": 6106,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -117,7 +118,7 @@
           "offsetMs": 6544,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -174,10 +175,10 @@
                   },
                   {
                     "title": {
-                      "path": "/id"
+                      "@path": "/id"
                     },
                     "context": {
-                      "path": "/team"
+                      "@path": "/team"
                     },
                     "component": "ViewHeader",
                     "id": "header"
@@ -185,7 +186,7 @@
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -208,7 +209,7 @@
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -236,7 +237,7 @@
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -251,14 +252,14 @@
                     "variant": "title",
                     "component": "Text",
                     "text": {
-                      "path": "/title"
+                      "@path": "/title"
                     },
                     "id": "title"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -273,15 +274,15 @@
                     "gap": "xs",
                     "component": "Stack",
                     "children": [
-                      "status-prop",
-                      "priority-prop"
+                      "status_prop",
+                      "priority_prop"
                     ],
                     "id": "props"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -296,26 +297,26 @@
                     "gap": "xs",
                     "component": "Stack",
                     "children": [
-                      "status-prop",
-                      "priority-prop",
-                      "assignee-prop",
-                      "labels-prop"
+                      "status_prop",
+                      "priority_prop",
+                      "assignee_prop",
+                      "labels_prop"
                     ],
                     "id": "props"
                   },
                   {
                     "component": "Property",
                     "children": [
-                      "status-icon",
-                      "status-name"
+                      "status_icon",
+                      "status_name"
                     ],
-                    "id": "status-prop",
+                    "id": "status_prop",
                     "label": "Status"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -328,48 +329,48 @@
                 "components": [
                   {
                     "type": {
-                      "path": "/statusType"
+                      "@path": "/statusType"
                     },
                     "component": "StatusIcon",
                     "status": {
-                      "path": "/status"
+                      "@path": "/status"
                     },
-                    "id": "status-icon"
+                    "id": "status_icon"
                   },
                   {
                     "component": "Text",
                     "text": {
-                      "path": "/status"
+                      "@path": "/status"
                     },
-                    "id": "status-name"
+                    "id": "status_name"
                   },
                   {
                     "component": "Property",
                     "children": [
-                      "priority-icon",
-                      "priority-name"
+                      "priority_icon",
+                      "priority_name"
                     ],
-                    "id": "priority-prop",
+                    "id": "priority_prop",
                     "label": "Priority"
                   },
                   {
                     "priority": {
-                      "path": "/priority"
+                      "@path": "/priority"
                     },
                     "component": "PriorityIcon",
-                    "id": "priority-icon"
+                    "id": "priority_icon"
                   },
                   {
                     "component": "Text",
                     "text": {
-                      "path": "/priority"
+                      "@path": "/priority"
                     },
-                    "id": "priority-name"
+                    "id": "priority_name"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -383,15 +384,15 @@
                   {
                     "component": "Property",
                     "children": [
-                      "assignee-avatar"
+                      "assignee_avatar"
                     ],
-                    "id": "assignee-prop",
+                    "id": "assignee_prop",
                     "label": "Assignee"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -405,30 +406,30 @@
                   {
                     "component": "Property",
                     "children": [
-                      "assignee-avatar",
-                      "assignee-name"
+                      "assignee_avatar",
+                      "assignee_name"
                     ],
-                    "id": "assignee-prop",
+                    "id": "assignee_prop",
                     "label": "Assignee"
                   },
                   {
                     "component": "Avatar",
-                    "id": "assignee-avatar",
+                    "id": "assignee_avatar",
                     "name": {
-                      "path": "/assignee"
+                      "@path": "/assignee"
                     }
                   },
                   {
                     "component": "Text",
                     "text": {
-                      "path": "/assignee"
+                      "@path": "/assignee"
                     },
-                    "id": "assignee-name"
+                    "id": "assignee_name"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -442,15 +443,15 @@
                   {
                     "component": "Property",
                     "children": [
-                      "labels-chip"
+                      "labels_chip"
                     ],
-                    "id": "labels-prop",
+                    "id": "labels_prop",
                     "label": "Labels"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -463,9 +464,9 @@
                 "components": [
                   {
                     "component": "Chip",
-                    "id": "labels-chip",
+                    "id": "labels_chip",
                     "label": {
-                      "path": "/labels"
+                      "@path": "/labels"
                     }
                   },
                   {
@@ -475,7 +476,7 @@
                   {
                     "component": "Markdown",
                     "text": {
-                      "path": "/description"
+                      "@path": "/description"
                     },
                     "id": "description"
                   },
@@ -484,7 +485,7 @@
                     "count": "2",
                     "component": "Section",
                     "children": [
-                      "pr-list",
+                      "pr_list",
                       "branch"
                     ],
                     "id": "links"
@@ -494,31 +495,31 @@
                     "component": "Stack",
                     "children": {
                       "path": "/pullRequests",
-                      "componentId": "pr-row"
+                      "componentId": "pr_row"
                     },
-                    "id": "pr-list"
+                    "id": "pr_list"
                   },
                   {
                     "gap": "s",
                     "component": "Stack",
                     "align": "center",
                     "children": [
-                      "pr-icon",
-                      "pr-title",
-                      "pr-number"
+                      "pr_icon",
+                      "pr_title",
+                      "pr_number"
                     ],
-                    "id": "pr-row",
+                    "id": "pr_row",
                     "direction": "horizontal"
                   },
                   {
                     "component": "Icon",
-                    "id": "pr-icon",
+                    "id": "pr_icon",
                     "name": "pull-request"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -533,14 +534,14 @@
                     "component": "Text",
                     "weight": "medium",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
-                    "id": "pr-title"
+                    "id": "pr_title"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -555,14 +556,14 @@
                     "variant": "caption",
                     "component": "Text",
                     "text": {
-                      "path": "number"
+                      "@path": "number"
                     },
-                    "id": "pr-number"
+                    "id": "pr_number"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -578,8 +579,8 @@
                     "component": "Stack",
                     "align": "center",
                     "children": [
-                      "branch-icon",
-                      "branch-name"
+                      "branch_icon",
+                      "branch_name"
                     ],
                     "id": "branch",
                     "direction": "horizontal"
@@ -587,7 +588,7 @@
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -600,20 +601,20 @@
                 "components": [
                   {
                     "component": "Icon",
-                    "id": "branch-icon",
+                    "id": "branch_icon",
                     "name": "branch"
                   },
                   {
                     "component": "Text",
                     "text": {
-                      "path": "/branch"
+                      "@path": "/branch"
                     },
-                    "id": "branch-name"
+                    "id": "branch_name"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -628,9 +629,9 @@
                     "variant": "caption",
                     "component": "Text",
                     "text": {
-                      "path": "/branch"
+                      "@path": "/branch"
                     },
-                    "id": "branch-name"
+                    "id": "branch_name"
                   },
                   {
                     "title": "Activity",
@@ -645,7 +646,7 @@
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -660,15 +661,15 @@
                     "gap": "xs",
                     "component": "Stack",
                     "children": [
-                      "comment-meta",
-                      "comment-body"
+                      "comment_meta",
+                      "comment_body"
                     ],
                     "id": "comment"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -684,24 +685,24 @@
                     "component": "Stack",
                     "align": "center",
                     "children": [
-                      "comment-avatar",
-                      "comment-author",
-                      "comment-when"
+                      "comment_avatar",
+                      "comment_author",
+                      "comment_when"
                     ],
-                    "id": "comment-meta",
+                    "id": "comment_meta",
                     "direction": "horizontal"
                   },
                   {
                     "component": "Avatar",
-                    "id": "comment-avatar",
+                    "id": "comment_avatar",
                     "name": {
-                      "path": "author"
+                      "@path": "author"
                     }
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -716,14 +717,14 @@
                     "component": "Text",
                     "weight": "medium",
                     "text": {
-                      "path": "author"
+                      "@path": "author"
                     },
-                    "id": "comment-author"
+                    "id": "comment_author"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -738,21 +739,21 @@
                     "variant": "caption",
                     "component": "Text",
                     "text": {
-                      "path": "when"
+                      "@path": "when"
                     },
-                    "id": "comment-when"
+                    "id": "comment_when"
                   },
                   {
                     "component": "Markdown",
                     "text": {
-                      "path": "body"
+                      "@path": "body"
                     },
-                    "id": "comment-body"
+                    "id": "comment_body"
                   }
                 ],
                 "surfaceId": "issue-detail"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -797,5 +798,8 @@
         }
       ]
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

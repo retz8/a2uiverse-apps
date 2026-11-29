@@ -1,14 +1,14 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "createSurface": {
       "surfaceId": "job-failure",
-      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v0.9.1/catalog.json",
+      "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v1.0/catalog.json",
       "sendDataModel": true
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "job-failure",
       "value": {
@@ -19,7 +19,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "job-failure",
       "value": {
@@ -31,7 +31,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "job-failure",
       "value": {
@@ -44,7 +44,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "job-failure",
       "value": {
@@ -55,7 +55,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "job-failure",
       "value": {
@@ -67,7 +67,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "job-failure",
       "value": {
@@ -87,7 +87,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "job-failure",
       "value": {
@@ -109,7 +109,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "job-failure",
       "value": {
@@ -134,7 +134,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "surfaceId": "job-failure",
       "path": "/",
@@ -169,7 +169,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
@@ -191,7 +191,7 @@
           "id": "heading",
           "component": "Heading",
           "text": {
-            "path": "/job/name"
+            "@path": "/job/name"
           },
           "size": "large"
         },
@@ -200,50 +200,50 @@
           "component": "Panel",
           "tone": "danger",
           "padding": "small",
-          "child": "step-body"
+          "child": "step_body"
         },
         {
-          "id": "step-body",
+          "id": "step_body",
           "component": "Stack",
           "gap": "small",
           "children": [
-            "step-top",
+            "step_top",
             "log"
           ]
         },
         {
-          "id": "step-top",
+          "id": "step_top",
           "component": "Stack",
           "direction": "horizontal",
           "align": "center",
           "justify": "spaceBetween",
           "children": [
-            "step-lead",
-            "step-exit"
+            "step_lead",
+            "step_exit"
           ]
         },
         {
-          "id": "step-lead",
+          "id": "step_lead",
           "component": "Stack",
           "direction": "horizontal",
           "align": "center",
           "gap": "small",
           "children": [
-            "step-status",
-            "step-name"
+            "step_status",
+            "step_name"
           ]
         },
         {
-          "id": "step-status",
+          "id": "step_status",
           "component": "StatusIcon",
           "status": "Failed",
           "size": "small"
         },
         {
-          "id": "step-name",
+          "id": "step_name",
           "component": "Text",
           "text": {
-            "path": "/step/name"
+            "@path": "/step/name"
           },
           "weight": "medium"
         },
@@ -252,23 +252,23 @@
           "component": "LogBlock",
           "children": {
             "path": "/lines",
-            "componentId": "log-line"
+            "componentId": "log_line"
           }
         },
         {
-          "id": "step-exit",
+          "id": "step_exit",
           "component": "Text",
           "text": {
-            "path": "/step/exitCode"
+            "@path": "/step/exitCode"
           },
           "tone": "muted",
           "size": "small"
         },
         {
-          "id": "log-line",
+          "id": "log_line",
           "component": "LogLine",
           "text": {
-            "path": "text"
+            "@path": "text"
           }
         },
         {
@@ -276,11 +276,11 @@
           "component": "Stack",
           "direction": "horizontal",
           "children": [
-            "rerun-failed"
+            "rerun_failed"
           ]
         },
         {
-          "id": "rerun-failed",
+          "id": "rerun_failed",
           "component": "Button",
           "label": "Rerun from failed",
           "action": {
@@ -288,7 +288,7 @@
               "name": "rerun-workflow",
               "context": {
                 "workflowId": {
-                  "path": "/job/workflowId"
+                  "@path": "/job/workflowId"
                 },
                 "fromFailed": true
               }

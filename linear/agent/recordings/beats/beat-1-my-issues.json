@@ -35,10 +35,10 @@
             {
               "createSurface": {
                 "sendDataModel": true,
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json",
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -47,7 +47,7 @@
           "offsetMs": 9416,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -71,7 +71,7 @@
           "offsetMs": 10342,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -110,7 +110,7 @@
           "offsetMs": 10845,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -157,7 +157,7 @@
           "offsetMs": 11094,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -216,7 +216,7 @@
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -239,7 +239,7 @@
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -253,7 +253,7 @@
                   {
                     "title": "My issues",
                     "context": {
-                      "path": "/team"
+                      "@path": "/team"
                     },
                     "component": "ViewHeader",
                     "id": "header"
@@ -261,7 +261,7 @@
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -276,14 +276,14 @@
                     "component": "List",
                     "children": {
                       "path": "/issues",
-                      "componentId": "issue-row"
+                      "componentId": "issue_row"
                     },
                     "id": "list"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -299,7 +299,7 @@
                       "event": {
                         "context": {
                           "issueId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         },
                         "name": "open-issue"
@@ -307,21 +307,21 @@
                     },
                     "component": "ListItem",
                     "leading": [
-                      "row-priority",
-                      "row-id",
-                      "row-status"
+                      "row_priority",
+                      "row_id",
+                      "row_status"
                     ],
-                    "child": "row-title",
-                    "id": "issue-row",
+                    "child": "row_title",
+                    "id": "issue_row",
                     "trailing": [
-                      "row-link",
-                      "row-updated"
+                      "row_link",
+                      "row_updated"
                     ]
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -342,7 +342,7 @@
           "offsetMs": 19085,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -362,7 +362,7 @@
           "offsetMs": 19647,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -391,7 +391,7 @@
           "offsetMs": 20050,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -426,7 +426,7 @@
           "offsetMs": 20746,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "path": "/",
                 "value": {
@@ -474,26 +474,26 @@
                   {
                     "component": "List",
                     "children": [
-                      "row-1",
-                      "row-2",
-                      "row-3"
+                      "row_1",
+                      "row_2",
+                      "row_3"
                     ],
                     "id": "list"
                   },
                   {
                     "component": "ListItem",
                     "leading": [
-                      "r1-priority",
-                      "r1-id",
-                      "r1-status"
+                      "r1_priority",
+                      "r1_id",
+                      "r1_status"
                     ],
-                    "child": "r1-title",
-                    "id": "row-1"
+                    "child": "r1_title",
+                    "id": "row_1"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -507,21 +507,21 @@
                   {
                     "component": "ListItem",
                     "leading": [
-                      "r1-priority",
-                      "r1-id",
-                      "r1-status"
+                      "r1_priority",
+                      "r1_id",
+                      "r1_status"
                     ],
-                    "child": "r1-title",
-                    "id": "row-1",
+                    "child": "r1_title",
+                    "id": "row_1",
                     "trailing": [
-                      "r1-link",
-                      "r1-updated"
+                      "r1_link",
+                      "r1_updated"
                     ]
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -537,7 +537,7 @@
                       "event": {
                         "context": {
                           "issueId": {
-                            "path": "/issue1/id"
+                            "@path": "/issue1/id"
                           }
                         },
                         "name": "open-issue"
@@ -545,21 +545,21 @@
                     },
                     "component": "ListItem",
                     "leading": [
-                      "r1-priority",
-                      "r1-id",
-                      "r1-status"
+                      "r1_priority",
+                      "r1_id",
+                      "r1_status"
                     ],
-                    "child": "r1-title",
-                    "id": "row-1",
+                    "child": "r1_title",
+                    "id": "row_1",
                     "trailing": [
-                      "r1-link",
-                      "r1-updated"
+                      "r1_link",
+                      "r1_updated"
                     ]
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -572,64 +572,64 @@
                 "components": [
                   {
                     "priority": {
-                      "path": "/issue1/priority"
+                      "@path": "/issue1/priority"
                     },
                     "component": "PriorityIcon",
-                    "id": "r1-priority"
+                    "id": "r1_priority"
                   },
                   {
                     "variant": "secondary",
                     "component": "Text",
                     "text": {
-                      "path": "/issue1/id"
+                      "@path": "/issue1/id"
                     },
-                    "id": "r1-id"
+                    "id": "r1_id"
                   },
                   {
                     "type": {
-                      "path": "/issue1/statusType"
+                      "@path": "/issue1/statusType"
                     },
                     "component": "StatusIcon",
                     "status": {
-                      "path": "/issue1/status"
+                      "@path": "/issue1/status"
                     },
-                    "id": "r1-status"
+                    "id": "r1_status"
                   },
                   {
                     "component": "Text",
                     "weight": "medium",
                     "text": {
-                      "path": "/issue1/title"
+                      "@path": "/issue1/title"
                     },
-                    "id": "r1-title"
+                    "id": "r1_title"
                   },
                   {
                     "gap": "xs",
                     "component": "Stack",
                     "align": "center",
                     "children": [
-                      "r1-icon",
-                      "r1-pr-text"
+                      "r1_icon",
+                      "r1_pr_text"
                     ],
-                    "id": "r1-link",
+                    "id": "r1_link",
                     "direction": "horizontal"
                   },
                   {
                     "component": "Icon",
-                    "id": "r1-icon",
+                    "id": "r1_icon",
                     "name": "pull-request"
                   },
                   {
                     "component": "Text",
                     "text": {
-                      "path": "/issue1/pr"
+                      "@path": "/issue1/pr"
                     },
-                    "id": "r1-pr-text"
+                    "id": "r1_pr_text"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -644,24 +644,24 @@
                     "variant": "caption",
                     "component": "Text",
                     "text": {
-                      "path": "/issue1/pr"
+                      "@path": "/issue1/pr"
                     },
-                    "id": "r1-pr-text"
+                    "id": "r1_pr_text"
                   },
                   {
                     "variant": "caption",
                     "component": "Text",
                     "text": {
-                      "path": "/issue1/updated"
+                      "@path": "/issue1/updated"
                     },
-                    "id": "r1-updated"
+                    "id": "r1_updated"
                   },
                   {
                     "action": {
                       "event": {
                         "context": {
                           "issueId": {
-                            "path": "/issue2/id"
+                            "@path": "/issue2/id"
                           }
                         },
                         "name": "open-issue"
@@ -669,21 +669,21 @@
                     },
                     "component": "ListItem",
                     "leading": [
-                      "r2-priority",
-                      "r2-id",
-                      "r2-status"
+                      "r2_priority",
+                      "r2_id",
+                      "r2_status"
                     ],
-                    "child": "r2-title",
-                    "id": "row-2",
+                    "child": "r2_title",
+                    "id": "row_2",
                     "trailing": [
-                      "r2-link",
-                      "r2-updated"
+                      "r2_link",
+                      "r2_updated"
                     ]
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -696,15 +696,15 @@
                 "components": [
                   {
                     "priority": {
-                      "path": "/issue2/priority"
+                      "@path": "/issue2/priority"
                     },
                     "component": "PriorityIcon",
-                    "id": "r2-priority"
+                    "id": "r2_priority"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -719,24 +719,24 @@
                     "variant": "secondary",
                     "component": "Text",
                     "text": {
-                      "path": "/issue2/id"
+                      "@path": "/issue2/id"
                     },
-                    "id": "r2-id"
+                    "id": "r2_id"
                   },
                   {
                     "type": {
-                      "path": "/issue2/statusType"
+                      "@path": "/issue2/statusType"
                     },
                     "component": "StatusIcon",
                     "status": {
-                      "path": "/issue2/status"
+                      "@path": "/issue2/status"
                     },
-                    "id": "r2-status"
+                    "id": "r2_status"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -751,38 +751,38 @@
                     "component": "Text",
                     "weight": "medium",
                     "text": {
-                      "path": "/issue2/title"
+                      "@path": "/issue2/title"
                     },
-                    "id": "r2-title"
+                    "id": "r2_title"
                   },
                   {
                     "gap": "xs",
                     "component": "Stack",
                     "align": "center",
                     "children": [
-                      "r2-icon",
-                      "r2-pr-text"
+                      "r2_icon",
+                      "r2_pr_text"
                     ],
-                    "id": "r2-link",
+                    "id": "r2_link",
                     "direction": "horizontal"
                   },
                   {
                     "component": "Icon",
-                    "id": "r2-icon",
+                    "id": "r2_icon",
                     "name": "pull-request"
                   },
                   {
                     "variant": "caption",
                     "component": "Text",
                     "text": {
-                      "path": "/issue2/pr"
+                      "@path": "/issue2/pr"
                     },
-                    "id": "r2-pr-text"
+                    "id": "r2_pr_text"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -797,24 +797,24 @@
                     "variant": "caption",
                     "component": "Text",
                     "text": {
-                      "path": "/issue2/updated"
+                      "@path": "/issue2/updated"
                     },
-                    "id": "r2-updated"
+                    "id": "r2_updated"
                   },
                   {
                     "component": "ListItem",
                     "leading": [
-                      "r3-priority",
-                      "r3-id",
-                      "r3-status"
+                      "r3_priority",
+                      "r3_id",
+                      "r3_status"
                     ],
-                    "child": "r3-title",
-                    "id": "row-3"
+                    "child": "r3_title",
+                    "id": "row_3"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -828,21 +828,21 @@
                   {
                     "component": "ListItem",
                     "leading": [
-                      "r3-priority",
-                      "r3-id",
-                      "r3-status"
+                      "r3_priority",
+                      "r3_id",
+                      "r3_status"
                     ],
-                    "child": "r3-title",
-                    "id": "row-3",
+                    "child": "r3_title",
+                    "id": "row_3",
                     "trailing": [
-                      "r3-link",
-                      "r3-updated"
+                      "r3_link",
+                      "r3_updated"
                     ]
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -861,21 +861,21 @@
                     },
                     "component": "ListItem",
                     "leading": [
-                      "r3-priority",
-                      "r3-id",
-                      "r3-status"
+                      "r3_priority",
+                      "r3_id",
+                      "r3_status"
                     ],
-                    "child": "r3-title",
-                    "id": "row-3",
+                    "child": "r3_title",
+                    "id": "row_3",
                     "trailing": [
-                      "r3-link",
-                      "r3-updated"
+                      "r3_link",
+                      "r3_updated"
                     ]
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -891,7 +891,7 @@
                       "event": {
                         "context": {
                           "issueId": {
-                            "path": "/issue3/id"
+                            "@path": "/issue3/id"
                           }
                         },
                         "name": "open-issue"
@@ -899,21 +899,21 @@
                     },
                     "component": "ListItem",
                     "leading": [
-                      "r3-priority",
-                      "r3-id",
-                      "r3-status"
+                      "r3_priority",
+                      "r3_id",
+                      "r3_status"
                     ],
-                    "child": "r3-title",
-                    "id": "row-3",
+                    "child": "r3_title",
+                    "id": "row_3",
                     "trailing": [
-                      "r3-link",
-                      "r3-updated"
+                      "r3_link",
+                      "r3_updated"
                     ]
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -926,33 +926,33 @@
                 "components": [
                   {
                     "priority": {
-                      "path": "/issue3/priority"
+                      "@path": "/issue3/priority"
                     },
                     "component": "PriorityIcon",
-                    "id": "r3-priority"
+                    "id": "r3_priority"
                   },
                   {
                     "variant": "secondary",
                     "component": "Text",
                     "text": {
-                      "path": "/issue3/id"
+                      "@path": "/issue3/id"
                     },
-                    "id": "r3-id"
+                    "id": "r3_id"
                   },
                   {
                     "type": {
-                      "path": "/issue3/statusType"
+                      "@path": "/issue3/statusType"
                     },
                     "component": "StatusIcon",
                     "status": {
-                      "path": "/issue3/status"
+                      "@path": "/issue3/status"
                     },
-                    "id": "r3-status"
+                    "id": "r3_status"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -966,14 +966,14 @@
                   {
                     "component": "Text",
                     "text": {
-                      "path": "/issue3/title"
+                      "@path": "/issue3/title"
                     },
-                    "id": "r3-title"
+                    "id": "r3_title"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -988,24 +988,24 @@
                     "component": "Text",
                     "weight": "medium",
                     "text": {
-                      "path": "/issue3/title"
+                      "@path": "/issue3/title"
                     },
-                    "id": "r3-title"
+                    "id": "r3_title"
                   },
                   {
                     "gap": "xs",
                     "component": "Stack",
                     "align": "center",
                     "children": [
-                      "r3-icon"
+                      "r3_icon"
                     ],
-                    "id": "r3-link",
+                    "id": "r3_link",
                     "direction": "horizontal"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -1021,21 +1021,21 @@
                     "component": "Stack",
                     "align": "center",
                     "children": [
-                      "r3-icon",
-                      "r3-branch-text"
+                      "r3_icon",
+                      "r3_branch_text"
                     ],
-                    "id": "r3-link",
+                    "id": "r3_link",
                     "direction": "horizontal"
                   },
                   {
                     "component": "Icon",
-                    "id": "r3-icon",
+                    "id": "r3_icon",
                     "name": "branch"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -1051,22 +1051,22 @@
                     "variant": "caption",
                     "component": "Text",
                     "text": {
-                      "path": "/issue3/branch"
+                      "@path": "/issue3/branch"
                     },
-                    "id": "r3-branch-text"
+                    "id": "r3_branch_text"
                   },
                   {
                     "variant": "caption",
                     "component": "Text",
                     "text": {
-                      "path": "/issue3/updated"
+                      "@path": "/issue3/updated"
                     },
-                    "id": "r3-updated"
+                    "id": "r3_updated"
                   }
                 ],
                 "surfaceId": "assigned-in-progress"
               },
-              "version": "v0.9"
+              "version": "1.0"
             }
           ],
           "texts": []
@@ -1142,5 +1142,8 @@
         }
       ]
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

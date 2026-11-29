@@ -20,7 +20,7 @@
             {
               "paintMeta": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
-                "title": "Design review \u2014 agenda surface"
+                "title": "Design review — agenda surface"
               }
             }
           ],
@@ -32,10 +32,10 @@
           "offsetMs": 11311,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -46,11 +46,11 @@
           "offsetMs": 11801,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
                 "value": {
-                  "summary": "Design review \u2014 agenda surface"
+                  "summary": "Design review — agenda surface"
                 }
               }
             }
@@ -61,11 +61,11 @@
           "offsetMs": 11971,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
                 "value": {
-                  "when": "Today, 11:00 \u2013 12:00",
+                  "when": "Today, 11:00 – 12:00",
                   "where": "Room 4B"
                 }
               }
@@ -77,7 +77,7 @@
           "offsetMs": 12095,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
                 "value": {
@@ -93,7 +93,7 @@
           "offsetMs": 12242,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
                 "value": {
@@ -108,7 +108,7 @@
           "offsetMs": 12556,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
                 "value": {
@@ -133,7 +133,7 @@
           "offsetMs": 12721,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
                 "value": {
@@ -161,7 +161,7 @@
           "offsetMs": 12905,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
                 "value": {
@@ -192,13 +192,13 @@
           "offsetMs": 13088,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "event-7nuujj9h9ru89blofii3m5otlo",
                 "path": "/",
                 "value": {
-                  "summary": "Design review \u2014 agenda surface",
-                  "when": "Today, 11:00 \u2013 12:00",
+                  "summary": "Design review — agenda surface",
+                  "when": "Today, 11:00 – 12:00",
                   "where": "Room 4B",
                   "note_intro": "Walk through the three fragment layouts.",
                   "note_bring": "Bring the density comparison and the token divergence notes.",
@@ -231,7 +231,7 @@
           "offsetMs": 13588,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -240,7 +240,7 @@
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -257,28 +257,28 @@
           "offsetMs": 13847,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "loading_title-row",
+                      "loading_title_row",
                       "loading_details"
                     ],
                     "gap": "sm"
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
                     "padding": "medium"
                   },
                   {
-                    "id": "loading_title-row",
+                    "id": "loading_title_row",
                     "component": "Row",
                     "children": []
                   },
@@ -298,32 +298,32 @@
           "offsetMs": 14375,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "loading_details"
                     ],
                     "gap": "sm"
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
                     "padding": "medium"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "loading_title-swatch",
-                      "loading_title-block"
+                      "loading_title_swatch",
+                      "loading_title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
@@ -335,12 +335,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_title-swatch",
+                    "id": "loading_title_swatch",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_title-block",
+                    "id": "loading_title_block",
                     "component": "Row",
                     "children": []
                   }
@@ -355,39 +355,39 @@
           "offsetMs": 14526,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "loading_details"
                     ],
                     "gap": "sm"
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
                     "padding": "medium"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "loading_title-block"
+                      "title_swatch",
+                      "loading_title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -397,7 +397,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_title-block",
+                    "id": "loading_title_block",
                     "component": "Row",
                     "children": []
                   }
@@ -412,28 +412,28 @@
           "offsetMs": 14833,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "loading_details"
                     ],
                     "gap": "sm"
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
                     "padding": "medium"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "loading_summary",
@@ -442,18 +442,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -483,21 +483,21 @@
           "offsetMs": 14987,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "loading_details"
                     ],
                     "gap": "sm"
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -507,11 +507,11 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     }
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -520,18 +520,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -556,21 +556,21 @@
           "offsetMs": 15171,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "loading_details"
                     ],
                     "gap": "sm"
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -580,12 +580,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -594,18 +594,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -630,21 +630,21 @@
           "offsetMs": 15348,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "loading_details"
                     ],
                     "gap": "sm"
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -654,12 +654,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -668,18 +668,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -687,7 +687,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     }
                   },
                   {
@@ -706,21 +706,21 @@
           "offsetMs": 15527,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "loading_details"
                     ],
                     "gap": "sm"
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -730,12 +730,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -744,18 +744,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -763,7 +763,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -783,14 +783,14 @@
           "offsetMs": 15821,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -799,14 +799,14 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "loading_notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "loading_notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -816,12 +816,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -830,18 +830,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -849,21 +849,21 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem"
                   },
                   {
-                    "id": "loading_notes-row",
+                    "id": "loading_notes_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   }
@@ -878,14 +878,14 @@
           "offsetMs": 15971,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -894,14 +894,14 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "loading_notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "loading_notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -911,12 +911,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -925,18 +925,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -944,25 +944,25 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_notes-row",
+                    "id": "loading_notes_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   }
@@ -977,14 +977,14 @@
           "offsetMs": 16289,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -993,14 +993,14 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "loading_notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "loading_notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1010,12 +1010,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -1024,18 +1024,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -1043,30 +1043,30 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_notes-row",
+                    "id": "loading_notes_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   }
@@ -1081,14 +1081,14 @@
           "offsetMs": 16480,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -1097,14 +1097,14 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "loading_notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "loading_notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1114,12 +1114,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -1128,18 +1128,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -1147,7 +1147,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -1155,29 +1155,29 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_notes-row",
+                    "id": "loading_notes_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   }
@@ -1192,14 +1192,14 @@
           "offsetMs": 17011,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -1208,23 +1208,23 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1234,12 +1234,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -1248,18 +1248,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -1267,7 +1267,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -1275,24 +1275,24 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   }
@@ -1307,14 +1307,14 @@
           "offsetMs": 17156,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -1323,28 +1323,28 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1354,12 +1354,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -1368,18 +1368,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -1387,7 +1387,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -1395,24 +1395,24 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   }
@@ -1427,14 +1427,14 @@
           "offsetMs": 17464,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -1443,35 +1443,35 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1481,12 +1481,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -1495,18 +1495,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -1514,7 +1514,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -1522,24 +1522,24 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   }
@@ -1554,14 +1554,14 @@
           "offsetMs": 17813,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -1570,44 +1570,44 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "loading_note-bring",
-                      "loading_note-close"
+                      "loading_note_bring",
+                      "loading_note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1617,12 +1617,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -1631,18 +1631,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -1650,7 +1650,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -1658,34 +1658,34 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_note-bring",
+                    "id": "loading_note_bring",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_note-close",
+                    "id": "loading_note_close",
                     "component": "Row",
                     "children": []
                   }
@@ -1700,14 +1700,14 @@
           "offsetMs": 18145,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -1716,51 +1716,51 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "loading_note-close"
+                      "note_bring",
+                      "loading_note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1770,12 +1770,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -1784,18 +1784,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -1803,7 +1803,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -1811,29 +1811,29 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_note-close",
+                    "id": "loading_note_close",
                     "component": "Row",
                     "children": []
                   }
@@ -1848,14 +1848,14 @@
           "offsetMs": 18537,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -1864,58 +1864,58 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "loading_guests-row"
+                      "where_row",
+                      "notes_row",
+                      "loading_guests_row"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -1925,12 +1925,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -1939,18 +1939,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -1958,7 +1958,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -1966,24 +1966,24 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guests-row",
+                    "id": "loading_guests_row",
                     "component": "Row",
                     "children": []
                   }
@@ -1998,14 +1998,14 @@
           "offsetMs": 18879,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -2014,67 +2014,67 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -2084,12 +2084,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -2098,18 +2098,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -2117,7 +2117,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -2125,20 +2125,20 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   }
                 ],
@@ -2152,14 +2152,14 @@
           "offsetMs": 19024,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -2168,72 +2168,72 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -2243,12 +2243,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -2257,18 +2257,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -2276,7 +2276,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -2284,20 +2284,20 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   }
                 ],
@@ -2311,14 +2311,14 @@
           "offsetMs": 19220,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -2327,77 +2327,77 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -2407,12 +2407,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -2421,18 +2421,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -2440,7 +2440,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -2448,20 +2448,20 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   }
                 ],
@@ -2475,14 +2475,14 @@
           "offsetMs": 19408,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -2491,81 +2491,81 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack"
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -2575,12 +2575,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -2589,18 +2589,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -2608,7 +2608,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -2616,20 +2616,20 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   }
                 ],
@@ -2643,14 +2643,14 @@
           "offsetMs": 19563,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -2659,13 +2659,13 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack",
                     "children": {
                       "path": "/guests",
@@ -2673,71 +2673,71 @@
                     }
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -2747,12 +2747,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -2761,18 +2761,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -2780,7 +2780,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -2788,20 +2788,20 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
@@ -2820,14 +2820,14 @@
           "offsetMs": 19745,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -2836,13 +2836,13 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack",
                     "children": {
                       "path": "/guests",
@@ -2851,71 +2851,71 @@
                     "gap": "md"
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -2925,12 +2925,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -2939,18 +2939,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -2958,7 +2958,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -2966,20 +2966,20 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
@@ -2998,14 +2998,14 @@
           "offsetMs": 20093,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -3014,23 +3014,23 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
                     "id": "guest",
                     "component": "Stack",
                     "children": [
-                      "loading_guest-avatar",
-                      "loading_guest-text"
+                      "loading_guest_avatar",
+                      "loading_guest_text"
                     ],
                     "direction": "horizontal",
                     "gap": "md"
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack",
                     "children": {
                       "path": "/guests",
@@ -3039,71 +3039,71 @@
                     "gap": "md"
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -3113,12 +3113,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -3127,18 +3127,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -3146,7 +3146,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -3154,29 +3154,29 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guest-avatar",
+                    "id": "loading_guest_avatar",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_guest-text",
+                    "id": "loading_guest_text",
                     "component": "Row",
                     "children": []
                   }
@@ -3191,14 +3191,14 @@
           "offsetMs": 20447,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -3207,33 +3207,33 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
                     "id": "guest",
                     "component": "Stack",
                     "children": [
-                      "guest-avatar",
-                      "loading_guest-text"
+                      "guest_avatar",
+                      "loading_guest_text"
                     ],
                     "direction": "horizontal",
                     "gap": "md"
                   },
                   {
-                    "id": "guest-avatar",
+                    "id": "guest_avatar",
                     "component": "Avatar",
                     "name": {
-                      "path": "name"
+                      "@path": "name"
                     },
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     }
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack",
                     "children": {
                       "path": "/guests",
@@ -3242,71 +3242,71 @@
                     "gap": "md"
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -3316,12 +3316,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -3330,18 +3330,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -3349,7 +3349,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -3357,24 +3357,24 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guest-text",
+                    "id": "loading_guest_text",
                     "component": "Row",
                     "children": []
                   }
@@ -3389,14 +3389,14 @@
           "offsetMs": 20605,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -3405,34 +3405,34 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
                     "id": "guest",
                     "component": "Stack",
                     "children": [
-                      "guest-avatar",
-                      "loading_guest-text"
+                      "guest_avatar",
+                      "loading_guest_text"
                     ],
                     "direction": "horizontal",
                     "gap": "md"
                   },
                   {
-                    "id": "guest-avatar",
+                    "id": "guest_avatar",
                     "component": "Avatar",
                     "name": {
-                      "path": "name"
+                      "@path": "name"
                     },
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     },
                     "size": "medium"
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack",
                     "children": {
                       "path": "/guests",
@@ -3441,71 +3441,71 @@
                     "gap": "md"
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -3515,12 +3515,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -3529,18 +3529,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -3548,7 +3548,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -3556,24 +3556,24 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guest-text",
+                    "id": "loading_guest_text",
                     "component": "Row",
                     "children": []
                   }
@@ -3588,14 +3588,14 @@
           "offsetMs": 20968,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -3604,34 +3604,34 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
                     "id": "guest",
                     "component": "Stack",
                     "children": [
-                      "guest-avatar",
-                      "guest-text"
+                      "guest_avatar",
+                      "guest_text"
                     ],
                     "direction": "horizontal",
                     "gap": "md"
                   },
                   {
-                    "id": "guest-avatar",
+                    "id": "guest_avatar",
                     "component": "Avatar",
                     "name": {
-                      "path": "name"
+                      "@path": "name"
                     },
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     },
                     "size": "medium"
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack",
                     "children": {
                       "path": "/guests",
@@ -3640,80 +3640,80 @@
                     "gap": "md"
                   },
                   {
-                    "id": "guest-text",
+                    "id": "guest_text",
                     "component": "Stack",
                     "children": [
-                      "loading_guest-name",
-                      "loading_guest-status"
+                      "loading_guest_name",
+                      "loading_guest_status"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -3723,12 +3723,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -3737,18 +3737,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -3756,7 +3756,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -3764,29 +3764,29 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guest-name",
+                    "id": "loading_guest_name",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_guest-status",
+                    "id": "loading_guest_status",
                     "component": "Row",
                     "children": []
                   }
@@ -3801,14 +3801,14 @@
           "offsetMs": 21337,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -3817,34 +3817,34 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
                     "id": "guest",
                     "component": "Stack",
                     "children": [
-                      "guest-avatar",
-                      "guest-text"
+                      "guest_avatar",
+                      "guest_text"
                     ],
                     "direction": "horizontal",
                     "gap": "md"
                   },
                   {
-                    "id": "guest-avatar",
+                    "id": "guest_avatar",
                     "component": "Avatar",
                     "name": {
-                      "path": "name"
+                      "@path": "name"
                     },
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     },
                     "size": "medium"
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack",
                     "children": {
                       "path": "/guests",
@@ -3853,87 +3853,87 @@
                     "gap": "md"
                   },
                   {
-                    "id": "guest-name",
+                    "id": "guest_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "guest-text",
+                    "id": "guest_text",
                     "component": "Stack",
                     "children": [
-                      "guest-name",
-                      "loading_guest-status"
+                      "guest_name",
+                      "loading_guest_status"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -3943,12 +3943,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -3957,18 +3957,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -3976,7 +3976,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -3984,24 +3984,24 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   },
                   {
-                    "id": "loading_guest-status",
+                    "id": "loading_guest_status",
                     "component": "Row",
                     "children": []
                   }
@@ -4016,14 +4016,14 @@
           "offsetMs": 21522,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -4032,34 +4032,34 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
                     "id": "guest",
                     "component": "Stack",
                     "children": [
-                      "guest-avatar",
-                      "guest-text"
+                      "guest_avatar",
+                      "guest_text"
                     ],
                     "direction": "horizontal",
                     "gap": "md"
                   },
                   {
-                    "id": "guest-avatar",
+                    "id": "guest_avatar",
                     "component": "Avatar",
                     "name": {
-                      "path": "name"
+                      "@path": "name"
                     },
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     },
                     "size": "medium"
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack",
                     "children": {
                       "path": "/guests",
@@ -4068,94 +4068,94 @@
                     "gap": "md"
                   },
                   {
-                    "id": "guest-name",
+                    "id": "guest_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "guest-status",
+                    "id": "guest_status",
                     "component": "Text",
                     "text": {
-                      "path": "status"
+                      "@path": "status"
                     }
                   },
                   {
-                    "id": "guest-text",
+                    "id": "guest_text",
                     "component": "Stack",
                     "children": [
-                      "guest-name",
-                      "guest-status"
+                      "guest_name",
+                      "guest_status"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -4165,12 +4165,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -4179,18 +4179,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -4198,7 +4198,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -4206,20 +4206,20 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   }
                 ],
@@ -4233,14 +4233,14 @@
           "offsetMs": 21653,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "children": [
-                      "title-row",
+                      "title_row",
                       "details"
                     ],
                     "gap": "sm"
@@ -4249,34 +4249,34 @@
                     "id": "details",
                     "component": "List",
                     "children": [
-                      "where-row",
-                      "notes-row",
-                      "guests-row"
+                      "where_row",
+                      "notes_row",
+                      "guests_row"
                     ]
                   },
                   {
                     "id": "guest",
                     "component": "Stack",
                     "children": [
-                      "guest-avatar",
-                      "guest-text"
+                      "guest_avatar",
+                      "guest_text"
                     ],
                     "direction": "horizontal",
                     "gap": "md"
                   },
                   {
-                    "id": "guest-avatar",
+                    "id": "guest_avatar",
                     "component": "Avatar",
                     "name": {
-                      "path": "name"
+                      "@path": "name"
                     },
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     },
                     "size": "medium"
                   },
                   {
-                    "id": "guest-list",
+                    "id": "guest_list",
                     "component": "Stack",
                     "children": {
                       "path": "/guests",
@@ -4285,96 +4285,96 @@
                     "gap": "md"
                   },
                   {
-                    "id": "guest-name",
+                    "id": "guest_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "guest-status",
+                    "id": "guest_status",
                     "component": "Text",
                     "text": {
-                      "path": "status"
+                      "@path": "status"
                     },
                     "variant": "bodySmall",
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "guest-text",
+                    "id": "guest_text",
                     "component": "Stack",
                     "children": [
-                      "guest-name",
-                      "guest-status"
+                      "guest_name",
+                      "guest_status"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "guests-icon",
+                    "id": "guests_icon",
                     "component": "Icon",
                     "name": "group"
                   },
                   {
-                    "id": "guests-label",
+                    "id": "guests_label",
                     "component": "Text",
                     "text": "Guests"
                   },
                   {
-                    "id": "guests-row",
+                    "id": "guests_row",
                     "component": "ListItem",
-                    "headline": "guests-label",
-                    "supporting": "guest-list",
+                    "headline": "guests_label",
+                    "supporting": "guest_list",
                     "leading": [
-                      "guests-icon"
+                      "guests_icon"
                     ]
                   },
                   {
-                    "id": "note-bring",
+                    "id": "note_bring",
                     "component": "Text",
                     "text": {
-                      "path": "/note_bring"
+                      "@path": "/note_bring"
                     }
                   },
                   {
-                    "id": "note-close",
+                    "id": "note_close",
                     "component": "Text",
                     "text": {
-                      "path": "/note_close"
+                      "@path": "/note_close"
                     }
                   },
                   {
-                    "id": "note-intro",
+                    "id": "note_intro",
                     "component": "Text",
                     "text": {
-                      "path": "/note_intro"
+                      "@path": "/note_intro"
                     }
                   },
                   {
-                    "id": "note-more",
+                    "id": "note_more",
                     "component": "Stack",
                     "children": [
-                      "note-bring",
-                      "note-close"
+                      "note_bring",
+                      "note_close"
                     ],
                     "gap": "xs"
                   },
                   {
-                    "id": "notes-icon",
+                    "id": "notes_icon",
                     "component": "Icon",
                     "name": "notes"
                   },
                   {
-                    "id": "notes-row",
+                    "id": "notes_row",
                     "component": "ListItem",
-                    "headline": "note-intro",
-                    "supporting": "note-more",
+                    "headline": "note_intro",
+                    "supporting": "note_more",
                     "leading": [
-                      "notes-icon"
+                      "notes_icon"
                     ]
                   },
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "high",
                     "shape": "extraLarge",
@@ -4384,12 +4384,12 @@
                     "id": "summary",
                     "component": "Text",
                     "text": {
-                      "path": "/summary"
+                      "@path": "/summary"
                     },
                     "variant": "titleLarge"
                   },
                   {
-                    "id": "title-block",
+                    "id": "title_block",
                     "component": "Stack",
                     "children": [
                       "summary",
@@ -4398,18 +4398,18 @@
                     "gap": "xs"
                   },
                   {
-                    "id": "title-row",
+                    "id": "title_row",
                     "component": "Stack",
                     "children": [
-                      "title-swatch",
-                      "title-block"
+                      "title_swatch",
+                      "title_block"
                     ],
                     "direction": "horizontal",
                     "gap": "lg",
                     "align": "start"
                   },
                   {
-                    "id": "title-swatch",
+                    "id": "title_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock"
                   },
@@ -4417,7 +4417,7 @@
                     "id": "when",
                     "component": "Text",
                     "text": {
-                      "path": "/when"
+                      "@path": "/when"
                     },
                     "color": "onSurfaceVariant"
                   },
@@ -4425,20 +4425,20 @@
                     "id": "where",
                     "component": "Text",
                     "text": {
-                      "path": "/where"
+                      "@path": "/where"
                     }
                   },
                   {
-                    "id": "where-icon",
+                    "id": "where_icon",
                     "component": "Icon",
                     "name": "location_on"
                   },
                   {
-                    "id": "where-row",
+                    "id": "where_row",
                     "component": "ListItem",
                     "headline": "where",
                     "leading": [
-                      "where-icon"
+                      "where_icon"
                     ]
                   }
                 ],
@@ -4452,5 +4452,8 @@
       "outcome": "completed",
       "durationMs": 21924
     }
+  ],
+  "convertedFrom": [
+    "v0.9"
   ]
 }

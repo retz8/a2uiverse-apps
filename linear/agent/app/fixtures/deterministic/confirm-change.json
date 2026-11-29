@@ -1,13 +1,14 @@
 [
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "path": "/",
-      "surfaceId": "issue-detail"
+      "surfaceId": "issue-detail",
+      "value": null
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "path": "/",
       "value": {
@@ -26,7 +27,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "path": "/",
       "value": {
@@ -52,7 +53,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateDataModel": {
       "path": "/",
       "value": {
@@ -84,7 +85,7 @@
     }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
       "components": [
         {
@@ -104,10 +105,10 @@
         },
         {
           "title": {
-            "path": "/id"
+            "@path": "/id"
           },
           "context": {
-            "path": "/team"
+            "@path": "/team"
           },
           "component": "ViewHeader",
           "id": "header"
@@ -129,7 +130,7 @@
         {
           "component": "Text",
           "text": {
-            "path": "/title"
+            "@path": "/title"
           },
           "id": "title",
           "variant": "title"
@@ -138,98 +139,98 @@
           "gap": "xs",
           "component": "Stack",
           "children": [
-            "status-prop",
-            "priority-prop",
-            "assignee-prop",
-            "labels-prop"
+            "status_prop",
+            "priority_prop",
+            "assignee_prop",
+            "labels_prop"
           ],
           "id": "props"
         },
         {
           "component": "Property",
           "children": [
-            "status-icon",
-            "status-name"
+            "status_icon",
+            "status_name"
           ],
-          "id": "status-prop",
+          "id": "status_prop",
           "label": "Status"
         },
         {
           "type": {
-            "path": "/statusType"
+            "@path": "/statusType"
           },
           "component": "StatusIcon",
           "status": {
-            "path": "/status"
+            "@path": "/status"
           },
-          "id": "status-icon"
+          "id": "status_icon"
         },
         {
           "component": "Text",
           "text": {
-            "path": "/status"
+            "@path": "/status"
           },
-          "id": "status-name"
+          "id": "status_name"
         },
         {
           "component": "Property",
           "children": [
-            "priority-icon",
-            "priority-name"
+            "priority_icon",
+            "priority_name"
           ],
-          "id": "priority-prop",
+          "id": "priority_prop",
           "label": "Priority"
         },
         {
           "priority": {
-            "path": "/priority"
+            "@path": "/priority"
           },
           "component": "PriorityIcon",
-          "id": "priority-icon"
+          "id": "priority_icon"
         },
         {
           "component": "Text",
           "text": {
-            "path": "/priority"
+            "@path": "/priority"
           },
-          "id": "priority-name"
+          "id": "priority_name"
         },
         {
           "component": "Property",
           "children": [
-            "assignee-avatar",
-            "assignee-name"
+            "assignee_avatar",
+            "assignee_name"
           ],
-          "id": "assignee-prop",
+          "id": "assignee_prop",
           "label": "Assignee"
         },
         {
           "component": "Avatar",
-          "id": "assignee-avatar",
+          "id": "assignee_avatar",
           "name": {
-            "path": "/assignee"
+            "@path": "/assignee"
           }
         },
         {
           "component": "Text",
           "text": {
-            "path": "/assignee"
+            "@path": "/assignee"
           },
-          "id": "assignee-name"
+          "id": "assignee_name"
         },
         {
           "component": "Property",
           "children": [
-            "labels-chip"
+            "labels_chip"
           ],
-          "id": "labels-prop",
+          "id": "labels_prop",
           "label": "Labels"
         },
         {
           "component": "Chip",
-          "id": "labels-chip",
+          "id": "labels_chip",
           "label": {
-            "path": "/labels"
+            "@path": "/labels"
           }
         },
         {
@@ -239,7 +240,7 @@
         {
           "component": "Markdown",
           "text": {
-            "path": "/description"
+            "@path": "/description"
           },
           "id": "description"
         },
@@ -248,7 +249,7 @@
           "count": "2",
           "component": "Section",
           "children": [
-            "pr-list",
+            "pr_list",
             "branch"
           ],
           "id": "links"
@@ -258,41 +259,41 @@
           "component": "Stack",
           "children": {
             "path": "/pullRequests",
-            "componentId": "pr-row"
+            "componentId": "pr_row"
           },
-          "id": "pr-list"
+          "id": "pr_list"
         },
         {
           "gap": "s",
           "component": "Stack",
           "align": "center",
           "children": [
-            "pr-icon",
-            "pr-title",
-            "pr-number"
+            "pr_icon",
+            "pr_title",
+            "pr_number"
           ],
-          "id": "pr-row",
+          "id": "pr_row",
           "direction": "horizontal"
         },
         {
           "component": "Icon",
-          "id": "pr-icon",
+          "id": "pr_icon",
           "name": "pull-request"
         },
         {
           "component": "Text",
           "text": {
-            "path": "title"
+            "@path": "title"
           },
-          "id": "pr-title",
+          "id": "pr_title",
           "weight": "medium"
         },
         {
           "component": "Text",
           "text": {
-            "path": "number"
+            "@path": "number"
           },
-          "id": "pr-number",
+          "id": "pr_number",
           "variant": "caption"
         },
         {
@@ -300,23 +301,23 @@
           "component": "Stack",
           "align": "center",
           "children": [
-            "branch-icon",
-            "branch-name"
+            "branch_icon",
+            "branch_name"
           ],
           "id": "branch",
           "direction": "horizontal"
         },
         {
           "component": "Icon",
-          "id": "branch-icon",
+          "id": "branch_icon",
           "name": "branch"
         },
         {
           "component": "Text",
           "text": {
-            "path": "/branch"
+            "@path": "/branch"
           },
-          "id": "branch-name",
+          "id": "branch_name",
           "variant": "caption"
         },
         {
@@ -333,8 +334,8 @@
           "gap": "xs",
           "component": "Stack",
           "children": [
-            "comment-meta",
-            "comment-body"
+            "comment_meta",
+            "comment_body"
           ],
           "id": "comment"
         },
@@ -343,42 +344,42 @@
           "component": "Stack",
           "align": "center",
           "children": [
-            "comment-avatar",
-            "comment-author",
-            "comment-when"
+            "comment_avatar",
+            "comment_author",
+            "comment_when"
           ],
-          "id": "comment-meta",
+          "id": "comment_meta",
           "direction": "horizontal"
         },
         {
           "component": "Avatar",
-          "id": "comment-avatar",
+          "id": "comment_avatar",
           "name": {
-            "path": "author"
+            "@path": "author"
           }
         },
         {
           "component": "Text",
           "weight": "medium",
           "text": {
-            "path": "author"
+            "@path": "author"
           },
-          "id": "comment-author"
+          "id": "comment_author"
         },
         {
           "variant": "caption",
           "component": "Text",
           "text": {
-            "path": "when"
+            "@path": "when"
           },
-          "id": "comment-when"
+          "id": "comment_when"
         },
         {
           "component": "Markdown",
           "text": {
-            "path": "body"
+            "@path": "body"
           },
-          "id": "comment-body"
+          "id": "comment_body"
         }
       ]
     }

@@ -1,12 +1,21 @@
 [
   {
-    "version": "v0.9",
-    "updateDataModel": {"path": "/itemSelected", "value": true}
+    "version": "1.0",
+    "updateDataModel": {
+      "path": "/itemSelected",
+      "value": true
+    }
   },
   {
-    "version": "v0.9",
+    "version": "1.0",
     "updateComponents": {
-      "components": [{"id": "label-src", "component": "Text", "text": "✅ src selected"}]
+      "components": [
+        {
+          "id": "label_src",
+          "component": "Text",
+          "text": "✅ src selected"
+        }
+      ]
     }
   }
 ]
