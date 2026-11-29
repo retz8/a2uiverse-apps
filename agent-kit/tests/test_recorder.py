@@ -12,7 +12,7 @@ from a2ui_agent_kit.wire import text_part
 
 def _a2ui_part(surface_id: str) -> Part:
     return stamped_part(
-        {"version": "v0.9", "createSurface": {"surfaceId": surface_id, "catalogId": "c"}}, "v0.9"
+        {"version": "1.0", "createSurface": {"surfaceId": surface_id, "catalogId": "c"}}
     )
 
 
@@ -65,7 +65,7 @@ def test_a_batch_splits_a2ui_messages_from_agent_text_the_way_the_client_does(tm
     (batch,) = session["turns"][0]["batches"]
     assert batch["texts"] == ["thinking..."]
     assert batch["messages"] == [
-        {"version": "v0.9", "createSurface": {"surfaceId": "s1", "catalogId": "c"}}
+        {"version": "1.0", "createSurface": {"surfaceId": "s1", "catalogId": "c"}}
     ]
     assert isinstance(batch["offsetMs"], int)
 

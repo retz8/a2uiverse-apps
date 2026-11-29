@@ -66,9 +66,9 @@ class TestSettledMessages:
     def test_keeps_the_paint_meta_one_per_surface_last_written_after_the_a2ui(self, tmp_path):
         # task-10.9 decision 8: a derived fixture keeps the title and the question kind.
         beat = tmp_path / "beat.json"
-        create = {"version": "v0.9", "createSurface": {"surfaceId": "run", "catalogId": "c"}}
+        create = {"version": "1.0", "createSurface": {"surfaceId": "run", "catalogId": "c"}}
         root = {"id": "root", "component": "Text", "text": "run"}
-        update = {"version": "v0.9", "updateComponents": {"surfaceId": "run", "components": [root]}}
+        update = {"version": "1.0", "updateComponents": {"surfaceId": "run", "components": [root]}}
         beat.write_text(
             json.dumps(
                 {

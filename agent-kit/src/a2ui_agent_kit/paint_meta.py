@@ -1,7 +1,7 @@
 """Paint-meta shell layer (task 8.5): the <paint-title> tag -> paintMeta DataPart bridge.
 
 The canvas shell wants a per-paint human title and a question marker on the wire
-(phase-8 decisions 8 and task-8.5). A2UI v0.9 messages are sealed
+(phase-8 decisions 8 and task-8.5). A2UI's messages are sealed
 (additionalProperties: false), so both ride OUTSIDE the protocol, as a dedicated
 shell-metadata DataPart -- `{"paintMeta": {surfaceId, title, kind?}}` marked
 `application/a2ui-shell+json` in its metadata's `mimeType` and in its `media_type`

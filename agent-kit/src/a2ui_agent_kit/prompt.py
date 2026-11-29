@@ -14,6 +14,7 @@ from a2ui.utils import load_examples
 from a2ui_agent_kit.catalog import catalog_context
 from a2ui_agent_kit.config import AgentAppConfig, CatalogLine
 from a2ui_agent_kit.knowledge import load_brand_guidance, load_domain_knowledge
+from a2ui_agent_kit.versions import ALLOWED_MESSAGES
 
 # The examples sit under a bare "### Examples:" header at the end of the prompt, where each
 # example — a request-shaped `intent` plus a complete surface with plausible data — reads as
@@ -66,14 +67,15 @@ def build_system_prompt(config: AgentAppConfig, line: CatalogLine | None = None)
     followed by the kit's failure wording, proposals rule and time rule, the config's
     workflow blocks and the domain doc; the brand doc as the UI description; and the
     examples framing under the examples header. The SDK generates the base rules, which end
-    with the protocol's schema block, the catalog's schema block and the examples.
+    with the protocol's schema block, kept to the four messages the model may send, the
+    catalog's schema block and the examples.
 
     `line` is an old catalog line the prompt is for — its catalog, examples and brand doc in
     place of the current line's; the rest is the config's (a2uiverse task-15.7).
     """
     source = line or config
     catalogs = [catalog_context(source).get_catalog()]
-    generator = DirectJsonFormat(catalogs).prompt_generator
+    generator = DirectJsonFormat(catalogs, allowed_messages=ALLOWED_MESSAGES).prompt_generator
     workflow = "\n\n".join(
         [
             FAILURE_WORDING,

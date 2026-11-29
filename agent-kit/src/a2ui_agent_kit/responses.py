@@ -79,7 +79,7 @@ def stamp_surface(messages: list[dict], surface_id: str) -> list[dict]:
 
 def fallback(name: str, surface_id: str) -> list[dict]:
     """A visible "unhandled" response, rather than a silent no-op. It carries no version: the
-    executor stamps the request's own at send."""
+    executor stamps `"1.0"` at send."""
     return [
         {
             "updateComponents": {

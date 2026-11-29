@@ -1,10 +1,9 @@
-"""Live AgentExecutor: stream parsed A2UI to the client, validate at end, retry on failure.
+"""Live AgentExecutor: stream parsed A2UI to the renderer, validate at end, retry on failure.
 
 Catalog validation, the question policy, and the debug-dump anchor all come from the
 app's config — the catalog and the policy from the catalog line the turn is painted in
-(a2uiverse task-15.7); the streaming/retry machinery is vendor-free. Each request is answered
-in the version chosen for it, stamped on every A2UI part whatever the model wrote
-(a2uiverse task-19.4).
+(a2uiverse task-15.7); the streaming/retry machinery is vendor-free. Every request is answered
+in v1.0, stamped on every A2UI part (a2uiverse task-21.16 decision 2).
 """
 
 from __future__ import annotations
@@ -19,8 +18,8 @@ import time
 from a2a.server.agent_execution import AgentExecutor, RequestContext
 from a2a.server.events import EventQueue
 from a2a.server.tasks import TaskUpdater
-from a2a.types import AgentCard, Part, TaskState
-from a2ui.constants import A2UI_CLIENT_DATA_MODEL_KEY, DEFAULT_PROGRESSIVE_KEYS
+from a2a.types import Part, TaskState
+from a2ui.constants import DEFAULT_PROGRESSIVE_KEYS
 from a2ui.core import A2uiParseError
 from a2ui.inference_formats import to_message_dicts
 from a2ui.inference_formats.direct_json import DirectJsonParser, read_json
@@ -50,15 +49,16 @@ from a2ui_agent_kit.sign_in import (
     current_account,
     unbind_account,
 )
-from a2ui_agent_kit.versions import choose_version, extract_action, stamped_part
+from a2ui_agent_kit.versions import ALLOWED_MESSAGES, extract_action, stamped_part
 from a2ui_agent_kit.wire import first_text, message_metadata, open_task, text_part
 
 logger = logging.getLogger(__name__)
 
 
-# A2A message-metadata key under which the client reports the current data model of
-# its sendDataModel-flagged surfaces (the spec's A2A binding).
-CLIENT_DATA_MODEL_KEY = A2UI_CLIENT_DATA_MODEL_KEY
+# The A2A message-metadata key under which the renderer reports the current data model of
+# its sendDataModel-flagged surfaces, the only key the data model is read from (a2uiverse
+# task-21.13 decision 2). `a2ui-agent-sdk` holds no constant for it.
+RENDERER_DATA_MODEL_KEY = "a2uiRendererDataModel"
 MAX_ATTEMPTS = 2  # one initial + one retry; tunable (spec decision 6)
 APOLOGY_TEXT = (
     "Sorry — I couldn't compose a valid interface for that request. Please try rephrasing."
@@ -108,24 +108,24 @@ def _frame_action_prompt(action: dict) -> str:
     return "\n".join(lines)
 
 
-def _extract_client_data_model(context: RequestContext) -> dict | None:
-    """Returns the client-reported surfaces map ({surfaceId: dataModel}), or None.
+def _extract_renderer_data_model(context: RequestContext) -> dict | None:
+    """Returns the renderer-reported surfaces map ({surfaceId: dataModel}), or None.
 
-    Surfaces created with sendDataModel: true make the client attach its current data
+    Surfaces created with sendDataModel: true make the renderer attach its current data
     model — including local edits the agent never saw, like checkbox selections — to
-    every message it sends, as metadata["a2uiClientDataModel"] = {version, surfaces}.
+    every message it sends, as metadata["a2uiRendererDataModel"] = {version, surfaces}.
     """
-    payload = message_metadata(context.message).get(CLIENT_DATA_MODEL_KEY)
+    payload = message_metadata(context.message).get(RENDERER_DATA_MODEL_KEY)
     surfaces = payload.get("surfaces") if isinstance(payload, dict) else None
     if isinstance(surfaces, dict) and surfaces:
         return surfaces
     return None
 
 
-def _frame_client_data_model(surfaces: dict) -> str:
+def _frame_renderer_data_model(surfaces: dict) -> str:
     return (
         "\n\nCurrent data model of the surface(s) the user is looking at, as "
-        "reported by the client (reflects the user's local edits, e.g. "
+        "reported by the renderer (reflects the user's local edits, e.g. "
         "selections):\n" + json.dumps(surfaces)
     )
 
@@ -133,14 +133,14 @@ def _frame_client_data_model(surfaces: dict) -> str:
 def _resolve_prompt(context: RequestContext, action: dict | None) -> str:
     """Resolves the incoming message to a model prompt: text first, then its action.
 
-    `action` is the A2UI action the message carries, as the request's version admits it.
-    The client ships a component action as one DataPart shaped
+    `action` is the A2UI action the message carries, when it is stamped `"1.0"`.
+    The renderer ships a component action as one DataPart shaped
     `{version, action: {name, surfaceId, sourceComponentId, context, ...}}`, its `context`
     already resolved to concrete values.
 
     Returns "" when the message carries neither usable text nor an A2UI action; the
     executor turns that into a plain-text apology rather than calling the model with
-    an empty prompt (which the provider rejects). A client-reported data model riding
+    an empty prompt (which the provider rejects). A renderer-reported data model riding
     the message metadata is framed onto the prompt, so the model sees the UI state
     the user is acting on.
     """
@@ -149,20 +149,30 @@ def _resolve_prompt(context: RequestContext, action: dict | None) -> str:
         prompt = _frame_action_prompt(action)
     if not prompt:
         return ""
-    surfaces = _extract_client_data_model(context)
+    surfaces = _extract_renderer_data_model(context)
     if surfaces:
-        prompt += _frame_client_data_model(surfaces)
+        prompt += _frame_renderer_data_model(surfaces)
     return prompt
 
 
-_A2UI_MESSAGE_KINDS = ("createSurface", "updateComponents", "updateDataModel", "deleteSurface")
+def _require_allowed_messages(payload: list[dict]) -> None:
+    """Raises on a message other than the four the model is allowed, naming what it wrote
+    (a2uiverse task-21.16 decision 5)."""
+    for message in payload:
+        kinds = [key for key in message if key != "version"] if isinstance(message, dict) else []
+        if not kinds or any(kind not in ALLOWED_MESSAGES for kind in kinds):
+            written = ", ".join(kinds) if kinds else "a message of no kind"
+            raise ValueError(
+                f"the response carries {written}: answer with "
+                f"{', '.join(ALLOWED_MESSAGES[:-1])} and {ALLOWED_MESSAGES[-1]} messages alone"
+            )
 
 
 def _message_key(message: object) -> tuple[str, str] | None:
     """The (surface id, message kind) an A2UI message carries, or None for anything else."""
     if not isinstance(message, dict):
         return None
-    for kind in _A2UI_MESSAGE_KINDS:
+    for kind in ALLOWED_MESSAGES:
         block = message.get(kind)
         if isinstance(block, dict) and isinstance(block.get("surfaceId"), str):
             return block["surfaceId"], kind
@@ -207,7 +217,7 @@ class _StreamFilter:
     task-16.2 decision 3).
 
     The parser emits a message whole each time it grows and knows nothing of an earlier
-    attempt; the client keeps everything the turn sent. So a surface the turn created stays
+    attempt; the renderer keeps everything the turn sent. So a surface the turn created stays
     created and a retry's createSurface for it is dropped; a component goes out only when it
     is new or changed since it was last sent, so a growing updateComponents streams what it
     added and a retry patches the surface in place rather than wiping and redrawing it; a
@@ -217,7 +227,7 @@ class _StreamFilter:
 
     The stream may stop short of what the turn validates — the parser judges the model's
     text as written, the kit the payload painted in the turn's catalog id — so a valid turn
-    ends with `flush`, which sends whatever of the validated payload the client still lacks.
+    ends with `flush`, which sends whatever of the validated payload the renderer still lacks.
     """
 
     def __init__(self) -> None:
@@ -229,7 +239,7 @@ class _StreamFilter:
         self._data: dict[tuple[str, str], str] = {}
 
     def admit(self, message: dict) -> dict | None:
-        """The part of `message` the client does not hold yet, or None when it holds it all."""
+        """The part of `message` the renderer does not hold yet, or None when it holds it all."""
         key = _message_key(message)
         if key is None:
             return None
@@ -263,7 +273,7 @@ class _StreamFilter:
                 return None
             self._data[slot] = encoded
         elif kind == "deleteSurface":
-            # The surface is gone from the client: a create after it is a new surface.
+            # The surface is gone from the renderer: a create after it is a new surface.
             self.created.discard(surface_id)
             self._components.pop(surface_id, None)
             self._data = {slot: v for slot, v in self._data.items() if slot[0] != surface_id}
@@ -271,7 +281,7 @@ class _StreamFilter:
         return message
 
     def flush(self, payload: list[dict]) -> list[dict]:
-        """What the client still lacks of a validated payload, in order: what the turn's own
+        """What the renderer still lacks of a validated payload, in order: what the turn's own
         surfaces gained since the stream last sent, and every message the stream held back,
         whole."""
         unsent: list[dict] = []
@@ -292,7 +302,7 @@ class LlmAgentExecutor(AgentExecutor):
     """Streams parsed A2UI parts, validates the complete surface, retries on failure.
 
     Stream-first / validate-at-end / retry-and-restream (spec decision 6): each parsed
-    part is emitted to the client as it arrives while the raw response accumulates; the
+    part is emitted to the renderer as it arrives while the raw response accumulates; the
     complete payload is validated at the end; on failure the model is re-run with the
     validation error (up to `max_attempts` total); exhaustion yields a plain-text apology.
     """
@@ -303,7 +313,6 @@ class LlmAgentExecutor(AgentExecutor):
         config: AgentAppConfig,
         max_attempts: int = MAX_ATTEMPTS,
         recorder=None,
-        card: AgentCard | None = None,
     ):
         self._responder = responder
         self._sign_in = config.sign_in
@@ -313,10 +322,6 @@ class LlmAgentExecutor(AgentExecutor):
         self._surfaces = SurfaceCatalogs()
         # Each conversation's last stated zone: a press carries no words (local_time).
         self._zones: dict[str, str] = {}
-        # The card the app serves and the versions it speaks, which each request's version is
-        # chosen from; without the card, every request takes the app's newest.
-        self._card = card
-        self._versions = tuple(config.a2ui_versions)
         # The conditions the agent runs under, resolved as modes.py resolves them for the
         # agent it builds, stamped on every recorded turn (a2uiverse task-17.3 decision 5).
         self._model = model_name(config)
@@ -381,8 +386,7 @@ class LlmAgentExecutor(AgentExecutor):
             unbind_account(bound)
 
     async def _execute(self, context: RequestContext, event_queue: EventQueue) -> None:
-        version = choose_version(context, self._card, self._versions)
-        action = extract_action(context.message, version)
+        action = extract_action(context.message)
         prompt = _resolve_prompt(context, action)
         # An action message carries no text; that is what distinguishes the two drivers
         # of a paint on the wire, and the fixture records which one it was.
@@ -404,14 +408,14 @@ class LlmAgentExecutor(AgentExecutor):
             return
 
         # The line the turn is painted in: an action on a surface the kit created is written
-        # in that surface's id, while a line holds it and the client renders it.
+        # in that surface's id, while a line holds it and the renderer renders it.
         pressed = action.get("surfaceId") if kind == "surface-action" else None
         turn = self._lines.choose(
-            advertised_catalog_ids(context.message, version),
+            advertised_catalog_ids(context.message),
             self._surfaces.catalog_of(updater.context_id, pressed),
         )
         if turn is None:
-            # A client rendering neither of the app's ids gets no UI, and no model call.
+            # A renderer rendering neither of the app's ids gets no UI, and no model call.
             await updater.update_status(
                 TaskState.TASK_STATE_COMPLETED,
                 updater.new_agent_message([text_part(self._lines.not_shown_text)])
@@ -444,9 +448,7 @@ class LlmAgentExecutor(AgentExecutor):
         bound = bind_turn_line(turn.line)
         try:
             fresh_from = pressed if turn.fresh_surface else None
-            await self._attempts(
-                prompt, updater, turn, fresh_from, measuring, version=version
-            )
+            await self._attempts(prompt, updater, turn, fresh_from, measuring)
         except AuthRequired as err:
             # A tool needed a scope the token lacks: the run ends here, asking for it, and
             # nothing follows. The hub sends the press again once it is granted, as a
@@ -494,19 +496,16 @@ class LlmAgentExecutor(AgentExecutor):
         turn: Turn,
         fresh_from: str | None = None,
         measuring: TurnMeasurement | None = None,
-        *,
-        version: str,
     ) -> None:
         """One turn's model attempts, until a surface lands or the attempts run out.
 
         `fresh_from` is the surface an action came from, when the turn must leave it be.
         `measuring` is the turn's measurement, told which attempt each request belongs to.
-        `version` is the one the request is answered in, stamped on every A2UI part.
         """
         if measuring is None:
             measuring = TurnMeasurement(time.monotonic())
-        # What the client holds of the turn, across its attempts: the stream of each attempt
-        # starts afresh, and the filter sends only what is new to the client, so a retry
+        # What the renderer holds of the turn, across its attempts: the stream of each attempt
+        # starts afresh, and the filter sends only what is new to the renderer, so a retry
         # patches the surface attempt 1 created in place (a2uiverse task-16.2 decision 3).
         stream_filter = _StreamFilter()
         # Every line's catalog, the turn's first: a surface the model writes in another line's
@@ -564,7 +563,6 @@ class LlmAgentExecutor(AgentExecutor):
                         paint_metas,
                         turn.catalog_id,
                         attempt=attempt,
-                        version=version,
                     )
                     if stream_error is not None:
                         break
@@ -584,7 +582,6 @@ class LlmAgentExecutor(AgentExecutor):
                             paint_metas,
                             turn.catalog_id,
                             attempt=attempt,
-                            version=version,
                         )
             except ModelTurnError as err:  # the turn errored out with zero output
                 logger.warning("attempt %d model turn failed: %s", attempt, err)
@@ -638,7 +635,7 @@ class LlmAgentExecutor(AgentExecutor):
             payload = paint_in(_collect_payload(parser, accumulated), turn.catalog_id)
             if not payload and stream_error is None and tag_filter.no_surface:
                 # A declared prose-only turn (<no-surface/>): the explanation has
-                # already streamed as prose, and nothing is painted — the client
+                # already streamed as prose, and nothing is painted — the renderer
                 # holds its current view. Only the declaration makes this valid; an
                 # undeclared surfaceless response still fails below and retries. A
                 # response carrying both the marker and a surface takes the normal
@@ -660,6 +657,7 @@ class LlmAgentExecutor(AgentExecutor):
                     raise stream_error
                 if not payload:
                     raise ValueError("no A2UI surface found in the model response")
+                _require_allowed_messages(payload)
                 if fresh_from is not None:
                     _require_fresh_surface(payload, fresh_from)
                 # Not every valid turn paints a new surface: an update to a live one
@@ -667,7 +665,7 @@ class LlmAgentExecutor(AgentExecutor):
                 # createSurface, and validate_surface requires one by definition. Judging
                 # every turn as a whole surface forced the model to re-create a live
                 # surface to pass validation, which tears down everything bound to it on
-                # the client (task-4.6).
+                # the renderer (task-4.6).
                 if any(isinstance(m, dict) and "createSurface" in m for m in payload):
                     turn.context.validate_surface(payload)
                 else:
@@ -696,11 +694,11 @@ class LlmAgentExecutor(AgentExecutor):
 
             self._dump_surface(payload)
             self._surfaces.record(updater.context_id, payload)
-            # What the client still lacks of the validated payload goes now: an update or a
+            # What the renderer still lacks of the validated payload goes now: an update or a
             # delete to a surface painted in an earlier turn, whole, and what the stream did
             # not reach of the turn's own surfaces.
             if unsent := stream_filter.flush(payload):
-                unsent_parts = [stamped_part(m, version) for m in unsent]
+                unsent_parts = [stamped_part(m) for m in unsent]
                 self._recorder.record_batch(unsent_parts, task_id=updater.task_id)
                 await updater.update_status(
                     TaskState.TASK_STATE_WORKING,
@@ -713,9 +711,9 @@ class LlmAgentExecutor(AgentExecutor):
             await updater.update_status(TaskState.TASK_STATE_COMPLETED)
             return
 
-        # Attempts exhausted -> clean up the half-baked surface (so the client is not
+        # Attempts exhausted -> clean up the half-baked surface (so the renderer is not
         # left with broken partial UI), then apologize, matched to the last failure kind.
-        await self._teardown(updater, stream_filter.created, version)
+        await self._teardown(updater, stream_filter.created)
         apology = UNAVAILABLE_TEXT if model_unavailable else APOLOGY_TEXT
         apology_parts = [text_part(apology)]
         self._recorder.record_batch(apology_parts, task_id=updater.task_id)
@@ -729,15 +727,13 @@ class LlmAgentExecutor(AgentExecutor):
             updater.new_agent_message(apology_parts)
         )
 
-    async def _teardown(
-        self, updater: TaskUpdater, surface_ids: set[str], version: str
-    ) -> None:
-        """Deletes surfaces a failed attempt created, so the client is not left with
+    async def _teardown(self, updater: TaskUpdater, surface_ids: set[str]) -> None:
+        """Deletes surfaces a failed attempt created, so the renderer is not left with
         a half-streamed zombie surface (and a retry can re-create the same id)."""
         if not surface_ids:
             return
         parts = [
-            stamped_part({"deleteSurface": {"surfaceId": sid}}, version)
+            stamped_part({"deleteSurface": {"surfaceId": sid}})
             for sid in sorted(surface_ids)
         ]
         self._recorder.record_batch(parts, task_id=updater.task_id)
@@ -756,7 +752,6 @@ class LlmAgentExecutor(AgentExecutor):
         catalog_id: str | None,
         *,
         attempt: int,
-        version: str,
     ) -> A2uiParseError | None:
         """Sends what the response stream made ready, and returns the verdict on a block that
         cannot be read, where the attempt stops.
@@ -780,7 +775,6 @@ class LlmAgentExecutor(AgentExecutor):
                 tag_filter,
                 paint_metas,
                 catalog_id,
-                version=version,
             )
             if parts:
                 self._recorder.record_batch(parts, task_id=updater.task_id)
@@ -797,8 +791,6 @@ class LlmAgentExecutor(AgentExecutor):
         tag_filter: PaintTitleTagFilter | None = None,
         paint_metas: dict[str, dict] | None = None,
         catalog_id: str | None = None,
-        *,
-        version: str,
     ) -> list[Part]:
         parts: list[Part] = []
         if isinstance(response_part, A2uiPart):
@@ -812,7 +804,7 @@ class LlmAgentExecutor(AgentExecutor):
             if catalog_id is not None:
                 messages = paint_in(messages, catalog_id)
             for msg in messages:
-                parts.append(stamped_part(msg, version))
+                parts.append(stamped_part(msg))
             return parts
         if response_part.text:
             text = response_part.text

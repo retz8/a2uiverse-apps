@@ -11,11 +11,7 @@ from pathlib import Path
 import pytest
 from a2a.types import Message, Part, Role
 
-from a2ui_agent_kit.catalog_lines import (
-    advertised_catalog_ids,
-    catalog_lines,
-    turn_line,
-)
+from a2ui_agent_kit.catalog_lines import catalog_lines, turn_line
 from a2ui_agent_kit.config import CatalogLine
 from a2ui_agent_kit.executor_deterministic import DeterministicAgentExecutor
 from a2ui_agent_kit.executor_llm import LlmAgentExecutor
@@ -28,15 +24,15 @@ from .conftest import FIXTURES_DIR, make_config
 
 NEW_ID = "https://example.test/a2uiverse-kit/basic/catalog.json"
 OLD_ID = "https://example.test/a2uiverse-kit/custom/catalog.json"
-PUBLIC_BASIC_ID = "https://a2ui.org/specification/v0_9/basic_catalog.json"
+PUBLIC_BASIC_ID = "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
 NOT_SHOWN = "Test Agent has changed and can't show this here."
 
 
 def _surface(surface_id: str, catalog_id: str, text: str) -> list[dict]:
     return [
-        {"version": "v0.9", "createSurface": {"surfaceId": surface_id, "catalogId": catalog_id}},
+        {"version": "1.0", "createSurface": {"surfaceId": surface_id, "catalogId": catalog_id}},
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": surface_id,
                 "components": [
@@ -75,8 +71,8 @@ def _two_line_config(tmp_path: Path, **overrides):
 
 
 def _capabilities(*ids: str) -> dict:
-    # The hub's form: keyed by the protocol version, the basic catalog first (SPEC §14).
-    return {"a2uiClientCapabilities": {"v0.9": {"supportedCatalogIds": list(ids)}}}
+    # The hub's form: under "1.0", the basic catalog first (SPEC §14).
+    return {"a2uiRendererCapabilities": {"1.0": {"supportedCatalogIds": list(ids)}}}
 
 
 def _text_message(text: str, metadata: dict | None, context_id: str = "c1") -> Message:
@@ -93,7 +89,7 @@ def _action_message(action: dict, metadata: dict | None, context_id: str = "c1")
     return Message(
         message_id="m2",
         role=Role.ROLE_USER,
-        parts=[data_part({"version": "v0.9", "action": action})],
+        parts=[data_part({"version": "1.0", "action": action})],
         metadata=metadata,
         context_id=context_id,
     )
@@ -105,7 +101,6 @@ class _Ctx:
         self.current_task = None
         self.task_id = "t1"
         self.context_id = "c1"
-        self.requested_extensions = set()
 
 
 class _Queue:
@@ -143,18 +138,17 @@ async def _turn(executor, message: Message) -> _Queue:
 
 
 def test_the_card_names_both_ids_newest_first(tmp_path):
-    # Every version's entry names the same ids (a2uiverse task-19.4).
     extensions = build_agent_card(
         _two_line_config(tmp_path), "http://localhost:19999", grpc_address="localhost:19998"
     ).capabilities.extensions
-    assert [plain(e.params)["supportedCatalogIds"] for e in extensions] == [[NEW_ID, OLD_ID]] * 2
+    assert [plain(e.params)["supportedCatalogIds"] for e in extensions] == [[NEW_ID, OLD_ID]]
 
 
 def test_an_app_with_one_line_names_its_one_id(tmp_path):
     extensions = build_agent_card(
         make_config("basic", tmp_path), "http://localhost:19999", grpc_address="localhost:19998"
     ).capabilities.extensions
-    assert [plain(e.params)["supportedCatalogIds"] for e in extensions] == [[NEW_ID]] * 2
+    assert [plain(e.params)["supportedCatalogIds"] for e in extensions] == [[NEW_ID]]
 
 
 def test_the_kit_refuses_to_start_when_the_old_line_is_the_new_lines_id(tmp_path):
@@ -204,22 +198,6 @@ def test_an_action_on_a_surface_of_a_line_no_longer_held_falls_to_a_fresh_surfac
         [NEW_ID, OLD_ID], pressed_catalog_id=OLD_ID
     )
     assert turn.catalog_id == NEW_ID and turn.fresh_surface
-
-
-@pytest.mark.parametrize(
-    ("metadata", "expected"),
-    [
-        (_capabilities(PUBLIC_BASIC_ID, NEW_ID), [PUBLIC_BASIC_ID, NEW_ID]),
-        ({"a2uiClientCapabilities": {"supportedCatalogIds": [NEW_ID]}}, [NEW_ID]),
-        ({"a2uiClientCapabilities": {"v0.9.1": {"supportedCatalogIds": [OLD_ID]}}}, [OLD_ID]),
-        (None, None),
-        ({"a2uiClientCapabilities": {"v0.9": {"supportedCatalogIds": "not a list"}}}, None),
-    ],
-)
-@pytest.mark.parametrize("version", ["v0.9", "v0.9.1"])
-def test_the_advertised_ids_are_read_keyed_or_flat(metadata, expected, version):
-    # One shape on the message: whichever version the request is answered in reads it.
-    assert advertised_catalog_ids(_text_message("hi", metadata), version) == expected
 
 
 def test_each_line_has_its_own_prompt(tmp_path):
@@ -302,9 +280,9 @@ def _model_text(messages: list[dict]) -> str:
 def _dialog(surface_id: str, catalog_id: str) -> list[dict]:
     action = {"event": {"name": "confirm"}}
     return [
-        {"version": "v0.9", "createSurface": {"surfaceId": surface_id, "catalogId": catalog_id}},
+        {"version": "1.0", "createSurface": {"surfaceId": surface_id, "catalogId": catalog_id}},
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": surface_id,
                 "components": [
@@ -404,7 +382,7 @@ async def test_model_an_action_on_a_surface_no_longer_advertised_is_answered_as_
     config = _two_line_config(tmp_path)
     in_place = [
         {
-            "version": "v0.9",
+            "version": "1.0",
             "updateComponents": {
                 "surfaceId": "d1",
                 "components": [{"id": "root", "component": "Text", "text": "done"}],
