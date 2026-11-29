@@ -16,7 +16,7 @@ async def test_submit_emits_data_model_then_components_echoing_surface():
     }
     assert payload[1]["updateComponents"]["surfaceId"] == "button-event"
     assert payload[1]["updateComponents"]["components"] == [
-        {"id": "label", "component": "Text", "text": "✅ Sent — server received submit"}
+        {"id": "label", "component": "Text", "text": "✅ Sent"}
     ]
 
 

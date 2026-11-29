@@ -95,10 +95,10 @@ visual language.
 - Group related buttons in a `ButtonGroup` so they read as one control cluster, with the primary
   action last (trailing), matching GitHub's dialog and form footers.
 - Decide per interaction what it is before wiring an action. Committing intent or asking for
-  something the surface does not hold (opening an item, posting a comment, applying a label) is a
-  server `event`. A purely client-side effect (clearing a draft field, logging) is a local
+  something the surface does not hold (opening an item, posting a comment, applying a label) is an
+  `event` for the agent. A purely renderer-side effect (clearing a draft field, logging) is a local
   `functionCall`. Changing state the surface already holds (toggling a selection, editing a field)
-  is no action at all — the bound path carries it, and the client reports the data model with the
+  is no action at all — the bound path carries it, and the renderer reports the data model with the
   user's next message.
 - **Navigating to anything you could compose is an `event`, never `openUrl`** — a pull request, an
   issue, a repository, a file, a user. A URL existing for it is not a reason to use one: you are

@@ -24,7 +24,7 @@ def test_submit_returns_data_model_then_components_with_surface_echoed():
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "button-event"
     assert uc["components"] == [
-        {"id": "label", "component": "Text", "text": "✅ Sent — server received submit"}
+        {"id": "label", "component": "Text", "text": "✅ Sent"}
     ]
 
 
@@ -60,7 +60,7 @@ def test_token_remove_returns_data_model_then_status_swap_with_surface_echoed():
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "token-remove-event"
     assert uc["components"] == [
-        {"id": "status", "component": "Text", "text": "✅ Removed — server received token-remove"}
+        {"id": "status", "component": "Text", "text": "✅ Removed"}
     ]
 
 
@@ -79,7 +79,7 @@ def test_issue_label_remove_returns_data_model_then_status_swap_with_surface_ech
         {
             "id": "status",
             "component": "Text",
-            "text": "✅ Removed — server received issue-label-remove",
+            "text": "✅ Removed",
         }
     ]
 
@@ -96,7 +96,7 @@ def test_select_returns_data_model_then_components_with_surface_echoed():
     uc = msgs[1]["updateComponents"]
     assert uc["surfaceId"] == "radio-event"
     assert uc["components"] == [
-        {"id": "status", "component": "Text", "text": '✅ Selected — server received "option-1"'}
+        {"id": "status", "component": "Text", "text": "✅ Selected"}
     ]
 
 
@@ -173,7 +173,7 @@ def test_change_echoes_the_selected_index_and_names_the_view_with_surface_echoed
         {
             "id": "status",
             "component": "Text",
-            "text": "✅ Now showing: Blame — server received index 2",
+            "text": "✅ Now showing: Blame",
         }
     ]
 
@@ -183,7 +183,7 @@ def test_change_reflects_a_different_index_not_a_canned_value():
     msgs = build_response(_change(1))
     assert msgs[0]["updateDataModel"]["value"] == 1
     assert msgs[1]["updateComponents"]["components"][0]["text"] == (
-        "✅ Now showing: Raw — server received index 1"
+        "✅ Now showing: Raw"
     )
 
 
@@ -526,7 +526,7 @@ def test_confirm_delete_disables_the_danger_button_then_swaps_body_with_surface_
         {
             "id": "dialog_body",
             "component": "Text",
-            "text": "🗑️ Deleted — server received confirm-delete",
+            "text": "🗑️ Deleted",
         }
     ]
 
@@ -607,7 +607,7 @@ def test_cd_confirm_delete_enters_loading_then_swaps_body_with_surface_echoed():
         {
             "id": "cd_body",
             "component": "Text",
-            "text": "🗑️ Deleting branch — server received confirm",
+            "text": "🗑️ Deleting branch",
         }
     ]
 
@@ -697,7 +697,7 @@ def test_cd_cancel_delete_updates_the_title_then_swaps_body_with_surface_echoed(
         {
             "id": "cd_body",
             "component": "Text",
-            "text": "No changes made — server received cancel",
+            "text": "No changes made",
         }
     ]
 

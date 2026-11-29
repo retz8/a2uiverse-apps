@@ -62,7 +62,7 @@ def _change_response(action: dict, surface_id: str) -> list[dict]:
                     {
                         "id": "status",
                         "component": "Text",
-                        "text": f"✅ Now showing: {name} — server received index {index}",
+                        "text": f"✅ Now showing: {name}",
                     }
                 ],
             },
