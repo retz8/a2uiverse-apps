@@ -1,0 +1,40 @@
+[project]
+name = "weathervane"
+version = "0.1.0"
+description = "Weathervane: the weather for any place you name, from Open-Meteo, as an A2A agent on LangGraph that answers in A2UI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "a2a-sdk[http-server]==0.3.26",
+    "a2ui-a2a==0.4.0",
+    "a2ui-agent-sdk==0.12.1",
+    "a2ui-core==0.7.1",
+    "httpx==0.29.0",
+    "langchain==1.5.2",
+    "langchain-anthropic==1.7.13",
+    "langchain-core==1.8.5",
+    "langgraph==1.2.24",
+    "python-dotenv==1.2.4",
+    "uvicorn==0.55.0",
+]
+
+[project.scripts]
+weathervane = "weathervane.__main__:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0", "ruff==0.17.6"]
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
