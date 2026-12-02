@@ -64,7 +64,9 @@ On a screen, the credit is a button, "Weather data by Open-Meteo.com", opening `
 
 ## Connecting to A2UIVerse
 
-A2UIVerse's launcher does not start Weathervane yet. Start it here, then install it from its card URL alone, from the [A2UIVerse](https://github.com/retz8/a2uiverse) repo:
+A2UIVerse's launcher starts Weathervane with its long-tail tier. `pnpm dev:all --tier long-tail` in the [A2UIVerse](https://github.com/retz8/a2uiverse) repo runs `uv run weathervane` here on 13001 and installs it from its card URL alone; under `--publish` it publishes it with nothing packed. Weathervane runs live whatever mode the launcher names, with the key from `.env` here.
+
+To install it by hand instead, start it here, then, from the A2UIVerse repo:
 
 ```bash
 pnpm --filter @a2uiverse/orchestrator registry install weather http://localhost:13001/.well-known/agent-card.json

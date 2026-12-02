@@ -92,9 +92,11 @@ Opening a camera replaces `list`'s data with a `/detail` object, and going back 
 
 ## Connecting to A2UIVerse
 
-Run the store with `--public-url` set to the address the browser reaches port 12003 at when the browser is on another machine, such as `https://<tunnel-id>-12003.asse.devtunnels.ms`. The card and every other address stay on `localhost`, where A2UIVerse reaches them.
+A2UIVerse's launcher starts Shop C with its mock tier. `pnpm dev:all --tier mocks` in the [A2UIVerse](https://github.com/retz8/a2uiverse) repo runs `go run .` here on 12003 and installs the store from its card URL alone. Under `--publish` it takes the preview as the trade member with `go run . token --member mara`, then publishes the store with nothing packed. Shop C runs the same under every mode the launcher names.
 
-A2UIVerse's launcher does not start Shop C. Install it from its card URL alone, from the [A2UIVerse](https://github.com/retz8/a2uiverse) repo:
+When the browser is on another machine, the store needs `--public-url` set to the address the browser reaches port 12003 at, such as `https://<tunnel-id>-12003.asse.devtunnels.ms`; the launcher passes it when `A2UIVERSE_PUBLIC_URL` is set. The card and every other address stay on `localhost`, where A2UIVerse reaches them.
+
+To install it by hand instead, start it here, then, from the A2UIVerse repo:
 
 ```bash
 pnpm --filter @a2uiverse/orchestrator registry install shop-c http://localhost:12003/.well-known/agent-card.json

@@ -18,4 +18,4 @@ uv run weathervane     # port 13001; Python 3.11 or newer, through uv
 
 ## Connecting to A2UIVerse
 
-A2UIVerse's launcher does not start Weathervane yet. Start it by hand, then install it from its card URL alone or publish it with Stellify, as the [agent's README](agent/README.md#connecting-to-a2uiverse) says.
+A2UIVerse's launcher starts Weathervane with its long-tail tier, `pnpm dev:all --tier long-tail` in the A2UIVerse repo, and installs it from its card URL alone, or publishes it under `--publish`. To start and install it by hand instead, see the [agent's README](agent/README.md#connecting-to-a2uiverse).

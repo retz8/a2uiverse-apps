@@ -18,4 +18,4 @@ go run . token --member mara # in another terminal: a token for the trade member
 
 ## Connecting to A2UIVerse
 
-Shop C is not in A2UIVerse's launcher. Start it by hand beside the other two, then install it from its card URL or publish it with Stellify, as the [agent's README](agent/README.md#connecting-to-a2uiverse) says.
+A2UIVerse's launcher starts Shop C with the other two stores, `pnpm dev:all --tier mocks` in the A2UIVerse repo, and installs it from its card URL. Under `--publish` it previews it as the trade member and publishes it. To start and install it by hand instead, see the [agent's README](agent/README.md#connecting-to-a2uiverse).
