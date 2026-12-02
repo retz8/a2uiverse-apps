@@ -25,7 +25,7 @@ async def test_a_question_is_answered_in_a2ui_in_status_update_messages() -> Non
 
     answer = await agent.ask([text_part("What's the weather in Seoul this week?")])
 
-    assert answer.final_state == "completed"
+    assert answer.final_state == "TASK_STATE_COMPLETED"
     messages = answer.a2ui()
     assert messages, "no A2UI part was sent"
     assert messages[0]["version"] == "1.0"
@@ -70,7 +70,7 @@ async def test_a_surface_sent_without_the_credit_is_logged(
     with caplog.at_level(logging.WARNING, logger="weathervane"):
         answer = await agent.ask([text_part("What's the weather in Seoul?")])
 
-    assert answer.final_state == "completed"
+    assert answer.final_state == "TASK_STATE_COMPLETED"
     assert "Surface forecast_seoul was sent without the Open-Meteo credit" in caplog.text
 
 

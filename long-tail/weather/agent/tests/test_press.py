@@ -37,7 +37,7 @@ async def test_a_press_is_the_next_turn_of_the_conversation() -> None:
     assert action["version"] == "1.0"
     assert action["action"]["name"] == "show_day"
     assert action["action"]["context"]["date"] == "2026-12-03"
-    assert answer.final_state == "completed"
+    assert answer.final_state == "TASK_STATE_COMPLETED"
     assert answer.a2ui()[0]["createSurface"]["surfaceId"] == "hours_seoul_2026_12_03"
 
 
@@ -50,5 +50,5 @@ async def test_a_press_is_answered_with_no_conversation_before_it() -> None:
     assert action["action"]["context"]["place"] == "Seoul, South Korea"
     hours = [r for r in agent.open_meteo.requests if "start_date" in r.url.params]
     assert hours[0].url.params["start_date"] == "2026-12-03"
-    assert answer.final_state == "completed"
+    assert answer.final_state == "TASK_STATE_COMPLETED"
     assert [m for m in answer.a2ui() if "createSurface" in m]

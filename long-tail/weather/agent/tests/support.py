@@ -1,5 +1,5 @@
 """What the tests drive Weathervane with: a scripted model, Open-Meteo's canned answers, and a
-caller speaking A2A 0.3 over JSON-RPC to the server's own app.
+caller speaking A2A 1.0 over JSON-RPC to the server's own app.
 """
 
 from __future__ import annotations
@@ -158,21 +158,23 @@ def _canned(name: str) -> httpx.Response:
 
 @dataclass
 class Answer:
-    """The events of one streamed answer."""
+    """The events of one streamed answer, each a stream response holding one of `task`,
+    `message`, `statusUpdate` and `artifactUpdate`."""
 
     events: list[dict[str, Any]]
 
     @property
     def context_id(self) -> str:
-        return self.events[0]["contextId"]
+        [first] = self.events[0].values()
+        return first["contextId"]
 
     @property
     def final_state(self) -> str:
-        return self.events[-1]["status"]["state"]
+        return self.events[-1]["statusUpdate"]["status"]["state"]
 
     @property
     def final_text(self) -> str:
-        message = self.events[-1]["status"].get("message") or {"parts": []}
+        message = self.events[-1]["statusUpdate"]["status"].get("message") or {"parts": []}
         return "".join(part.get("text", "") for part in message["parts"])
 
     def parts(self) -> list[dict[str, Any]]:
@@ -180,8 +182,8 @@ class Answer:
         return [
             part
             for event in self.events
-            if event.get("kind") == "status-update" and event["status"].get("message")
-            for part in event["status"]["message"]["parts"]
+            if "statusUpdate" in event and event["statusUpdate"]["status"].get("message")
+            for part in event["statusUpdate"]["status"]["message"]["parts"]
         ]
 
     def a2ui(self) -> list[dict[str, Any]]:
@@ -189,15 +191,16 @@ class Answer:
         return [
             part["data"]
             for part in self.parts()
-            if part["kind"] == "data"
+            if "data" in part
             and (part.get("metadata") or {}).get("mimeType") == A2UI_MIME_TYPE
+            and part.get("mediaType") == A2UI_MIME_TYPE
         ]
 
     def texts(self) -> list[str]:
-        return [part["text"] for part in self.parts() if part["kind"] == "text"]
+        return [part["text"] for part in self.parts() if "text" in part]
 
     def artifacts(self) -> list[dict[str, Any]]:
-        return [event for event in self.events if event.get("kind") == "artifact-update"]
+        return [event for event in self.events if "artifactUpdate" in event]
 
 
 class Agent:
@@ -227,10 +230,9 @@ class Agent:
         extension: bool = True,
         capabilities: bool = True,
     ) -> Answer:
-        """Sends one message with `message/stream` and reads the answer to its end."""
+        """Sends one message with `SendStreamingMessage` and reads the answer to its end."""
         message: dict[str, Any] = {
-            "kind": "message",
-            "role": "user",
+            "role": "ROLE_USER",
             "messageId": str(uuid.uuid4()),
             "parts": parts,
         }
@@ -240,11 +242,13 @@ class Agent:
             message["metadata"] = {
                 "a2uiRendererCapabilities": {"1.0": {"supportedCatalogIds": [BASIC_CATALOG_ID]}}
             }
-        headers = {"X-A2A-Extensions": A2UI_EXTENSION} if extension else {}
+        headers = {"A2A-Version": "1.0"}
+        if extension:
+            headers["A2A-Extensions"] = A2UI_EXTENSION
         body = {
             "jsonrpc": "2.0",
             "id": str(uuid.uuid4()),
-            "method": "message/stream",
+            "method": "SendStreamingMessage",
             "params": {"message": message},
         }
         events: list[dict[str, Any]] = []
@@ -262,13 +266,13 @@ class Agent:
 
 
 def text_part(text: str) -> dict[str, Any]:
-    return {"kind": "text", "text": text}
+    return {"text": text}
 
 
 def press_part(action: dict[str, Any]) -> dict[str, Any]:
     """A press, as a renderer sends it: one A2UI message in a data part marked as A2UI."""
     return {
-        "kind": "data",
         "data": {"version": "1.0", "action": action},
         "metadata": {"mimeType": A2UI_MIME_TYPE},
+        "mediaType": A2UI_MIME_TYPE,
     }

@@ -33,8 +33,8 @@ async def test_a_caller_offering_no_a2ui_gets_the_forecast_in_words_with_the_cre
         capabilities=capabilities,
     )
 
-    assert answer.final_state == "completed"
-    assert [p for p in answer.parts() if p["kind"] != "text"] == []
+    assert answer.final_state == "TASK_STATE_COMPLETED"
+    assert [p for p in answer.parts() if "text" not in p] == []
     assert answer.texts() == [
         _FORECAST_IN_WORDS,
         "Weather data by Open-Meteo.com (https://open-meteo.com/)",

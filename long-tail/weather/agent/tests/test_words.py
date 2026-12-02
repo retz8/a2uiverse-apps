@@ -13,7 +13,7 @@ async def test_a_place_not_found_is_answered_in_words() -> None:
 
     result = json.loads(agent.model.calls[1][-1].content)
     assert result == {"error": "No place called 'Atlantis Under The Sea' was found."}
-    assert answer.final_state == "completed"
+    assert answer.final_state == "TASK_STATE_COMPLETED"
     assert answer.texts() == [reply]
     assert answer.a2ui() == []
 
@@ -30,7 +30,7 @@ async def test_open_meteo_unreachable_is_answered_in_words() -> None:
     result = json.loads(agent.model.calls[1][-1].content)
     assert result == {"error": "The weather service could not be reached."}
     assert len(agent.open_meteo.requests) == 1
-    assert answer.final_state == "completed"
+    assert answer.final_state == "TASK_STATE_COMPLETED"
     assert answer.texts() == [reply]
     assert answer.a2ui() == []
 

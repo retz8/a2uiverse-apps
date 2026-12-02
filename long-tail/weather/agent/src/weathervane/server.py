@@ -1,26 +1,22 @@
-"""Weathervane's A2A server: its card and JSON-RPC, on one address."""
+"""Weathervane's A2A server: its card and A2A 1.0 over JSON-RPC, on one address."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
-from a2a.server.apps import A2AStarletteApplication
 from a2a.server.request_handlers import DefaultRequestHandler
+from a2a.server.routes import create_agent_card_routes, create_jsonrpc_routes
 from a2a.server.tasks import InMemoryTaskStore
 from a2a.types import AgentCard
 from a2ui.core.basic_catalog import BasicCatalog
 from a2ui.core.schema import ProtocolVersion
 from a2ui.processor import A2uiGenerator, CatalogConfig
 from langchain_core.language_models import BaseChatModel
+from starlette.applications import Starlette
 
 from . import prompts
 from .card import agent_card
 from .executor import WeathervaneExecutor
 from .graph import build_graph
 from .open_meteo import OpenMeteo
-
-if TYPE_CHECKING:
-    from starlette.applications import Starlette
 
 
 def build_app(url: str, model: BaseChatModel, open_meteo: OpenMeteo) -> Starlette:
@@ -40,5 +36,8 @@ def build_app(url: str, model: BaseChatModel, open_meteo: OpenMeteo) -> Starlett
     handler = DefaultRequestHandler(
         agent_executor=WeathervaneExecutor(graph, card, generator),
         task_store=InMemoryTaskStore(),
+        agent_card=card,
     )
-    return A2AStarletteApplication(agent_card=card, http_handler=handler).build()
+    return Starlette(
+        routes=[*create_agent_card_routes(card), *create_jsonrpc_routes(handler, rpc_url="/")]
+    )

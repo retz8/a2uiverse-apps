@@ -13,15 +13,15 @@ import json
 import logging
 from collections.abc import Sequence
 from contextlib import aclosing
-from typing import Any
 
+from a2a.helpers import new_task, new_text_part
 from a2a.server.agent_execution import AgentExecutor, RequestContext
 from a2a.server.events import EventQueue
 from a2a.server.tasks import TaskUpdater
-from a2a.types import AgentCard, DataPart, Part, TaskState, TextPart
-from a2a.utils import new_task
+from a2a.types import AgentCard, Part, TaskState
 from a2ui.a2a import (
     create_a2ui_parts,
+    get_a2ui_data,
     get_a2ui_messages,
     renderer_capabilities_from_message,
     to_a2a_parts,
@@ -78,19 +78,25 @@ class WeathervaneExecutor(AgentExecutor):
         self._states: dict[str, RendererState] = {}
 
     async def execute(self, context: RequestContext, event_queue: EventQueue) -> None:
-        task = context.current_task
-        if task is None:
-            task = new_task(context.message)
-            await event_queue.enqueue_event(task)
-        updater = TaskUpdater(event_queue, task.id, task.context_id)
+        if context.current_task is None:
+            history = [context.message] if context.message is not None else []
+            await event_queue.enqueue_event(
+                new_task(
+                    context.task_id,
+                    context.context_id,
+                    TaskState.TASK_STATE_SUBMITTED,
+                    history=history,
+                )
+            )
+        updater = TaskUpdater(event_queue, context.task_id, context.context_id)
         sender = _Sender(updater)
         await updater.start_work()
 
         try:
-            processor = self._negotiate(context, task.context_id)
+            processor = self._negotiate(context, context.context_id)
             user_input, renderer_messages = await self._read_input(context, processor, sender)
             if user_input is not None:
-                await self._answer(user_input, task.context_id, processor, sender)
+                await self._answer(user_input, context.context_id, processor, sender)
             elif renderer_messages == 0:
                 sender.hold_text(NO_QUESTION)
                 await sender.flush_text()
@@ -98,11 +104,11 @@ class WeathervaneExecutor(AgentExecutor):
             logger.warning("The model's A2UI was rejected, so the turn ends", exc_info=True)
             await sender.send(rejected.parts)
             await sender.flush_text()
-            await updater.failed(updater.new_agent_message([_text(REJECTED)]))
+            await updater.failed(updater.new_agent_message([new_text_part(REJECTED)]))
             return
         except Exception:
             logger.exception("The turn failed")
-            await updater.failed(updater.new_agent_message([_text(MODEL_FAILED)]))
+            await updater.failed(updater.new_agent_message([new_text_part(MODEL_FAILED)]))
             return
         await updater.complete()
 
@@ -112,8 +118,9 @@ class WeathervaneExecutor(AgentExecutor):
     def _negotiate(self, context: RequestContext, context_id: str) -> A2uiRequestProcessor | None:
         """The request's A2UI processor, or None when the caller offers no A2UI v1.0.
 
-        A caller offers A2UI when it activates the v1.0 extension and its message carries
-        renderer capabilities for v1.0 that name the basic catalog.
+        A caller offers A2UI when it asks for the v1.0 extension and its message carries
+        renderer capabilities for v1.0 that name the basic catalog. `a2a-sdk` 1.x keeps no
+        record of an activated extension, so the version the helper returns is the activation.
         """
         if try_activate_a2ui_extension(context, self._card) != ProtocolVersion.V1_0:
             return None
@@ -242,15 +249,15 @@ class _Sender:
         text = "".join(self._text).strip()
         self._text.clear()
         if text:
-            await self._publish([_text(text)])
+            await self._publish([new_text_part(text)])
 
     async def send(self, parts: Sequence[Part]) -> None:
         pending: list[Part] = []
         for part in parts:
-            if isinstance(part.root, TextPart):
+            if part.HasField("text"):
                 await self._publish(pending)
                 pending = []
-                self.hold_text(part.root.text)
+                self.hold_text(part.text)
             else:
                 if self._text:
                     await self._publish(pending)
@@ -270,9 +277,9 @@ class _Sender:
                 )
 
     def _record(self, part: Part) -> None:
-        if not isinstance(part.root, DataPart):
+        data = get_a2ui_data(part)
+        if data is None:
             return
-        data: dict[str, Any] = part.root.data
         for kind in _SURFACE_MESSAGES:
             body = data.get(kind)
             if isinstance(body, dict) and isinstance(body.get("surfaceId"), str):
@@ -285,7 +292,7 @@ class _Sender:
     async def _publish(self, parts: list[Part]) -> None:
         if parts:
             await self._updater.update_status(
-                TaskState.working, self._updater.new_agent_message(parts)
+                TaskState.TASK_STATE_WORKING, self._updater.new_agent_message(parts)
             )
 
 
@@ -318,7 +325,3 @@ def _is_forecast(message: ToolMessage) -> bool:
     except ValueError:
         return False
     return isinstance(result, dict) and "credit" in result
-
-
-def _text(text: str) -> Part:
-    return Part(root=TextPart(text=text))

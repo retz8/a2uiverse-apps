@@ -2,7 +2,7 @@
 
 Weathervane's A2A agent: the weather for any place you name, from [Open-Meteo](https://open-meteo.com/), in Python on LangGraph, running Claude, answering in A2UI v1.0. It runs on port **13001**.
 
-It is built from upstream A2UI's [agent integration guide](https://github.com/a2ui-project/a2ui/blob/7a776e7a476b61215ec68c6511f3b8f1921d6e24/docs/site/src/content/docs/guides/agent-integration.mdx) on released packages: LangChain's `create_agent` for the model and the tools, `a2ui-agent-sdk` for the A2UI, and `a2ui-a2a` 0.4.0 on `a2a-sdk` 0.3.26 for the wire. Nothing of the agent kit is used.
+It is built from upstream A2UI's [agent integration guide](https://github.com/a2ui-project/a2ui/blob/7a776e7a476b61215ec68c6511f3b8f1921d6e24/docs/site/src/content/docs/guides/agent-integration.mdx) on released packages: LangChain's `create_agent` for the model and the tools, `a2ui-agent-sdk` for the A2UI, and `a2ui-a2a` 0.5.0 on `a2a-sdk` 1.4.0 for the wire. Nothing of the agent kit is used.
 
 ## Quick start
 
@@ -38,11 +38,11 @@ Claude answers every request. There is no mode that runs without a model.
 
 ## The card
 
-The card at `/.well-known/agent-card.json` names the agent Weathervane and one skill, "Weather forecast", with three example questions, the first naming a place. It declares A2UI v1.0 in the basic catalog, streaming, and one interface: JSON-RPC at A2A 0.3, at the address it listens on. It asks no sign-in. Its version is `VERSION` in [`src/weathervane/card.py`](src/weathervane/card.py): move it to one the app has never published when the card changes.
+The card at `/.well-known/agent-card.json` names the agent Weathervane and one skill, "Weather forecast", with three example questions, the first naming a place. It declares A2UI v1.0 in the basic catalog, streaming, and one interface: JSON-RPC at A2A 1.0, at the address it listens on. It asks no sign-in. Its version is `VERSION` in [`src/weathervane/card.py`](src/weathervane/card.py): move it to one the app has never published when the card changes.
 
 ## What it paints
 
-A caller gets A2UI when it names the A2UI v1.0 extension in its `X-A2A-Extensions` header and sends `a2uiRendererCapabilities` for v1.0, naming the basic catalog, in its message's metadata. Claude writes the screens as text, in the format the SDK's prompt teaches, and the SDK's stream parser checks each message against the basic catalog as it streams. Each message goes out as one data part marked `application/a2ui+json`, in the message of a status update, never in an artifact.
+A caller gets A2UI when it names the A2UI v1.0 extension in its `A2A-Extensions` header and sends `a2uiRendererCapabilities` for v1.0, naming the basic catalog, in its message's metadata. Claude writes the screens as text, in the format the SDK's prompt teaches, and the SDK's stream parser checks each message against the basic catalog as it streams. Each message goes out as one data part marked `application/a2ui+json`, in the message of a status update, never in an artifact.
 
 A press reaches the agent as an A2UI `action` message and goes to Claude as the next turn of the conversation. The conversations are kept in memory by the A2A `contextId`, and a restart forgets them. Each day's button carries its place and date in its own action, so a press is answered with no conversation before it.
 
@@ -89,7 +89,7 @@ uv run pytest
 uv run ruff format --check . && uv run ruff check .
 ```
 
-The tests drive the agent over A2A JSON-RPC through its own app, as a caller would. The model is a scripted one and Open-Meteo is answered from the canned responses in `tests/open_meteo/`, so no test calls a model or reaches the network. They hold the card, a question answered in A2UI that checks against the basic catalog, a press, a caller offering no A2UI, a rejected screen and a failed model call, and the answers in words.
+The tests drive the agent over A2A 1.0 on JSON-RPC through its own app, as a caller would. The model is a scripted one and Open-Meteo is answered from the canned responses in `tests/open_meteo/`, so no test calls a model or reaches the network. They hold the card, a question answered in A2UI that checks against the basic catalog, a press, a caller offering no A2UI, a rejected screen and a failed model call, the answers in words, and a request on A2A 0.3 refused.
 
 <details>
 <summary><b>Layout</b></summary>
@@ -104,7 +104,7 @@ src/weathervane/
   open_meteo.py   Open-Meteo's place search and forecast, its condition words and the credit
   prompts.py      the two system prompts, for a caller drawing A2UI and for any other
   executor.py     one turn: the negotiation, the press, the stream, the failures, the credit check
-tests/            the card, a question, a press, plain text, failures and words, all over JSON-RPC
+tests/            the card, a question, a press, plain text, failures, words and the A2A version, over JSON-RPC
 ```
 
 </details>

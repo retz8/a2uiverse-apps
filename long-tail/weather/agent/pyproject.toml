@@ -1,14 +1,14 @@
 [project]
 name = "weathervane"
-version = "0.1.0"
+version = "0.2.0"
 description = "Weathervane: the weather for any place you name, from Open-Meteo, as an A2A agent on LangGraph that answers in A2UI."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "a2a-sdk[http-server]==0.3.26",
-    "a2ui-a2a==0.4.0",
-    "a2ui-agent-sdk==0.12.1",
-    "a2ui-core==0.7.1",
+    "a2a-sdk[http-server]==1.4.0",
+    "a2ui-a2a==0.5.0",
+    "a2ui-agent-sdk==0.13.0",
+    "a2ui-core==0.8.0",
     "httpx==0.29.0",
     "langchain==1.5.2",
     "langchain-anthropic==1.7.13",
