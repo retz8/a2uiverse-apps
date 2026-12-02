@@ -8,3 +8,8 @@ packages:
 allowBuilds:
   esbuild: true
   protobufjs: false
+
+minimumReleaseAgeExclude:
+  - "@a2ui/markdown-it@0.2.5"
+  - "@a2ui/react@0.17.0"
+  - "@a2ui/web_core@0.17.0"
