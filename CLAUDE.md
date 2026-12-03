@@ -38,6 +38,10 @@ The tier is **`mocks/<id>/`**, mirroring the vendor layout one level down. Optin
 
 Mocks are kept rather than deleted once the work that motivated them lands: they are the only substrate where a mechanism can be re-tested against data guaranteed to be well-formed.
 
+### Long-tail apps
+
+A **long-tail app** is a small app over a public source, asking no sign-in, built without the kit from upstream A2UI's agent integration guide and its framework's own documentation: **Weathervane** (`long-tail/weather/`), in Python on LangGraph, painting in the public basic catalog, and **Shelfmark** (`long-tail/books/`), in TypeScript on Genkit, with a themed basic catalog of its own. Neither depends on the kit or copies from it, and neither sends anything written for A2UIVerse alone, `paintMeta` included. Each runs live only, on Claude, with its key in its own `agent/.env`. They take ports from **`13001+`**, and A2UIVerse's launcher runs them only as the long-tail tier (`--tier long-tail`). An agent in TypeScript is a package of the root pnpm workspace beside its catalog, so `pnpm verify` builds, typechecks and tests it; Weathervane's tests run by hand, `uv run pytest` and `ruff` in its agent's folder.
+
 ---
 
 ## 1. What is A2UI?
@@ -80,7 +84,7 @@ Catalog-authoring and renderer conventions live in the `coding-principles` skill
 ### Setup and gates
 
 - **Fresh clone:** `pnpm install` at the root (Node ≥ 22; Corepack resolves the pinned pnpm). Each app's agent is its own project — follow that app's README for its setup (e.g. `uv sync` for a Python agent, Go 1.26 for Shop C).
-- **Gates:** `pnpm verify` — `turbo run build typecheck test check` over every `*/*-catalog`, `check` being Stellify's gate over the built catalog, then every agent's own tests (`pnpm test:agents`: `uv run pytest` in the agent kit and each Python agent, `go test ./...` in Shop C's), then `eslint .` and `prettier --check .`. Must be green before any commit that touches code lands on `main`. A commit that touches only documents — `_dev/`, READMEs, this file — needs only `prettier --check` on the files it changes.
+- **Gates:** `pnpm verify` — `turbo run build typecheck test check` over every catalog package and Shelfmark's agent, `check` being Stellify's gate over the built catalog, then every agent's own tests (`pnpm test:agents`: `uv run pytest` in the agent kit and each Python agent, `go test ./...` in Shop C's), then `eslint .` and `prettier --check .`. Must be green before any commit that touches code lands on `main`. A commit that touches only documents — `_dev/`, READMEs, this file — needs only `prettier --check` on the files it changes.
 
 ### Daily-work harness
 
