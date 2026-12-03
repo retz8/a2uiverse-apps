@@ -3,9 +3,16 @@ packages:
   # The mock stores sit one level deeper, in mocks/; the launcher runs them
   # as a tier of their own (--tier mocks).
   - "mocks/*/*-catalog"
+  # The long-tail apps sit in long-tail/; an agent written in TypeScript is a
+  # package of its own beside its catalog.
+  - "long-tail/*/*-catalog"
+  - "long-tail/*/agent"
   - "create-a2ui-agent"
 
 allowBuilds:
+  # Genkit brings firebase-admin, whose util package writes a web app's config
+  # at install; Shelfmark uses nothing of Firebase.
+  "@firebase/util": false
   esbuild: true
   protobufjs: false
 

@@ -1,0 +1,34 @@
+/*
+ * Shelfmark product styling for what no token reaches, scoped to the Provider's wrapper class;
+ * every other part of the look is a token on the wrapper (`provider.tsx`).
+ */
+
+/* A caption reads at its row's size and upright: the basic catalog sizes it from the shared
+   extra-small token and sets it in <em>, and no token of its own reaches either. */
+.books-catalog .a2ui-text.a2ui-text-caption {
+  font-size: inherit;
+}
+
+.books-catalog .a2ui-text-caption em {
+  font-style: normal;
+}
+
+/* A heading keeps the browser's own space above and below it. */
+.books-catalog .a2ui-text h2 {
+  margin-block: 0.83em;
+}
+
+.books-catalog .a2ui-text h3 {
+  margin-block: 1em;
+}
+
+/* A button's text in the page's serif, at its size: the browser gives a button a font of its
+   own, and no token reaches it. A borderless button, a row or a link, reads from the start. */
+.books-catalog .a2ui-button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.books-catalog .a2ui-button.a2ui-button-borderless {
+  text-align: start;
+}
