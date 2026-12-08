@@ -1,0 +1,67 @@
+{
+  "name": "answer-a-swap",
+  "intent": "The Swap button pressed on the converter for GBP to JPY: the reversed pair written in place on the same surface, the amount left as typed.",
+  "messages": [
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "converter",
+        "path": "/choice",
+        "value": {
+          "from": "JPY",
+          "to": "GBP"
+        }
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "converter",
+        "path": "/quote",
+        "value": {
+          "base": "JPY",
+          "quote": "GBP",
+          "rate": 0.0047913,
+          "date": "2026-12-08"
+        }
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "converter",
+        "path": "/rows",
+        "value": [
+          {
+            "date": "2026-12-08",
+            "rate": "0.0047913"
+          },
+          {
+            "date": "2026-12-07",
+            "rate": "0.0047901"
+          },
+          {
+            "date": "2026-12-06",
+            "rate": "0.00479"
+          },
+          {
+            "date": "2026-12-05",
+            "rate": "0.0047901"
+          },
+          {
+            "date": "2026-12-04",
+            "rate": "0.0047899"
+          },
+          {
+            "date": "2026-12-03",
+            "rate": "0.004782"
+          },
+          {
+            "date": "2026-12-02",
+            "rate": "0.0047726"
+          }
+        ]
+      }
+    }
+  ]
+}

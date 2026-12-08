@@ -1,4 +1,5 @@
 import eslint from '@eslint/js';
+import angular from 'angular-eslint';
 import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
@@ -31,6 +32,8 @@ export default tseslint.config(
   },
   {
     files: ['*/*-catalog/**/*.{ts,tsx}'],
+    // Florin's catalog is Angular: its own block below, with Angular's rules.
+    ignores: ['rates/rates-catalog/**'],
     plugins: {
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
@@ -39,5 +42,19 @@ export default tseslint.config(
       ...reactHooks.configs['recommended-latest'].rules,
       'react-refresh/only-export-components': ['warn', {allowConstantExport: true}],
     },
+  },
+  {
+    files: ['rates/rates-catalog/**/*.ts'],
+    extends: [...angular.configs.tsRecommended],
+    processor: angular.processInlineTemplates,
+  },
+  {
+    // Spartan UI's code, as its tool copies it in, names inputs after the attributes they mirror.
+    files: ['rates/rates-catalog/libs/ui/**/*.ts'],
+    rules: {'@angular-eslint/no-input-rename': 'off'},
+  },
+  {
+    files: ['rates/rates-catalog/**/*.html'],
+    extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
   },
 );

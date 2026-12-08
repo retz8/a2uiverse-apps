@@ -1,0 +1,287 @@
+{
+  "name": "convert-an-amount",
+  "intent": "How much is 250 pounds in yen?",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "converter",
+        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/rates/rates-catalog/catalogs/v1.0/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "converter",
+        "path": "/",
+        "value": {
+          "amount": 250,
+          "choice": {
+            "from": "GBP",
+            "to": "JPY"
+          },
+          "quote": {
+            "base": "GBP",
+            "quote": "JPY",
+            "rate": 208.71,
+            "date": "2026-12-08"
+          },
+          "currencies": [
+            {
+              "value": "EUR",
+              "label": "EUR · Euro"
+            },
+            {
+              "value": "GBP",
+              "label": "GBP · British Pound"
+            },
+            {
+              "value": "JPY",
+              "label": "JPY · Japanese Yen"
+            },
+            {
+              "value": "KRW",
+              "label": "KRW · South Korean Won"
+            },
+            {
+              "value": "USD",
+              "label": "USD · United States Dollar"
+            }
+          ],
+          "rows": [
+            {
+              "date": "2026-12-08",
+              "rate": "208.71"
+            },
+            {
+              "date": "2026-12-07",
+              "rate": "208.77"
+            },
+            {
+              "date": "2026-12-06",
+              "rate": "208.77"
+            },
+            {
+              "date": "2026-12-05",
+              "rate": "208.76"
+            },
+            {
+              "date": "2026-12-04",
+              "rate": "208.77"
+            },
+            {
+              "date": "2026-12-03",
+              "rate": "209.12"
+            },
+            {
+              "date": "2026-12-02",
+              "rate": "209.53"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "converter",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "title": {
+              "@call": "formatString",
+              "args": {
+                "value": "${/quote/base} to ${/quote/quote}"
+              }
+            },
+            "children": [
+              "converter",
+              "result",
+              "rate",
+              "divider",
+              "history_title",
+              "history",
+              "credit"
+            ]
+          },
+          {
+            "id": "converter",
+            "component": "Stack",
+            "children": [
+              "amount",
+              "pair"
+            ]
+          },
+          {
+            "id": "amount",
+            "component": "NumberField",
+            "label": {
+              "@call": "formatString",
+              "args": {
+                "value": "Amount in ${/quote/base}"
+              }
+            },
+            "value": {
+              "@path": "/amount"
+            }
+          },
+          {
+            "id": "pair",
+            "component": "Stack",
+            "direction": "horizontal",
+            "align": "end",
+            "children": [
+              "from",
+              "swap",
+              "to"
+            ]
+          },
+          {
+            "id": "from",
+            "component": "Select",
+            "label": "From",
+            "value": {
+              "@path": "/choice/from"
+            },
+            "options": {
+              "@path": "/currencies"
+            },
+            "action": {
+              "event": {
+                "name": "choose-currency",
+                "context": {
+                  "from": {
+                    "@path": "/choice/from"
+                  },
+                  "to": {
+                    "@path": "/choice/to"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "swap",
+            "component": "Button",
+            "label": "Swap",
+            "variant": "outline",
+            "action": {
+              "event": {
+                "name": "swap-currencies",
+                "context": {
+                  "from": {
+                    "@path": "/quote/base"
+                  },
+                  "to": {
+                    "@path": "/quote/quote"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "to",
+            "component": "Select",
+            "label": "To",
+            "value": {
+              "@path": "/choice/to"
+            },
+            "options": {
+              "@path": "/currencies"
+            },
+            "action": {
+              "event": {
+                "name": "choose-currency",
+                "context": {
+                  "from": {
+                    "@path": "/choice/from"
+                  },
+                  "to": {
+                    "@path": "/choice/to"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "result",
+            "component": "Text",
+            "variant": "figure",
+            "text": {
+              "@call": "formatCurrency",
+              "args": {
+                "value": {
+                  "@call": "convertAmount",
+                  "args": {
+                    "amount": {
+                      "@path": "/amount"
+                    },
+                    "rate": {
+                      "@path": "/quote/rate"
+                    }
+                  }
+                },
+                "currency": {
+                  "@path": "/quote/quote"
+                }
+              }
+            }
+          },
+          {
+            "id": "rate",
+            "component": "Text",
+            "variant": "caption",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "1 ${/quote/base} = ${/quote/rate} ${/quote/quote} on ${formatDate(value:${/quote/date}, format:'d MMM yyyy')}"
+              }
+            }
+          },
+          {
+            "id": "divider",
+            "component": "Separator"
+          },
+          {
+            "id": "history_title",
+            "component": "Text",
+            "variant": "title",
+            "text": "Last 7 days"
+          },
+          {
+            "id": "history",
+            "component": "List",
+            "children": {
+              "path": "/rows",
+              "componentId": "day"
+            }
+          },
+          {
+            "id": "day",
+            "component": "Item",
+            "label": {
+              "@call": "formatDate",
+              "args": {
+                "value": {
+                  "@path": "date"
+                },
+                "format": "E d MMM"
+              }
+            },
+            "value": {
+              "@path": "rate"
+            }
+          },
+          {
+            "id": "credit",
+            "component": "Text",
+            "variant": "caption",
+            "text": "Rates from Frankfurter"
+          }
+        ]
+      }
+    }
+  ]
+}
