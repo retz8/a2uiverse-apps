@@ -2,11 +2,11 @@
 
 Apps for [A2UIVerse](https://github.com/retz8/a2uiverse): agents for GitHub, Gmail, Google Calendar, CircleCI and Linear that answer your questions with UI instead of text, each drawn in its product's own look. Beside them sit the kit they're built on, a scaffolder for new apps, three mock stores, and two small apps built without the kit, for the weather and for books.
 
-**App = MCP server + Agentic BFF + A2UI catalog.** The vendor runs the MCP server, where your data lives. The **agent** is an [A2A](https://github.com/a2aproject/A2A) agent that takes a question, calls the MCP server, and answers with UI it generates in [A2UI](https://a2ui.org). The **catalog** is the A2UI components that UI is built from, in the product's look: the schema the agent writes against, and the React implementation a renderer draws it with.
+**App = MCP server + Agentic BFF + A2UI catalog.** The vendor runs the MCP server, where your data lives. The **agent** is an [A2A](https://github.com/a2aproject/A2A) agent that takes a question, calls the MCP server, and answers with UI it generates in [A2UI](https://a2ui.org). The **catalog** is the A2UI components that UI is built from, in the product's look: the schema the agent writes against, and the implementation a renderer draws it with, React components or custom elements.
 
 ## Run an app
 
-Node 22 or newer, with pnpm through Corepack, and [uv](https://docs.astral.sh/uv/) for the agents.
+Node 22.22.3 or newer, with pnpm through Corepack, and [uv](https://docs.astral.sh/uv/) for the agents.
 
 ```bash
 cd linear/agent
@@ -25,28 +25,31 @@ Every agent built on the kit runs in three modes, on the same ports: JSON-RPC an
 
 The canned data is recorded from live runs, not written by hand. Other flags: `--port`, `--grpc-port`, `--host`, `--base-url` (the address the agent card advertises for JSON-RPC and HTTP+JSON), `--public-url` (the address the browser reaches the sign-in pages at) and `--state-dir` (where the sign-in store lives, in place of the agent's `.state/`).
 
-From the `a2uiverse` repo, the launcher runs them all: `pnpm dev:all` for the apps and A2UIVerse together, `pnpm dev:agents` for the apps alone installed into a running A2UIVerse, `--only gmail,linear --mode live` for two apps live, `--tier mocks` for the three mock stores in place of the apps, `--tier long-tail` for Weathervane and Shelfmark, `--publish --leave-uninstalled shop-b` for Shop B in the Store but not installed, for a question to offer it.
+From the `a2uiverse` repo, the launcher runs them all: `pnpm dev:all` for the apps and A2UIVerse together, `pnpm dev:agents` for the apps alone installed into a running A2UIVerse, `--only gmail,linear --mode live` for two apps live, `--tier mocks` for the three mock stores in place of the apps, `--tier long-tail` for Weathervane and Shelfmark, `--tier travel` for Florin, `--publish --leave-uninstalled shop-b` for Shop B in the Store but not installed, for a question to offer it.
 
 ## Apps
 
-| App                               | Answers about                                                          | Catalog                                          | Port    | gRPC port |
-| --------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------ | ------- | --------- |
-| [GitHub](github/)                 | repositories, issues, pull requests and notifications                  | Primer, GitHub's own design system               | `11001` | `11101`   |
-| [Gmail](gmail/)                   | your mail                                                              | Gmail's own components in its Material 3 look    | `11002` | `11102`   |
-| [Google Calendar](calendar/)      | your calendar                                                          | Calendar's own components in its Material 3 look | `11003` | `11103`   |
-| [CircleCI](circleci/)             | your pipelines                                                         | CircleCI's own components in its look            | `11004` | `11104`   |
-| [Linear](linear/)                 | your issues                                                            | Linear's own components in its look              | `11005` | `11105`   |
-| [Shop A](mocks/shop-a/)           | a mock camera store, Aperture & Co                                     | the basic catalog, themed                        | `12001` | `12101`   |
-| [Shop B](mocks/shop-b/)           | a mock camera store, Northlight                                        | the basic catalog, themed                        | `12002` | `12102`   |
-| [Shop C](mocks/shop-c/)           | a mock members' warehouse, Halide Supply                               | the basic catalog                                | `12003` | `12103`   |
-| [Weathervane](long-tail/weather/) | the weather for any place, now and for the week ahead, from Open-Meteo | the basic catalog                                | `13001` | none      |
-| [Shelfmark](long-tail/books/)     | books by title, author or subject, from Open Library                   | the basic catalog, themed                        | `13002` | none      |
+| App                               | Answers about                                                             | Catalog                                           | Port    | gRPC port |
+| --------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------- | ------- | --------- |
+| [GitHub](github/)                 | repositories, issues, pull requests and notifications                     | Primer, GitHub's own design system                | `11001` | `11101`   |
+| [Gmail](gmail/)                   | your mail                                                                 | Gmail's own components in its Material 3 look     | `11002` | `11102`   |
+| [Google Calendar](calendar/)      | your calendar                                                             | Calendar's own components in its Material 3 look  | `11003` | `11103`   |
+| [CircleCI](circleci/)             | your pipelines                                                            | CircleCI's own components in its look             | `11004` | `11104`   |
+| [Linear](linear/)                 | your issues                                                               | Linear's own components in its look               | `11005` | `11105`   |
+| [Shop A](mocks/shop-a/)           | a mock camera store, Aperture & Co                                        | the basic catalog, themed                         | `12001` | `12101`   |
+| [Shop B](mocks/shop-b/)           | a mock camera store, Northlight                                           | the basic catalog, themed                         | `12002` | `12102`   |
+| [Shop C](mocks/shop-c/)           | a mock members' warehouse, Halide Supply                                  | the basic catalog                                 | `12003` | `12103`   |
+| [Weathervane](long-tail/weather/) | the weather for any place, now and for the week ahead, from Open-Meteo    | the basic catalog                                 | `13001` | none      |
+| [Shelfmark](long-tail/books/)     | books by title, author or subject, from Open Library                      | the basic catalog, themed                         | `13002` | none      |
+| [Florin](rates/)                  | an amount in another currency, and the rate over a week, from Frankfurter | its own custom elements, in Angular on Spartan UI | `11007` | `11107`   |
 
-Every vendor app is backed by its vendor's official MCP server. Each app's README says what it covers, and its agent's README what it can and can't do.
+Each of the five vendor apps is backed by its vendor's official MCP server. Each app's README says what it covers, and its agent's README what it can and can't do.
 
 The three **mock stores** exist for testing A2UIVerse. All three read one dataset, [`mocks/dataset/products.json`](mocks/dataset/products.json) — the same cameras, each store with its own prices, ratings and stock — so a merge across them is right by construction; they have no MCP server, and every answer, canned or the model's, comes from that file. They sit one level down, in `mocks/`, and A2UIVerse's launcher runs the three as a tier of their own. Shop A and Shop B are built like any app. Shop C is written by hand in Go on the Go A2A SDK, with no kit and no A2UI library.
 
 The two **long-tail apps** are small apps over a public source, asking no sign-in, each built without the kit from upstream A2UI's agent integration guide and its framework's own documentation, sending nothing written for A2UIVerse alone. They have no MCP server: Weathervane reads Open-Meteo, and Shelfmark Open Library. They sit in `long-tail/`, and A2UIVerse's launcher runs them as the long-tail tier.
+
+**Florin** is an app over a public source too, asking no sign-in: a kit agent over Frankfurter's exchange rates, with no MCP server, and a catalog made as custom elements in Angular, on Spartan UI, where every other catalog here is React components. It sits at the top, in `rates/`, and A2UIVerse's launcher runs it as the travel tier, the apps that answer a travel question together.
 
 ### What each agent is built with
 
@@ -64,6 +67,7 @@ Every app speaks A2UI v1.0 alone, Shop C, written by hand, among them.
 | [Shop C](mocks/shop-c/)           | by hand, in Go           | `a2a-go` v2.8.0     | 1.0 alone, on gRPC, HTTP+JSON and JSON-RPC   | gRPC at A2A 1.0      | basic, the public one, nothing packed | OAuth by device code   | the mock stores' dataset     |
 | [Weathervane](long-tail/weather/) | LangGraph, in Python     | `a2a-sdk` 1.4.0     | 1.0 alone, on JSON-RPC                       | JSON-RPC at A2A 1.0  | basic, the public one, nothing packed | none                   | Open-Meteo                   |
 | [Shelfmark](long-tail/books/)     | Genkit, in TypeScript    | `@a2a-js/sdk` 1.3.0 | 1.0 alone, on JSON-RPC                       | JSON-RPC at A2A 1.0  | basic, themed                         | none                   | Open Library                 |
+| [Florin](rates/)                  | the agent kit, in Python | `a2a-sdk` 1.x       | 1.0 and 0.3, on JSON-RPC, HTTP+JSON and gRPC | JSON-RPC at A2A 1.0  | custom, in Angular                    | none                   | Frankfurter's API            |
 
 A custom catalog is the app's own components; a basic one is A2UI's basic catalog. The First path is the binding and the A2A version an agent's card lists first, the one a client takes.
 
@@ -115,6 +119,7 @@ pnpm exec stellify publish linear http://localhost:11005/.well-known/agent-card.
 | `shop-a`   | `12001` | `mocks/shop-a/shop-a-catalog` | none: no sign-in, so the marketplace takes its preview itself at publish |
 | `shop-b`   | `12002` | `mocks/shop-b/shop-b-catalog` | its demo key, `northlight-demo-key-4f7c2a`                               |
 | `shop-c`   | `12003` | none: nothing is packed       | `go run . token --member mara` in `mocks/shop-c/agent`                   |
+| `rates`    | `11007` | `rates/rates-catalog`         | none: no sign-in, so the marketplace takes its preview itself at publish |
 
 The preview is the app's first screen on its Store listing, so it is taken in `deterministic` or `stub` mode, over canned data: the fake accounts sign in nowhere else. An agent running `live` is previewed from a `deterministic` run of the same checkout and published with the live agent's card URL; the card is the same in every mode, so the preview is at its version. When the card changes, move `version` in the agent's `app/config.py` to one the app has never published, or the marketplace refuses the publish. Stellify's README has every verb; A2UIVerse's launcher does all of this for the roster with `pnpm dev:all --publish`, `--mode live` included.
 
@@ -146,11 +151,12 @@ cd long-tail/weather/agent && uv run pytest # Weathervane's tests, by hand: no g
 <app>/
   README.md             what the app covers: its MCP server, agent and catalog
   agent/                the A2A agent (Python), its own uv project
-  <app>-catalog/        the A2UI catalog: schema, React implementation, Provider
-agent-kit/              a2ui-agent-kit, the Python kit the five vendor agents, Shop A and Shop B are built on
+  <app>-catalog/        the A2UI catalog: schema, and React components with a Provider, or custom elements
+agent-kit/              a2ui-agent-kit, the Python kit the five vendor agents, Shop A, Shop B and Florin are built on
 create-a2ui-agent/      the scaffolder for a new app
 mocks/                  the three mock stores and their shared dataset; Shop C's agent in Go
 long-tail/              Weathervane, its agent in Python, and Shelfmark, its agent in TypeScript
+rates/                  Florin, its catalog in Angular
 ```
 
 </details>

@@ -1,21 +1,23 @@
 # Florin
 
-An A2A agent that answers questions about **TODO: what it covers, like "your mail"** with UI it generates in A2UI.
+An amount converted between two currencies at the latest exchange rate, and the pair's rate on each of the last seven days, from [Frankfurter](https://frankfurter.dev/), as an A2A agent that answers in A2UI.
 
-- **MCP server**: **TODO: Florin's MCP server, who runs it, and a link to its docs.** It isn't part of this repo.
-- **Agent** ([`agent/`](agent/)): Agentic BFF that takes a question, calls the MCP server, and answers with UI instead of data. **TODO: what it reads and writes.**
-- **Catalog** ([`rates-catalog/`](rates-catalog/)): A2UI components that UI is built from, in Florin's look. A2UI is a protocol for agents to generate UI.
+Florin asks no sign-in: Frankfurter's rates are public and take no key.
+
+1. The [agent](agent/) is built on the agent kit, in its three modes. `live` asks Frankfurter's v2 API; `deterministic` and `stub` read a snapshot of its answers kept in the repository.
+2. Its [catalog](rates-catalog/) is made as custom elements in Angular, on Spartan UI, packed by Stellify. The converter's result is computed in the page as an amount is typed; choosing a currency asks the agent for the new pair.
 
 ## Quick start
 
 ```bash
-cd agent
+pnpm install                # at the repository's root; Node 22.22.3 or newer
+cd rates/agent
 uv sync
-uv run python -m app --mode deterministic   # canned answers, no key needed
+uv run python -m app --mode deterministic   # answers from the snapshot, no key needed
 ```
 
-The agent runs on port **11007**, gRPC on **11107**. Live mode needs a Gemini key and the credential for Florin's MCP server. See the [agent README](agent/README.md).
+The agent runs on port **11007**, and gRPC on **11107**. The model modes need only a Gemini key. See the [agent README](agent/README.md).
 
 ## Connecting to A2UIVerse
 
-[A2UIVerse](https://github.com/retz8/a2uiverse) installs the app from its agent's card, with its catalog packed by Stellify, or from its marketplace by id once the app is published there. How the agent and the catalog connect is in their own READMEs: the [agent](agent/README.md#connecting-to-a2uiverse) and the [catalog](rates-catalog/README.md#connecting-to-a2uiverse).
+A2UIVerse's launcher starts Florin with its travel tier, `pnpm dev:all --tier travel` in the A2UIVerse repo, builds and packs its catalog, and installs it with it, or publishes it under `--publish`. How the agent and the catalog connect by hand is in their own READMEs: the [agent](agent/README.md#connecting-to-a2uiverse) and the [catalog](rates-catalog/README.md#connecting-to-a2uiverse).
