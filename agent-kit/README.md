@@ -18,7 +18,7 @@ An app anywhere else pins it to a commit:
 a2ui-agent-kit = { git = "https://github.com/retz8/a2uiverse-apps", subdirectory = "agent-kit", rev = "<sha>" }
 ```
 
-Either way it brings A2UI's Python packages and the Python A2A SDK at exact pins: `a2ui-agent-sdk` 0.13.0, `a2ui-core` 0.8.0, `a2ui-a2a` 0.5.0 and `a2a-sdk` 1.4.0. `a2ui-a2a` writes its A2UI parts and its card's A2UI entry; the kit reads a press itself, by the part's content, marked or not.
+Either way it brings A2UI's Python packages and the Python A2A SDK at exact pins: `a2ui-agent-sdk` 0.13.0, `a2ui-core` 0.8.0, `a2ui-a2a` 0.5.0 and `a2a-sdk` 1.4.1. `a2ui-a2a` writes its A2UI parts and its card's A2UI entry; the kit reads a press itself, by the part's content, marked or not.
 
 [`create-a2ui-agent`](../create-a2ui-agent/) scaffolds a whole app with the config below already filled in, `provider` and `documentation_url` aside.
 

@@ -2,7 +2,7 @@
 
 Weathervane's A2A agent: the weather for any place you name, from [Open-Meteo](https://open-meteo.com/), in Python on LangGraph, running Claude, answering in A2UI v1.0. It runs on port **13001**.
 
-It is built from upstream A2UI's [agent integration guide](https://github.com/a2ui-project/a2ui/blob/7a776e7a476b61215ec68c6511f3b8f1921d6e24/docs/site/src/content/docs/guides/agent-integration.mdx) on released packages: LangChain's `create_agent` for the model and the tools, `a2ui-agent-sdk` for the A2UI, and `a2ui-a2a` 0.5.0 on `a2a-sdk` 1.4.0 for the wire. Nothing of the agent kit is used.
+It is built from upstream A2UI's [agent integration guide](https://github.com/a2ui-project/a2ui/blob/7a776e7a476b61215ec68c6511f3b8f1921d6e24/docs/site/src/content/docs/guides/agent-integration.mdx) on released packages: LangChain's `create_agent` for the model and the tools, `a2ui-agent-sdk` for the A2UI, and `a2ui-a2a` 0.5.0 on `a2a-sdk` 1.4.1 for the wire. Nothing of the agent kit is used.
 
 ## Quick start
 
