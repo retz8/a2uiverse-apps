@@ -5,8 +5,10 @@
  * and `getValue`, rendering in a guarded microtask so child signal reads during connect do not
  * attach to the parent effect; a container creates each child's element by the tag its catalog
  * entry carries, gives it its `node`, and reconciles its children in place with `insertBefore` and
- * `remove`, so an element kept across an update is never detached. Every element marks itself:
- * the class Florin's styles select it by, and `dark` while the operating system's setting is dark.
+ * `remove`, so an element kept across an update is never detached. Every element marks itself
+ * with the class Florin's styles select it by, and marks its frame, the nearest ancestor carrying
+ * `data-catalog-build`, with `dark` while the operating system's setting is dark: Spartan UI's dark
+ * theme is written on `:root.dark`, which the host reads as the frame.
  */
 import {DestroyRef, Directive, ElementRef, effect, inject, input, signal} from '@angular/core';
 import {
@@ -101,6 +103,9 @@ export const ELEMENT_CLASS = 'florin';
 
 const DARK = '(prefers-color-scheme: dark)';
 
+/** The attribute the host puts on the frame it draws a catalog's build in. */
+const FRAME = '[data-catalog-build]';
+
 @Directive({host: {class: ELEMENT_CLASS}})
 export abstract class FlorinElement {
   /** The node the host assigns the element: its properties, its children and its bindings. */
@@ -123,7 +128,7 @@ export abstract class FlorinElement {
   private followColorScheme(): void {
     const media = this.host.ownerDocument.defaultView?.matchMedia?.(DARK);
     if (!media) return;
-    const apply = () => this.host.classList.toggle('dark', media.matches);
+    const apply = () => this.host.closest(FRAME)?.classList.toggle('dark', media.matches);
     apply();
     media.addEventListener('change', apply);
     inject(DestroyRef).onDestroy(() => media.removeEventListener('change', apply));

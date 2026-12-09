@@ -23,7 +23,7 @@ The catalog carries the basic functions the host lends and one of its own, `conv
 
 ## Look
 
-Spartan UI as its tool generates it: the `nova` style and the `neutral` theme, light and dark. Each element marks itself with the class `florin`, and with `dark` while the operating system's setting is dark. Spartan UI's code is in `libs/ui/`, copied in by its tool and left as written.
+Spartan UI as its tool generates it: the `nova` style and the `neutral` theme, light and dark. Each element marks itself with the class `florin`, and marks its frame, the element A2UIVerse draws Florin in, with `dark` while the operating system's setting is dark: A2UIVerse reads Spartan UI's `:root.dark` as that frame. Spartan UI's code is in `libs/ui/`, copied in by its tool and left as written.
 
 The select's list opens right after its trigger, inside the fragment that holds it: Florin replaces the CDK's position builder so a connected overlay is inserted beside its trigger. It is still drawn on top of the page, as a native popover; a browser without the Popover API puts it under `document.body` instead, where Florin's styles do not reach.
 

@@ -46,7 +46,7 @@ async function settle(): Promise<void> {
   for (let i = 0; i < 6; i++) await new Promise(resolve => setTimeout(resolve, 10));
 }
 
-async function draw(messages: unknown[]) {
+async function draw(messages: unknown[], parent: HTMLElement = document.body) {
   const actions: {name: string; context: Record<string, unknown>}[] = [];
   const processor = new MessageProcessor([catalog], async action => {
     const event = action as unknown as {name: string; context: Record<string, unknown>};
@@ -59,7 +59,7 @@ async function draw(messages: unknown[]) {
     (root.impl as WebComponentImplementation).tagName,
   ) as A2uiWebComponentElement;
   element.node = root;
-  document.body.append(element);
+  parent.append(element);
   await settle();
   return {processor, element, actions};
 }
@@ -135,5 +135,57 @@ describe('the converter', () => {
     await settle();
     expect(processor.model.getSurface('converter')!.dataModel.get('/choice/from')).toBe('KRW');
     expect(actions).toEqual([{name: 'choose-currency', context: {from: 'KRW', to: 'JPY'}}]);
+  });
+});
+
+describe('the dark setting', () => {
+  let dark: boolean;
+  const listeners = new Set<() => void>();
+  const original = window.matchMedia;
+
+  beforeEach(() => {
+    dark = true;
+    listeners.clear();
+    window.matchMedia = (query: string) =>
+      ({
+        media: query,
+        get matches() {
+          return query === '(prefers-color-scheme: dark)' && dark;
+        },
+        addEventListener: (_: string, listener: () => void) => listeners.add(listener),
+        removeEventListener: (_: string, listener: () => void) => listeners.delete(listener),
+      }) as unknown as MediaQueryList;
+  });
+
+  afterEach(() => {
+    window.matchMedia = original;
+  });
+
+  function frame(): HTMLElement {
+    const element = document.createElement('div');
+    element.setAttribute('data-catalog-build', 'florin');
+    document.body.append(element);
+    return element;
+  }
+
+  it('marks the frame, not the elements, while the operating system is dark', async () => {
+    const inside = frame();
+    await draw(converter.messages, inside);
+    expect(inside.classList).toContain('dark');
+    expect(document.querySelectorAll('.florin.dark')).toHaveLength(0);
+  });
+
+  it('takes the mark off when the setting turns light', async () => {
+    const inside = frame();
+    await draw(converter.messages, inside);
+    dark = false;
+    for (const listener of listeners) listener();
+    expect(inside.classList).not.toContain('dark');
+  });
+
+  it('marks nothing outside a frame', async () => {
+    await draw(converter.messages);
+    expect(document.documentElement.classList).not.toContain('dark');
+    expect(document.querySelectorAll('.dark')).toHaveLength(0);
   });
 });
