@@ -50,6 +50,8 @@ SURFACE_DESCRIPTION = (
     '"/places", the places places_to_see gave, every one in its order, each object copied whole '
     "with its six fields; "
     '"/more", the "more" places_to_see gave. '
+    "Write the data model as four updateDataModel messages after createSurface, one for each of "
+    '"/city", "/search", "/places" and "/more" in that order, never one message at "/". '
     'Paint a vertical Stack of gap "large": a vertical Stack of gap "small" holding a Text of '
     'variant "heading" bound to "/city/title" and a Text of variant "quiet" bound to '
     '"/city/description"; a List of the places; a Button whose label is bound to "/more"; and a '

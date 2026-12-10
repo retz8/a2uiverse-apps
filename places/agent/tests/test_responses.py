@@ -28,7 +28,12 @@ def _ops(messages: list[dict]) -> list[str]:
 
 
 def _model(messages: list[dict]) -> dict:
-    return next(m["updateDataModel"]["value"] for m in messages if "updateDataModel" in m)
+    """The data model a paint writes, one path at a time."""
+    return {
+        m["updateDataModel"]["path"].lstrip("/"): m["updateDataModel"]["value"]
+        for m in messages
+        if "updateDataModel" in m
+    }
 
 
 def _press(offset: int, **context) -> list[dict]:
@@ -48,7 +53,9 @@ def _by_path(messages: list[dict]) -> dict:
 class TestTextPath:
     def test_a_question_naming_no_city_of_the_snapshot_opens_on_kyoto(self):
         messages = build_text_response("What is there to see in Osaka?")
-        assert _ops(messages) == ["createSurface", "updateDataModel", "updateComponents"]
+        assert _ops(messages) == ["createSurface", *["updateDataModel"] * 4, "updateComponents"]
+        paths = [m["updateDataModel"]["path"] for m in _a2ui(messages) if "updateDataModel" in m]
+        assert paths == ["/city", "/search", "/places", "/more"]
         model = _model(messages)
         assert model["city"] == {
             "title": "Kyoto",
@@ -81,7 +88,7 @@ class TestTextPath:
         assert first != second
 
     def test_the_tree_closes_on_wikipedias_licence(self):
-        components = _a2ui(build_text_response("x"))[2]["updateComponents"]["components"]
+        components = _a2ui(build_text_response("x"))[-1]["updateComponents"]["components"]
         line = next(c for c in components if c["id"] == "wikipedia")
         assert line["text"] == "Text from Wikipedia, under CC BY-SA 4.0"
         assert line["url"] == "https://creativecommons.org/licenses/by-sa/4.0/"

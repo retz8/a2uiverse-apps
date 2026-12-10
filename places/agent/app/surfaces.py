@@ -151,11 +151,16 @@ def title(city: City) -> str:
 
 
 def paint(surface_id: str, catalog_id: str, city: City, answer: Places) -> list[dict]:
-    """A new screen on a surface of its own, its title naming the city."""
+    """A new screen on a surface of its own, its title naming the city. The data model is written
+    one path at a time, each message holding one of its four parts."""
+    data = model(city, answer)
     return [
         {"paintMeta": {"surfaceId": surface_id, "title": title(city)}},
         _msg("createSurface", {"surfaceId": surface_id, "catalogId": catalog_id, "sendDataModel": True}),
-        _msg("updateDataModel", {"surfaceId": surface_id, "path": "/", "value": model(city, answer)}),
+        *(
+            _msg("updateDataModel", {"surfaceId": surface_id, "path": f"/{key}", "value": value})
+            for key, value in data.items()
+        ),
         _msg("updateComponents", {"surfaceId": surface_id, "components": tree()}),
     ]
 
