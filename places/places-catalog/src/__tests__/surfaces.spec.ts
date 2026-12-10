@@ -113,7 +113,7 @@ describe('a city’s places to see', () => {
     const kiyomizu = rows()[5]!;
     const image = deep('img', kiyomizu)[0] as HTMLImageElement;
     expect(image.src).toContain('/250px-Kiyomizu.jpg');
-    expect(image.alt).toBe('Kiyomizu-dera');
+    expect(image.alt).toBe('');
     const credit = deep('a.quiet', kiyomizu)[0] as HTMLAnchorElement;
     expect(credit.textContent).toBe('Photo: Jordy Meow, CC BY-SA 3.0');
     expect(credit.href).toBe('https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg');

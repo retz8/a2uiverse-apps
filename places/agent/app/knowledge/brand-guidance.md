@@ -26,6 +26,7 @@ Register: imperative. Read each line as an instruction.
 
 - Never write a name, a line, an address or a credit yourself: bind each to the data model.
 - Never shorten or reword Wikipedia's text.
+- Give a place's photo an empty description: its name, beside it, says what it shows.
 
 ## Actions
 

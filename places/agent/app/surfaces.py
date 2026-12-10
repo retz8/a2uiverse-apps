@@ -96,12 +96,9 @@ def tree() -> list[dict]:
             "align": "start",
             "children": ["photo", "body"],
         },
-        {
-            "id": "photo",
-            "component": "Image",
-            "url": {"@path": "photo"},
-            "description": {"@path": "name"},
-        },
+        # The photo's description is empty: the name beside it says what it shows, and the name is
+        # the one component on the row bound to it, where navigation to a place lands.
+        {"id": "photo", "component": "Image", "url": {"@path": "photo"}, "description": ""},
         {
             "id": "body",
             "component": "Stack",

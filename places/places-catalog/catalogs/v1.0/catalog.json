@@ -84,7 +84,7 @@
         },
         "description": {
           "$ref": "common_types.json#/$defs/DynamicString",
-          "description": "What the picture shows, read by screen readers."
+          "description": "What the picture shows, read by screen readers; empty when words beside it already say it."
         }
       },
       "required": ["component", "url", "description"]
