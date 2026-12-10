@@ -1,0 +1,48 @@
+{
+  "name": "holidays-catalog",
+  "version": "0.1.0",
+  "description": "Redletter's A2UI catalog: custom elements made in Svelte, each drawing in its own shadow root. The host supplies the A2UI runtime and zod; Svelte's runtime is bundled into the artifact.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/retz8/a2uiverse-apps.git",
+    "directory": "holidays/holidays-catalog"
+  },
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "catalogs"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "prepare": "vite build",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+    "test": "vitest run",
+    "check": "stellify check"
+  },
+  "peerDependencies": {
+    "@a2ui/web_core": "0.17.0",
+    "zod": "^3.25.76"
+  },
+  "dependencies": {
+    "svelte": "5.60.2"
+  },
+  "devDependencies": {
+    "@a2ui/web_core": "0.17.0",
+    "@a2uiverse/stellify": "github:retz8/a2uiverse#b304169bf71827fc112c6af4da3194b7011b8ce4&path:packages/stellify",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tsconfig/svelte": "5.0.9",
+    "@types/node": "26.6.11",
+    "jsdom": "31.0.1",
+    "svelte-check": "4.7.9",
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2",
+    "zod": "3.25.76"
+  }
+}

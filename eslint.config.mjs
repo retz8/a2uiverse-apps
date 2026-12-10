@@ -3,6 +3,7 @@ import angular from 'angular-eslint';
 import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import svelte from 'eslint-plugin-svelte';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -32,8 +33,9 @@ export default tseslint.config(
   },
   {
     files: ['*/*-catalog/**/*.{ts,tsx}'],
-    // Florin's catalog is Angular: its own block below, with Angular's rules.
-    ignores: ['rates/rates-catalog/**'],
+    // Florin's catalog is Angular and Redletter's Svelte: each its own block below, with its
+    // framework's rules.
+    ignores: ['rates/rates-catalog/**', 'holidays/holidays-catalog/**'],
     plugins: {
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
@@ -56,5 +58,13 @@ export default tseslint.config(
   {
     files: ['rates/rates-catalog/**/*.html'],
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
+  },
+  ...svelte.configs.recommended,
+  {
+    files: ['holidays/holidays-catalog/**/*.{svelte,svelte.ts}'],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: {parser: tseslint.parser, extraFileExtensions: ['.svelte']},
+    },
   },
 );

@@ -1,0 +1,108 @@
+{
+  "name": "answer-a-country-chosen",
+  "intent": "The United States chosen in the Country select on the screen for Germany, 1 to 10 May 2027: its rows for the same days written in place on the same surface, no holiday in them and the next one named.",
+  "messages": [
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "holidays-germany",
+        "path": "/choice",
+        "value": "US"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "holidays-germany",
+        "path": "/days",
+        "value": []
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "holidays-germany",
+        "path": "/none",
+        "value": "No public holidays in these days. The next is Memorial Day, on Mon 31 May 2027."
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "holidays-germany",
+        "path": "/year",
+        "value": {
+          "year": 2027,
+          "count": 13,
+          "days": [
+            {
+              "date": "2027-01-01",
+              "name": "New Year's Day",
+              "note": ""
+            },
+            {
+              "date": "2027-01-18",
+              "name": "Martin Luther King, Jr. Day",
+              "note": ""
+            },
+            {
+              "date": "2027-02-15",
+              "name": "Presidents Day",
+              "note": ""
+            },
+            {
+              "date": "2027-03-26",
+              "name": "Good Friday",
+              "note": "In some regions only: US-CT, US-DE, US-HI, US-IN, US-KY, US-LA, US-NC, US-ND, US-NJ, US-TN"
+            },
+            {
+              "date": "2027-05-31",
+              "name": "Memorial Day",
+              "note": ""
+            },
+            {
+              "date": "2027-06-19",
+              "name": "Juneteenth National Independence Day",
+              "note": ""
+            },
+            {
+              "date": "2027-07-04",
+              "name": "Independence Day",
+              "note": ""
+            },
+            {
+              "date": "2027-09-06",
+              "name": "Labour Day",
+              "note": ""
+            },
+            {
+              "date": "2027-10-11",
+              "name": "Columbus Day",
+              "note": "In some regions only: US-AL, US-AZ, US-CO, US-CT, US-GA, US-ID, US-IL, US-IN, US-IA, US-KS, US-KY, US-LA, US-ME, US-MD, US-MA, US-MS, US-MO, US-MT, US-NE, US-NH, US-NJ, US-NM, US-NY, US-NC, US-OH, US-OK, US-PA, US-RI, US-SC, US-TN, US-UT, US-VA, US-WV"
+            },
+            {
+              "date": "2027-10-11",
+              "name": "Indigenous Peoples' Day",
+              "note": "In some regions only: US-AK, US-AL, US-CA, US-HI, US-IA, US-LA, US-ME, US-MI, US-MN, US-NC, US-NE, US-NM, US-OK, US-OR, US-SD, US-TX, US-VA, US-VT, US-WI"
+            },
+            {
+              "date": "2027-11-11",
+              "name": "Veterans Day",
+              "note": ""
+            },
+            {
+              "date": "2027-11-25",
+              "name": "Thanksgiving Day",
+              "note": ""
+            },
+            {
+              "date": "2027-12-25",
+              "name": "Christmas Day",
+              "note": ""
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
