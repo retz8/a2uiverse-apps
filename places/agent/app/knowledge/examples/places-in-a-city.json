@@ -1,0 +1,244 @@
+{
+  "name": "places-in-a-city",
+  "intent": "What should I see in Kyoto?",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "places-kyoto",
+        "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/places/places-catalog/catalogs/v1.0/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "places-kyoto",
+        "path": "/",
+        "value": {
+          "city": {
+            "title": "Kyoto",
+            "description": "City in the Kansai region of Japan"
+          },
+          "search": {
+            "category": "Tourist attractions in Kyoto",
+            "latitude": 35.01161,
+            "longitude": 135.76811,
+            "next": 8
+          },
+          "places": [
+            {
+              "name": "Kyoto University",
+              "description": "National university in Kyoto, Japan",
+              "page": "https://en.wikipedia.org/wiki/Kyoto_University",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Kyoto_University_emblem.svg/250px-Kyoto_University_emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "credit": "Photo: 京都大学、小川録郎、川崎清、久谷政樹, Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:Kyoto_University_emblem.svg"
+            },
+            {
+              "name": "Fushimi Inari-taisha",
+              "description": "Shinto shrine near Kyoto, Japan",
+              "page": "https://en.wikipedia.org/wiki/Fushimi_Inari-taisha",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg/250px-Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "credit": "Photo: Basile Morin, CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg"
+            },
+            {
+              "name": "Yasaka Shrine",
+              "description": "Shinto shrine in Gion District, Kyoto, Japan",
+              "page": "https://en.wikipedia.org/wiki/Yasaka_Shrine",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Yasaka_jinja.jpg/250px-Yasaka_jinja.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "credit": "Photo on Wikimedia Commons, CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Yasaka_jinja.jpg"
+            },
+            {
+              "name": "Doshisha University",
+              "description": "Private university in Kyoto, Japan",
+              "page": "https://en.wikipedia.org/wiki/Doshisha_University",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/170128_Doshisha_University_Imadegawa_Campus_Kyoto_Japan08s3.jpg/250px-170128_Doshisha_University_Imadegawa_Campus_Kyoto_Japan08s3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "credit": "Photo: 663highland, CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:170128_Doshisha_University_Imadegawa_Campus_Kyoto_Japan08s3.jpg"
+            },
+            {
+              "name": "Ritsumeikan University",
+              "description": "Private university in Kyoto, Japan",
+              "page": "https://en.wikipedia.org/wiki/Ritsumeikan_University",
+              "photo": "",
+              "credit": "",
+              "source": ""
+            },
+            {
+              "name": "Kiyomizu-dera",
+              "description": "Buddhist temple in Kyoto, Japan",
+              "page": "https://en.wikipedia.org/wiki/Kiyomizu-dera",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Kiyomizu.jpg/250px-Kiyomizu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "credit": "Photo: Jordy Meow, CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg"
+            },
+            {
+              "name": "Kinkaku-ji",
+              "description": "Zen Buddhist temple in Kyoto, Japan",
+              "page": "https://en.wikipedia.org/wiki/Kinkaku-ji",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg/250px-Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "credit": "Photo: Nacaru, CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/wiki/File:Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg"
+            },
+            {
+              "name": "Nijō Castle",
+              "description": "Castle in Kyoto, Japan",
+              "page": "https://en.wikipedia.org/wiki/Nij%C5%8D_Castle",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/NinomaruPalace.jpg/250px-NinomaruPalace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "credit": "Photo on Wikimedia Commons, Public domain",
+              "source": "https://commons.wikimedia.org/wiki/File:NinomaruPalace.jpg"
+            }
+          ],
+          "more": "More places"
+        }
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "places-kyoto",
+        "components": [
+          {
+            "id": "root",
+            "component": "Stack",
+            "gap": "large",
+            "children": [
+              "city",
+              "places",
+              "more",
+              "wikipedia"
+            ]
+          },
+          {
+            "id": "city",
+            "component": "Stack",
+            "gap": "small",
+            "children": [
+              "title",
+              "about"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "variant": "heading",
+            "text": {
+              "@path": "/city/title"
+            }
+          },
+          {
+            "id": "about",
+            "component": "Text",
+            "variant": "quiet",
+            "text": {
+              "@path": "/city/description"
+            }
+          },
+          {
+            "id": "places",
+            "component": "List",
+            "children": {
+              "path": "/places",
+              "componentId": "place"
+            }
+          },
+          {
+            "id": "place",
+            "component": "Stack",
+            "direction": "horizontal",
+            "align": "start",
+            "children": [
+              "photo",
+              "body"
+            ]
+          },
+          {
+            "id": "photo",
+            "component": "Image",
+            "url": {
+              "@path": "photo"
+            },
+            "description": {
+              "@path": "name"
+            }
+          },
+          {
+            "id": "body",
+            "component": "Stack",
+            "gap": "small",
+            "children": [
+              "name",
+              "description",
+              "credit"
+            ]
+          },
+          {
+            "id": "name",
+            "component": "Link",
+            "variant": "name",
+            "text": {
+              "@path": "name"
+            },
+            "url": {
+              "@path": "page"
+            }
+          },
+          {
+            "id": "description",
+            "component": "Text",
+            "text": {
+              "@path": "description"
+            }
+          },
+          {
+            "id": "credit",
+            "component": "Link",
+            "variant": "quiet",
+            "text": {
+              "@path": "credit"
+            },
+            "url": {
+              "@path": "source"
+            }
+          },
+          {
+            "id": "more",
+            "component": "Button",
+            "label": {
+              "@path": "/more"
+            },
+            "action": {
+              "event": {
+                "name": "more-places",
+                "context": {
+                  "category": {
+                    "@path": "/search/category"
+                  },
+                  "latitude": {
+                    "@path": "/search/latitude"
+                  },
+                  "longitude": {
+                    "@path": "/search/longitude"
+                  },
+                  "offset": {
+                    "@path": "/search/next"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "wikipedia",
+            "component": "Link",
+            "variant": "quiet",
+            "text": "Text from Wikipedia, under CC BY-SA 4.0",
+            "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        ]
+      }
+    }
+  ]
+}

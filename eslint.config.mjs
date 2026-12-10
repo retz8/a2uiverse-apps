@@ -5,6 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import svelte from 'eslint-plugin-svelte';
 import tseslint from 'typescript-eslint';
+import vue from 'eslint-plugin-vue';
 
 export default tseslint.config(
   {
@@ -33,9 +34,9 @@ export default tseslint.config(
   },
   {
     files: ['*/*-catalog/**/*.{ts,tsx}'],
-    // Florin's catalog is Angular and Redletter's Svelte: each its own block below, with its
-    // framework's rules.
-    ignores: ['rates/rates-catalog/**', 'holidays/holidays-catalog/**'],
+    // Florin's catalog is Angular, Redletter's Svelte and Gazetteer's Vue: each its own block
+    // below, with its framework's rules.
+    ignores: ['rates/rates-catalog/**', 'holidays/holidays-catalog/**', 'places/places-catalog/**'],
     plugins: {
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
@@ -66,5 +67,18 @@ export default tseslint.config(
       globals: globals.browser,
       parserOptions: {parser: tseslint.parser, extraFileExtensions: ['.svelte']},
     },
+  },
+  ...vue.configs['flat/essential'].map(config => ({
+    ...config,
+    files: ['places/places-catalog/**/*.vue'],
+  })),
+  {
+    files: ['places/places-catalog/**/*.vue'],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: {parser: tseslint.parser, extraFileExtensions: ['.vue']},
+    },
+    // A component is named for its catalog entry, such as List; the host gives its element's tag.
+    rules: {'vue/multi-word-component-names': 'off'},
   },
 );
