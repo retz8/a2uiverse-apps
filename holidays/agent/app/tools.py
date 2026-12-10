@@ -33,7 +33,8 @@ def _tools(source: Live | Snapshot) -> list:
         Returns:
             An object with a `holidays` list, each with its `date` (YYYY-MM-DD), its English
             `name` and the `regions` it holds in (ISO 3166-2 codes, empty when it holds in the
-            whole country); `covered: false` for a country with no holidays; or an `error`.
+            whole country), and how many there are, `count`; `covered: false` for a country with
+            no holidays; or an `error`.
         """
         try:
             days = source.holidays(country_code.upper(), int(year))
@@ -41,7 +42,7 @@ def _tools(source: Live | Snapshot) -> list:
             return {"holidays": [], "covered": False}
         except NagerError as error:
             return {"error": str(error)}
-        return {"holidays": [day.as_dict() for day in days]}
+        return {"holidays": [day.as_dict() for day in days], "count": len(days)}
 
     def next_holidays(country_code: str) -> dict:
         """Fetches a country's next public holidays from today, in date order.

@@ -29,8 +29,9 @@ def test_the_snapshot_lists_its_three_countries():
 
 
 def test_a_year_is_its_public_holidays_alone():
-    holidays = stub["holidays_in_year"]("us", 2027)["holidays"]
-    assert len(holidays) == 13
+    answer = stub["holidays_in_year"]("us", 2027)
+    holidays = answer["holidays"]
+    assert len(holidays) == 13 == answer["count"]
     assert holidays[0] == {"date": "2027-01-01", "name": "New Year's Day", "regions": []}
 
 

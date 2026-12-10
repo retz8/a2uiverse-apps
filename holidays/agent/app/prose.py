@@ -47,8 +47,8 @@ WORKFLOW_DESCRIPTION = (
 SURFACE_DESCRIPTION = (
     "The surface's data model has these paths, and no others: "
     '"/choice", the country\'s code; '
-    '"/countries", one {"value", "label"} for each country list_countries returns, the value '
-    "its code and the label its name; "
+    '"/countries", one {"value", "label"} for every country list_countries returns, all of them '
+    "in its order and never a selection, the value its code and the label its name; "
     '"/period", an object {"start", "end", "label"}: the days as YYYY-MM-DD and a heading '
     'naming them in words, such as "29 April to 5 May 2027" or "1 to 7 May 2027"; for no days '
     f'named, "start" and "end" are "" and the label is "{NEXT_LABEL}"; '
@@ -60,8 +60,8 @@ SURFACE_DESCRIPTION = (
     '<Ddd> <d> <Month> <yyyy>." for the first public holiday after the days, when the tools '
     "show one; "
     '"/year", an object {"year", "count", "days"}: the year the days start in (for no days '
-    "named, the year of the first row), how many public holidays holidays_in_year returns for "
-    "it, and a row for each of them, written as \"/days\" is. "
+    "named, the year of the first row), the count holidays_in_year returns for it, copied and "
+    "never counted by you, and a row for each of its holidays, written as \"/days\" is. "
     'Paint a vertical Stack: a horizontal Stack with a Select "Country" bound to "/choice", its '
     'options bound to "/countries", and a Text of variant "heading" bound to "/period/label"; '
     'a List of the days; a Text bound to "/none"; and a Disclosure whose summary is formatString '
