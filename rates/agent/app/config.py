@@ -14,6 +14,7 @@ from a2ui_agent_kit.paint_meta import require_carries_action
 
 from app import prose
 from app.card import APP_DESCRIPTION, APP_NAME, SKILLS
+from app.fill import fill_currencies
 from app.responses import build_response, build_text_response
 from app.tools import LIVE_TOOLS, STUB_TOOLS
 
@@ -55,4 +56,5 @@ CONFIG = AgentAppConfig(
     question_policy=require_carries_action,
     stub_tools=STUB_TOOLS,
     live_toolset_factory=_live_tools,
+    fill_data=fill_currencies,
 )

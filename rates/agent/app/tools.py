@@ -9,6 +9,15 @@ from __future__ import annotations
 
 from app.frankfurter import FrankfurterError, Live, Snapshot, snapshot
 
+# The currencies list_currencies last answered with: the list Florin writes into the selects
+# itself (`app.fill`), so the model never has to copy it whole (a2uiverse task 23.7).
+_LISTED: dict[str, list[dict]] = {}
+
+
+def listed_currencies() -> list[dict] | None:
+    """The currencies list_currencies last answered with, or None before it has answered."""
+    return _LISTED.get("currencies")
+
 
 def _tools(source: Live | Snapshot) -> list:
     def list_currencies() -> dict:
@@ -19,9 +28,11 @@ def _tools(source: Live | Snapshot) -> list:
             `symbol`.
         """
         try:
-            return {"currencies": source.currencies()}
+            currencies = source.currencies()
         except FrankfurterError as error:
             return {"error": str(error)}
+        _LISTED["currencies"] = currencies
+        return {"currencies": currencies}
 
     def latest_rate(base: str, quote: str) -> dict:
         """Fetches the latest rate of a pair: how much of `quote` one unit of `base` buys.

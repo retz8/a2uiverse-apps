@@ -40,7 +40,7 @@ uv run python scripts/take_snapshot.py
 
 ## Tools
 
-`live` and `stub` hold the same three, in `app/tools.py`: `list_currencies`, `latest_rate` for a pair, and `rates_over_range` for a pair over a range of days. `live` calls Frankfurter through `app/frankfurter.py`, with no key.
+`live` and `stub` hold the same three, in `app/tools.py`: `list_currencies`, `latest_rate` for a pair, and `rates_over_range` for a pair over a range of days. `live` calls Frankfurter through `app/frankfurter.py`, with no key. The selects' currencies are not left to the model: `app/fill.py`, the kit's `fill_data`, writes every currency `list_currencies` last returned over whatever list the model wrote.
 
 ## Test
 
