@@ -133,6 +133,20 @@ CONFIG = AgentAppConfig(..., sign_in=SIGN_IN, account_skills=account_skills)
 
 The card then says it serves an extended card, and A2A's Get Extended Agent Card brings the account's card on any of the six paths, with the account's credential. Signed when `sign_card` is on, with the same key. An app that sets `account_skills` and has no sign-in stops at startup. Off by default.
 
+## Data the app writes itself
+
+`fill_data` on the config takes each A2UI message the model writes, in `stub` and `live` mode, and returns it with data the app holds written in, in place of what the model wrote there: a long list the model would otherwise copy whole from a tool's answer, and may cut short.
+
+```python
+def fill_countries(message: dict) -> dict:
+    # every country list_countries last returned, over the list the model wrote at /countries
+    ...
+
+CONFIG = AgentAppConfig(..., fill_data=fill_countries)
+```
+
+It runs on each message before it streams and on the whole answer before it is checked, so the client and the check see the same data. A message it has nothing to write in comes back as it was. Redletter's and Florin's `app/fill.py` are the two in use. Off by default.
+
 ## Sign-in
 
 An app that needs its user signed in puts a `SignIn` on its config. The agent becomes its own sign-in front door — an OAuth authorization server the client signs in against, declared on its card. The agent keeps the vendor's token and hands the client a token of its own; the client never sees the vendor's.
