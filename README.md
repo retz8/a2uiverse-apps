@@ -1,6 +1,6 @@
 # a2uiverse-apps
 
-Apps for [A2UIVerse](https://github.com/retz8/a2uiverse): agents for GitHub, Gmail, Google Calendar, CircleCI and Linear that answer your questions with UI instead of text, each drawn in its product's own look. Beside them sit the kit they're built on, a scaffolder for new apps, three mock stores, and two small apps built without the kit, for the weather and for books.
+Apps for [A2UIVerse](https://github.com/retz8/a2uiverse): agents for GitHub, Gmail, Google Calendar, CircleCI and Linear that answer your questions with UI instead of text, each drawn in its product's own look. Beside them sit three travel apps, for exchange rates, public holidays and places to see, each with a catalog of custom elements made in Angular, Svelte or Vue; the kit they're built on, a scaffolder for new apps, three mock stores, and two small apps built without the kit, for the weather and for books.
 
 **App = MCP server + Agentic BFF + A2UI catalog.** The vendor runs the MCP server, where your data lives. The **agent** is an [A2A](https://github.com/a2aproject/A2A) agent that takes a question, calls the MCP server, and answers with UI it generates in [A2UI](https://a2ui.org). The **catalog** is the A2UI components that UI is built from, in the product's look: the schema the agent writes against, and the implementation a renderer draws it with, React components or custom elements.
 
