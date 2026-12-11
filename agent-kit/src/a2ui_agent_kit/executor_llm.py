@@ -34,7 +34,7 @@ from a2ui_agent_kit.catalog_lines import (
     paint_in,
     unbind_turn_line,
 )
-from a2ui_agent_kit.config import AgentAppConfig
+from a2ui_agent_kit.config import AgentAppConfig, FillData
 from a2ui_agent_kit.local_time import bind_time_zone, time_zone_stated, unbind_time_zone
 from a2ui_agent_kit.measurement import TurnMeasurement, bind_measurement, unbind_measurement
 from a2ui_agent_kit.modes import model_effort, model_name
@@ -230,7 +230,9 @@ class _StreamFilter:
     ends with `flush`, which sends whatever of the validated payload the renderer still lacks.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, fill: FillData | None = None) -> None:
+        # The app's fill (`AgentAppConfig.fill_data`), applied before anything is compared.
+        self._fill = fill
         # Surfaces the turn created, by id.
         self.created: set[str] = set()
         # What the stream has sent, by (surface id, message kind).
@@ -240,6 +242,8 @@ class _StreamFilter:
 
     def admit(self, message: dict) -> dict | None:
         """The part of `message` the renderer does not hold yet, or None when it holds it all."""
+        if self._fill is not None:
+            message = self._fill(message)
         key = _message_key(message)
         if key is None:
             return None
@@ -317,6 +321,7 @@ class LlmAgentExecutor(AgentExecutor):
         self._responder = responder
         self._sign_in = config.sign_in
         self._app_name = config.name
+        self._fill_data = config.fill_data
         self._max_attempts = max_attempts
         self._lines = catalog_lines(config)
         self._surfaces = SurfaceCatalogs()
@@ -507,7 +512,7 @@ class LlmAgentExecutor(AgentExecutor):
         # What the renderer holds of the turn, across its attempts: the stream of each attempt
         # starts afresh, and the filter sends only what is new to the renderer, so a retry
         # patches the surface attempt 1 created in place (a2uiverse task-16.2 decision 3).
-        stream_filter = _StreamFilter()
+        stream_filter = _StreamFilter(self._fill_data)
         # Every line's catalog, the turn's first: a surface the model writes in another line's
         # id streams all the same, the kit painting it in the turn's own (`paint_in`).
         catalogs = [turn.context.get_catalog()] + [
@@ -633,6 +638,8 @@ class LlmAgentExecutor(AgentExecutor):
                 )
 
             payload = paint_in(_collect_payload(parser, accumulated), turn.catalog_id)
+            if self._fill_data is not None:
+                payload = [self._fill_data(message) for message in payload]
             if not payload and stream_error is None and tag_filter.no_surface:
                 # A declared prose-only turn (<no-surface/>): the explanation has
                 # already streamed as prose, and nothing is painted — the renderer

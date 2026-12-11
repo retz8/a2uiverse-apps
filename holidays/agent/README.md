@@ -41,7 +41,7 @@ uv run python -m scripts.take_snapshot
 
 ## Tools
 
-`live` and `stub` hold the same three, in `app/tools.py`: `list_countries`, `holidays_in_year` for a country and a year, and `next_holidays` for a country. Each returns the public holidays alone. `live` calls Nager.Date through `app/nager.py`, with no key.
+`live` and `stub` hold the same three, in `app/tools.py`: `list_countries`, `holidays_in_year` for a country and a year, and `next_holidays` for a country. Each returns the public holidays alone. `live` calls Nager.Date through `app/nager.py`, with no key. The select's countries are not left to the model: `app/fill.py`, the kit's `fill_data`, writes every country `list_countries` last returned over whatever list the model wrote.
 
 ## Test
 

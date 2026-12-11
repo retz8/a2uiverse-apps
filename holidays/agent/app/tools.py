@@ -9,6 +9,15 @@ from __future__ import annotations
 
 from app.nager import Live, NagerError, NotCovered, Snapshot, snapshot
 
+# The countries list_countries last answered with: the list Redletter writes into the select
+# itself (`app.fill`), so the model never has to copy it whole (a2uiverse task 23.7).
+_LISTED: dict[str, list[dict]] = {}
+
+
+def listed_countries() -> list[dict] | None:
+    """The countries list_countries last answered with, or None before it has answered."""
+    return _LISTED.get("countries")
+
 
 def _tools(source: Live | Snapshot) -> list:
     def list_countries() -> dict:
@@ -19,9 +28,11 @@ def _tools(source: Live | Snapshot) -> list:
             `name`, or an `error`.
         """
         try:
-            return {"countries": source.countries()}
+            countries = source.countries()
         except NagerError as error:
             return {"error": str(error)}
+        _LISTED["countries"] = countries
+        return {"countries": countries}
 
     def holidays_in_year(country_code: str, year: int) -> dict:
         """Fetches a country's public holidays in one year, in date order.

@@ -48,6 +48,9 @@ BuildTextResponse = Callable[[str], list[dict]]
 QuestionPolicy = Callable[[list[dict], dict[str, dict]], None]
 # (tool_name, tool_response) -> shaped response, or None to pass through.
 AfterTool = Callable[[str, Any], Any]
+# (one A2UI message) -> that message with the data the app holds itself written in, in place of
+# whatever the model wrote there: a list the model would otherwise copy whole from a tool's answer.
+FillData = Callable[[dict], dict]
 # (the signed-in account) -> that account's skills, in place of the card's own on the extended
 # card the agent serves the account.
 AccountSkills = Callable[[SignedInAccount], Sequence[AgentSkill]]
@@ -114,6 +117,9 @@ class AgentAppConfig:
     stub_tools: Sequence[Callable] = field(default_factory=tuple)
     live_toolset_factory: Callable[[], Any] | None = None
     after_tool: AfterTool | None = None
+    # Applied to every message of a live turn before it is streamed and validated (a2uiverse
+    # task 23.7).
+    fill_data: FillData | None = None
     model: str | None = None  # None -> kit DEFAULT_MODEL (MODEL_NAME env still wins)
     effort: str | None = None  # None -> kit DEFAULT_EFFORT (MODEL_EFFORT env still wins)
 

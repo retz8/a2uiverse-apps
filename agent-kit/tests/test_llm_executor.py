@@ -1386,3 +1386,26 @@ async def test_an_unarmed_executor_still_logs_each_request(caplog):
     lines = [r.getMessage() for r in caplog.records if "request 1.1" in r.getMessage()]
     assert len(lines) == 1
     assert "7000 prompt" in lines[0]
+
+
+def _fill_create(message: dict) -> dict:
+    """A fill that gives every createSurface the data the app holds itself."""
+    create = message.get("createSurface")
+    if not isinstance(create, dict):
+        return message
+    return {**message, "createSurface": {**create, "dataModel": {"filled": "by the app"}}}
+
+
+@pytest.mark.asyncio
+async def test_fill_data_completes_every_message_streamed_and_validated():
+    """An app's fill_data (a2uiverse task 23.7): data the app holds goes out as it holds it,
+    whatever the model wrote there — on the stream, and on the payload the turn validates."""
+    responder = _FakeResponder([_valid_surface_text_with_id("s-fill")])
+    config = make_config("basic", _APP_DIR, fill_data=_fill_create)
+    executor = LlmAgentExecutor(responder, config)
+    queue = _FakeQueue()
+    await executor.execute(_Ctx("show me open PRs"), queue)
+    assert responder.calls == 1
+    creates = [d["createSurface"] for d in _data_parts(queue) if "createSurface" in d]
+    assert creates
+    assert all(c.get("dataModel") == {"filled": "by the app"} for c in creates)
