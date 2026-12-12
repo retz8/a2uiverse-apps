@@ -72,7 +72,7 @@ dependencies = [
 requires-dist = [
     { name = "a2a-sdk", extras = ["http-server", "grpc", "signing"], specifier = "==1.4.1" },
     { name = "a2ui-a2a", specifier = "==0.5.0" },
-    { name = "a2ui-agent-sdk", specifier = "==0.14.0" },
+    { name = "a2ui-agent-sdk", specifier = "==0.14.1" },
     { name = "a2ui-core", specifier = "==0.9.0" },
     { name = "anthropic", specifier = ">=0.78" },
     { name = "authlib", specifier = ">=1.8.0" },
@@ -93,7 +93,7 @@ dev = [
 
 [[package]]
 name = "a2ui-agent-sdk"
-version = "0.14.0"
+version = "0.14.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "a2ui-core" },
@@ -102,9 +102,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/39/91/9f549297754e930665d20b6170e73d759561ccc0a3dd48684206ccba9500/a2ui_agent_sdk-0.14.0.tar.gz", hash = "sha256:3f6ed45e79583a949ca4308401636dbdee853e86e8618465d6e90c9fef350715", size = 562550, upload-time = "2026-12-09T23:38:36.097Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/10/28/21b8ef783696546d36a492863b92dd4177b8650a24b7bf1f7fe4de5e7751/a2ui_agent_sdk-0.14.1.tar.gz", hash = "sha256:e4371bd668dd9187a416c919f095931a3331ffcb6ca8b08f95cb41dec64a850b", size = 563364, upload-time = "2026-12-11T17:36:37.092Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ac/08/e7b2bac0559e83cead0e4950ffebcab18fd02ce4014c110abf629fad21ba/a2ui_agent_sdk-0.14.0-py3-none-any.whl", hash = "sha256:be6745db78f8bea7fba48736eab10919e653c7a9fdad020d8f6003917be23c02", size = 387957, upload-time = "2026-12-09T23:38:31.965Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/e7/30ac66cb6797fad9f7c9f4f8439c7b8c95d970b2a9f035ad1d2c501142b4/a2ui_agent_sdk-0.14.1-py3-none-any.whl", hash = "sha256:f7817cdb9dffc9859b4101e2fca3fe2b16ef4eb74c0d30995612ca0f15675778", size = 388239, upload-time = "2026-12-11T17:36:33.804Z" },
 ]
 
 [[package]]
@@ -148,7 +148,7 @@ dev = [
 requires-dist = [
     { name = "a2a-sdk", extras = ["http-server", "grpc", "signing"], specifier = "==1.4.1" },
     { name = "a2ui-agent-kit", editable = "../../agent-kit" },
-    { name = "a2ui-agent-sdk", specifier = "==0.14.0" },
+    { name = "a2ui-agent-sdk", specifier = "==0.14.1" },
     { name = "click", specifier = ">=8.1.8" },
     { name = "google-adk", specifier = ">=2.5.0,<3.0.0" },
     { name = "mcp", specifier = ">=1.28.1,<2.0.0" },

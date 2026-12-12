@@ -17,7 +17,7 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "${KIT_PACKAGE}",
-    "a2ui-agent-sdk==0.14.0",
+    "a2ui-agent-sdk==0.14.1",
     "a2a-sdk[http-server,grpc,signing]==1.4.1",
     "google-adk>=2.5.0,<3.0.0",
     "python-dotenv>=1.0.0",
