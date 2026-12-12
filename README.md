@@ -2,10 +2,6 @@
 
 The apps for [A2UIVerse](https://github.com/retz8/a2uiverse): A2UI agents for GitHub, Gmail, Google Calendar, CircleCI, Linear and eight more, each answering your questions with UI in its own look, plus the kit they're built on and a scaffolder for new ones.
 
-<p align="center">
-  <a href="#apps">Apps</a> · <a href="#run-an-app">Run an app</a> · <a href="#building-a-new-app">Build one</a> · <a href="#publishing-an-app">Publish one</a> · <a href="#connecting-to-a2uiverse">Connecting to A2UIVerse</a> · <a href="#working-in-this-repo">Working in this repo</a>
-</p>
-
 ## What an app is
 
 An app is three parts:
