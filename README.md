@@ -14,21 +14,23 @@ The agent describes itself in its **agent card**, a JSON file at `/.well-known/a
 
 ## Apps
 
-| App                               | Answers about                                                             | Its catalog                                       |
-| --------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------- |
-| [GitHub](github/)                 | repositories, issues, pull requests and notifications                     | Primer, GitHub's own design system                |
-| [Gmail](gmail/)                   | your mail                                                                 | Gmail's own components in its Material 3 look     |
-| [Google Calendar](calendar/)      | your calendar                                                             | Calendar's own components in its Material 3 look  |
-| [CircleCI](circleci/)             | your pipelines                                                            | CircleCI's own components in its look             |
-| [Linear](linear/)                 | your issues                                                               | Linear's own components in its look               |
-| [Florin](rates/)                  | an amount in another currency, and the rate over a week, from Frankfurter | its own custom elements, in Angular on Spartan UI |
-| [Redletter](holidays/)            | a country's public holidays on the days you name, from Nager.Date         | its own custom elements, in Svelte                |
-| [Gazetteer](places/)              | the places to see in a city, from Wikipedia                               | its own custom elements, in Vue                   |
-| [Shop A](mocks/shop-a/)           | a mock camera store, Aperture & Co                                        | A2UI's basic catalog, themed                      |
-| [Shop B](mocks/shop-b/)           | a mock camera store, Northlight                                           | A2UI's basic catalog, themed                      |
-| [Shop C](mocks/shop-c/)           | a mock members' warehouse, Halide Supply                                  | A2UI's basic catalog                              |
-| [Weathervane](long-tail/weather/) | the weather for any place, now and for the week ahead, from Open-Meteo    | A2UI's basic catalog                              |
-| [Shelfmark](long-tail/books/)     | books by title, author or subject, from Open Library                      | A2UI's basic catalog, themed                      |
+Every app speaks **A2UI v1.0**. The kit's agents answer **A2A 1.0 and 0.3**, on JSON-RPC and HTTP+JSON at their port and gRPC at their gRPC port. Shop C answers A2A 1.0 alone, on all three, and Weathervane and Shelfmark A2A 1.0 alone, on JSON-RPC.
+
+| App                               | Answers about                                                             | Its catalog                                       | Port    | gRPC port |
+| --------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------- | ------- | --------- |
+| [GitHub](github/)                 | repositories, issues, pull requests and notifications                     | Primer, GitHub's own design system                | `11001` | `11101`   |
+| [Gmail](gmail/)                   | your mail                                                                 | Gmail's own components in its Material 3 look     | `11002` | `11102`   |
+| [Google Calendar](calendar/)      | your calendar                                                             | Calendar's own components in its Material 3 look  | `11003` | `11103`   |
+| [CircleCI](circleci/)             | your pipelines                                                            | CircleCI's own components in its look             | `11004` | `11104`   |
+| [Linear](linear/)                 | your issues                                                               | Linear's own components in its look               | `11005` | `11105`   |
+| [Florin](rates/)                  | an amount in another currency, and the rate over a week, from Frankfurter | its own custom elements, in Angular on Spartan UI | `11007` | `11107`   |
+| [Redletter](holidays/)            | a country's public holidays on the days you name, from Nager.Date         | its own custom elements, in Svelte                | `11008` | `11108`   |
+| [Gazetteer](places/)              | the places to see in a city, from Wikipedia                               | its own custom elements, in Vue                   | `11009` | `11109`   |
+| [Shop A](mocks/shop-a/)           | a mock camera store, Aperture & Co                                        | A2UI's basic catalog, themed                      | `12001` | `12101`   |
+| [Shop B](mocks/shop-b/)           | a mock camera store, Northlight                                           | A2UI's basic catalog, themed                      | `12002` | `12102`   |
+| [Shop C](mocks/shop-c/)           | a mock members' warehouse, Halide Supply                                  | A2UI's basic catalog                              | `12003` | `12103`   |
+| [Weathervane](long-tail/weather/) | the weather for any place, now and for the week ahead, from Open-Meteo    | A2UI's basic catalog                              | `13001` | none      |
+| [Shelfmark](long-tail/books/)     | books by title, author or subject, from Open Library                      | A2UI's basic catalog, themed                      | `13002` | none      |
 
 They come in four groups:
 
@@ -97,27 +99,11 @@ The canned data is recorded from live runs, not written by hand. Shop C has no m
 > **All of them at once?** From the `a2uiverse` repo, `pnpm dev:all` runs the vendor apps and A2UIVerse together, with the apps installed. Its `--tier` flag picks other groups (`mocks`, `long-tail`, `travel`), and its [README](https://github.com/retz8/a2uiverse/blob/main/scripts/README.md) has the rest.
 
 <details>
-<summary><b>Ports and flags</b></summary>
+<summary><b>An agent's flags</b></summary>
 
 <br>
 
-| App             | Port    | gRPC port |
-| --------------- | ------- | --------- |
-| GitHub          | `11001` | `11101`   |
-| Gmail           | `11002` | `11102`   |
-| Google Calendar | `11003` | `11103`   |
-| CircleCI        | `11004` | `11104`   |
-| Linear          | `11005` | `11105`   |
-| Florin          | `11007` | `11107`   |
-| Redletter       | `11008` | `11108`   |
-| Gazetteer       | `11009` | `11109`   |
-| Shop A          | `12001` | `12101`   |
-| Shop B          | `12002` | `12102`   |
-| Shop C          | `12003` | `12103`   |
-| Weathervane     | `13001` | none      |
-| Shelfmark       | `13002` | none      |
-
-A kit agent answers JSON-RPC and HTTP+JSON on its port and gRPC on its gRPC port, each at A2A 1.0 and 0.3. Its flags:
+A kit agent's flags:
 
 1. `--port` and `--grpc-port`, and `--host`.
 2. `--base-url`, the address the agent card gives for JSON-RPC and HTTP+JSON.
